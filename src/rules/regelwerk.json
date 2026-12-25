@@ -1,0 +1,154 @@
+{
+  "version": "v0",
+  "skalen": {
+    "haeufigkeit": ["nie", "selten", "gelegentlich", "häufig", "fast ständig"],
+    "schwere": ["keine", "leicht", "mäßig", "schwer", "sehr schwer"],
+    "beeintraechtigung": ["überhaupt nicht", "ein wenig", "mäßig", "ziemlich", "sehr"]
+  },
+  "wirkstoffe": [
+    { "id": "tirzepatid", "name": "Tirzepatid", "dosisstufenMg": [2.5, 5, 7.5, 10, 12.5, 15] },
+    { "id": "semaglutid", "name": "Semaglutid", "dosisstufenMg": [0.25, 0.5, 1, 1.7, 2.4] }
+  ],
+  "beschwerden": [
+    { "id": "uebelkeit", "name": "Übelkeit" },
+    { "id": "erbrechen", "name": "Erbrechen" },
+    { "id": "durchfall", "name": "Durchfall" },
+    { "id": "verstopfung", "name": "Verstopfung" },
+    { "id": "bauchschmerzen", "name": "Bauchschmerzen" }
+  ],
+  "warnzeichen": [
+    {
+      "id": "W1",
+      "frage": "Haben Sie anhaltendes oder ungewöhnlich starkes Erbrechen und dazu Schwindel, Verwirrtheit oder Müdigkeit?"
+    },
+    {
+      "id": "W2",
+      "frage": "Haben Sie starke Bauchschmerzen, die nicht abklingen? Die Schmerzen können in den Rücken ausstrahlen."
+    }
+  ],
+  "regeln": [
+    {
+      "id": "W1",
+      "stufe": 3,
+      "bedingung": { "art": "warnzeichen", "warnzeichen": "W1" },
+      "begruendung": "Sie haben anhaltendes oder ungewöhnlich starkes Erbrechen mit Schwindel, Verwirrtheit oder Müdigkeit angegeben.",
+      "quelle": "Gorgojo-Martínez et al., 2022; Fachinformationen"
+    },
+    {
+      "id": "W2",
+      "stufe": 3,
+      "bedingung": { "art": "warnzeichen", "warnzeichen": "W2" },
+      "begruendung": "Sie haben starke Bauchschmerzen angegeben, die nicht abklingen.",
+      "quelle": "Packungsbeilagen Mounjaro und Wegovy"
+    },
+    {
+      "id": "B1",
+      "stufe": 2,
+      "bedingung": { "art": "schwereAb", "schwere": "schwer" },
+      "begruendung": "Mindestens eine Beschwerde ist schwer oder sehr schwer.",
+      "quelle": "Basch et al., 2016"
+    },
+    {
+      "id": "B2",
+      "stufe": 2,
+      "bedingung": { "art": "schwereZunahme" },
+      "begruendung": "Mindestens eine Beschwerde ist stärker als in Ihrem vorherigen Eintrag.",
+      "quelle": "Basch et al., 2016"
+    },
+    {
+      "id": "B3",
+      "stufe": 2,
+      "bedingung": { "art": "schwereAbNachTagen", "schwere": "mäßig", "mehrAlsTage": 28 },
+      "begruendung": "Mindestens eine Beschwerde ist mäßig oder stärker, obwohl die letzte Dosiserhöhung mehr als 28 Tage her ist.",
+      "quelle": "Eigene Festlegung"
+    },
+    {
+      "id": "B4",
+      "stufe": 2,
+      "bedingung": { "art": "beeintraechtigungAb", "beeintraechtigung": "ziemlich" },
+      "begruendung": "Mindestens eine Beschwerde beeinträchtigt Sie ziemlich oder sehr.",
+      "quelle": "Eigene Festlegung"
+    }
+  ],
+  "stufen": {
+    "1": {
+      "name": "Erwartbar",
+      "text": "Das passt zu typischen Beschwerden nach einer Dosiserhöhung.",
+      "textOhneBeschwerden": "Sie haben für die letzten sieben Tage keine Beschwerden eingetragen.",
+      "hinweiseZeigen": true,
+      "zusatz": null,
+      "kontakte": ["praxis"]
+    },
+    "2": {
+      "name": "Beobachtungsbedarf",
+      "text": "Bitte behalten Sie das im Blick und besprechen Sie es zeitnah mit Ihrer Praxis.",
+      "hinweiseZeigen": true,
+      "zusatz": "Wenn die Beschwerden trotz dieser Maßnahmen anhalten, sprechen Sie zeitnah mit Ihrer Praxis.",
+      "kontakte": ["praxis", "terminportal", "videosprechstunde", "bericht"]
+    },
+    "3": {
+      "name": "Warnzeichen",
+      "text": "Bitte lassen Sie das sofort ärztlich abklären.",
+      "hinweiseZeigen": false,
+      "zusatz": null,
+      "kontakte": ["praxis", "116117", "112"]
+    }
+  },
+  "hinweise": {
+    "allgemein": {
+      "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2; Saha et al., 2025",
+      "texte": [
+        "Essen Sie langsam.",
+        "Essen Sie kleinere Portionen, dafür öfter.",
+        "Hören Sie auf zu essen, wenn Sie satt sind.",
+        "Legen Sie sich nach dem Essen nicht hin. Essen Sie nicht kurz vor dem Schlafen.",
+        "Wählen Sie leicht verdauliche, fettarme Speisen.",
+        "Trinken Sie in kleinen Schlucken.",
+        "Meiden Sie sehr fettreiche oder zuckerreiche Speisen."
+      ]
+    },
+    "uebelkeit": {
+      "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2",
+      "texte": [
+        "Meiden Sie starke Gerüche.",
+        "Versuchen Sie zum Beispiel Cracker, Apfel, Minze oder Ingwer."
+      ]
+    },
+    "erbrechen": {
+      "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2",
+      "texte": [
+        "Achten Sie besonders darauf, genug zu trinken.",
+        "Essen Sie kleinere Mengen, dafür öfter."
+      ]
+    },
+    "durchfall": {
+      "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2",
+      "texte": [
+        "Trinken Sie reichlich.",
+        "Meiden Sie Milchprodukte, Koffein, Alkohol, Softdrinks und Zuckeraustauschstoffe, die auf „-ol“ enden.",
+        "Essen Sie vorübergehend weniger Ballaststoffe.",
+        "Geeignet sind zum Beispiel Brühe, Reis und Karotten."
+      ]
+    },
+    "verstopfung": {
+      "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2",
+      "texte": [
+        "Essen Sie ausreichend Ballaststoffe.",
+        "Bewegen Sie sich mehr.",
+        "Trinken Sie viel zuckerfreie Flüssigkeit."
+      ]
+    },
+    "bauchschmerzen": {
+      "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2",
+      "texte": []
+    }
+  },
+  "texte": {
+    "dosisSatz": "Ob die Dosis angepasst wird, entscheidet Ihre Ärztin oder Ihr Arzt.",
+    "dosiserhoehung": "In den Wochen nach einer Dosiserhöhung treten Übelkeit, Erbrechen und Durchfall häufiger auf und werden danach meist wieder weniger.",
+    "kennzeichnung": "Fachliche Empfehlung, ersetzt keine ärztliche Beratung",
+    "nurAllgemein": "Für diese Beschwerde gelten die allgemeinen Hinweise.",
+    "keineBeratung": "Diese App ersetzt keine ärztliche Beratung. Sie stellt keine Diagnose und empfiehlt keine Dosis.",
+    "prototyp": "Forschungsprototyp: Bitte nur mit erfundenen Daten nutzen."
+  }
+}
