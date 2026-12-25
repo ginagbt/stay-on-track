@@ -2,6 +2,7 @@ import { CalendarDays, Check, ChevronRight, ClipboardList, ClipboardPlus, Lightb
 import { useState } from 'react'
 import { AnbieterHinweis, AnbieterKnopf } from '../components/Anbieter'
 import { AppSymbol, Aufklappen, StufenAbzeichen, Titel } from '../components/Bausteine'
+import { KontaktWeg } from '../components/KontaktWeg'
 import { Strecke } from '../components/Strecke'
 import { formatTag, heute, naechsteEingabe, tageZwischen, wochennummer } from '../logic/datum'
 import { neuerEintrag } from '../logic/eintrag'
@@ -110,6 +111,15 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
         Beschwerden eintragen
       </a>
 
+      {warnzeichen && (
+        <section className="termine">
+          <h2>{regelwerk.stufen[3].text}</h2>
+          <p>In deinem letzten Eintrag hast du ein Warnzeichen angegeben. Ruf bitte direkt an, statt online einen Termin zu suchen.</p>
+          {regelwerk.stufen[3].kontakte.map((k) => (
+            <KontaktWeg key={k} art={k} e={einstellungen} stufe={3} />
+          ))}
+        </section>
+      )}
       {!warnzeichen && (
         <section className="termine">
           <h2>Mit einer Ärztin oder einem Arzt sprechen</h2>
