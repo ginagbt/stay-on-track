@@ -1,0 +1,18 @@
+# Abhängigkeiten
+node_modules/
+
+# Umgebungsvariablen und Geheimnisse
+.env
+.env.*
+!.env.example
+
+# Build-Ergebnisse
+dist/
+build/
+coverage/
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
