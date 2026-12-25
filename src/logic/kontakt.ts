@@ -10,6 +10,16 @@ export function pruefeLink(eingabe: string): string | null {
   }
 }
 
+/** Prüft, ob ein Link wirklich zu dieser Domain gehört, z. B. www.doctolib.de zu doctolib.de */
+export function gehoertZu(link: string, domain: string): boolean {
+  try {
+    const host = new URL(link).hostname
+    return host === domain || host.endsWith(`.${domain}`)
+  } catch {
+    return false
+  }
+}
+
 /** Erlaubt übliche Schreibweisen wie 0221 / 123-45. null = ungültig */
 export function pruefeTelefon(eingabe: string): string | null {
   const text = eingabe.trim()

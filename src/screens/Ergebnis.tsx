@@ -1,15 +1,39 @@
-import { CalendarDays, Phone, PhoneCall, Share2, Video } from 'lucide-react'
+import { CalendarDays, ExternalLink, Phone, PhoneCall, Share2, Video } from 'lucide-react'
 import { Aufklappen, BESCHWERDE_ICONS, StufenSymbol, Titel } from '../components/Bausteine'
 import { formatDatum } from '../logic/datum'
 import { hinweiseAufteilen, hinweiseFuer, type EinzelHinweis } from '../logic/einordnung'
-import { telLink } from '../logic/kontakt'
+import { gehoertZu, telLink } from '../logic/kontakt'
 import { beschwerdeName, regelwerk, type Kontakt } from '../logic/regelwerk'
 import type { Einstellungen, Eintrag, Stufe } from '../logic/typen'
 
 const hinweisName = (id: EinzelHinweis['id']) => (id === 'allgemein' ? 'Allgemein' : beschwerdeName(id))
 
+/** Der eigene Link der Praxis hat Vorrang. Ohne ihn führt der Knopf zum Beispielanbieter. */
+function AnbieterKnopf({ art, eigenerLink }: { art: 'terminportal' | 'videosprechstunde'; eigenerLink: string }) {
+  const anbieter = regelwerk.anbieter[art]
+  const extern = { href: eigenerLink || anbieter.url, target: '_blank', rel: 'noopener noreferrer' }
+  if (eigenerLink && !gehoertZu(eigenerLink, anbieter.domain)) {
+    const Icon = art === 'terminportal' ? CalendarDays : Video
+    return (
+      <a className="knopf" {...extern}>
+        <Icon aria-hidden="true" />
+        {art === 'terminportal' ? 'Terminportal öffnen' : 'Videosprechstunde öffnen'}
+      </a>
+    )
+  }
+  return (
+    <a className="knopf anbieter" {...extern}>
+      {art === 'terminportal' ? <CalendarDays aria-hidden="true" /> : <Video aria-hidden="true" />}
+      <span>
+        {eigenerLink ? anbieter.textEigen : anbieter.textSuche}
+        <small>{anbieter.name}</small>
+      </span>
+      <ExternalLink className="extern" aria-hidden="true" />
+    </a>
+  )
+}
+
 function KontaktWeg({ art, e, stufe }: { art: Kontakt; e: Einstellungen; stufe: Stufe }) {
-  const extern = { target: '_blank', rel: 'noopener noreferrer' }
   switch (art) {
     case 'praxis':
       return e.praxisTelefon ? (
@@ -26,19 +50,8 @@ function KontaktWeg({ art, e, stufe }: { art: Kontakt; e: Einstellungen; stufe: 
         </p>
       )
     case 'terminportal':
-      return e.terminportal ? (
-        <a className="knopf" href={e.terminportal} {...extern}>
-          <CalendarDays aria-hidden="true" />
-          Terminportal öffnen
-        </a>
-      ) : null
     case 'videosprechstunde':
-      return e.videosprechstunde ? (
-        <a className="knopf" href={e.videosprechstunde} {...extern}>
-          <Video aria-hidden="true" />
-          Videosprechstunde öffnen
-        </a>
-      ) : null
+      return <AnbieterKnopf art={art} eigenerLink={e[art]} />
     case 'bericht':
       return (
         <a className="knopf" href="#/bericht">
@@ -137,6 +150,11 @@ export function Ergebnis({ eintrag, einstellungen }: { eintrag: Eintrag; einstel
         {text.kontakte.map((k) => (
           <KontaktWeg key={k} art={k} e={einstellungen} stufe={stufe} />
         ))}
+        {text.kontakte.includes('terminportal') && (
+          <p className="neben">
+            {regelwerk.texte.extern} {regelwerk.texte.beispielanbieter}
+          </p>
+        )}
       </section>
 
       <p className="hinweis">{regelwerk.texte.dosisSatz}</p>

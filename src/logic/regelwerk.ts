@@ -32,6 +32,15 @@ export interface Hinweisgruppe {
   texte: string[]
 }
 
+/** Externer Anbieter für Termine. Wird nur verlinkt, nie von der App selbst aufgerufen. */
+export interface Anbieter {
+  name: string
+  domain: string
+  url: string
+  textEigen: string
+  textSuche: string
+}
+
 export interface Regelwerk {
   version: string
   skalen: { haeufigkeit: string[]; schwere: string[]; beeintraechtigung: string[] }
@@ -41,8 +50,9 @@ export interface Regelwerk {
   regeln: Regel[]
   stufen: Record<'1' | '2' | '3', StufenText>
   hinweise: Record<'allgemein' | BeschwerdeId, Hinweisgruppe>
+  anbieter: Record<'terminportal' | 'videosprechstunde', Anbieter>
   texte: Record<
-    'dosisSatz' | 'dosiserhoehung' | 'kennzeichnung' | 'keineBeratung' | 'prototyp' | 'aufKurs' | 'allesGut',
+    'dosisSatz' | 'dosiserhoehung' | 'kennzeichnung' | 'keineBeratung' | 'prototyp' | 'aufKurs' | 'allesGut' | 'extern' | 'beispielanbieter',
     string
   >
 }

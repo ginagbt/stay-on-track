@@ -140,6 +140,7 @@ export function Einrichtung({ daten, sichern, loeschen }: Props) {
           </label>
           <label className="feld">
             Link zum Terminportal
+            <span className="neben">Zum Beispiel Doctolib: Such dort deine Praxis, kopier die Adresse der Seite und füg sie hier ein.</span>
             <input type="url" value={portal} onChange={(x) => setPortal(x.target.value)} />
           </label>
           <label className="feld">

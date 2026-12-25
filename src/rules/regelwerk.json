@@ -233,6 +233,24 @@
     "keineBeratung": "Diese App ersetzt keine ärztliche Beratung. Sie stellt keine Diagnose und empfiehlt keine Dosis.",
     "prototyp": "Forschungsprototyp: bitte nur erfundene Daten eingeben",
     "aufKurs": "Du bist auf Kurs",
-    "allesGut": "Schön, dass es dir gut geht!"
+    "allesGut": "Schön, dass es dir gut geht!",
+    "extern": "Öffnet eine externe Seite. Dort gilt der Datenschutz des Anbieters. Deine Einträge gibt die App nicht weiter.",
+    "beispielanbieter": "Doctolib und TeleClinic sind Beispielanbieter. Es besteht keine Kooperation."
+  },
+  "anbieter": {
+    "terminportal": {
+      "name": "Doctolib",
+      "domain": "doctolib.de",
+      "url": "https://www.doctolib.de/",
+      "textEigen": "Termin bei deiner Praxis buchen",
+      "textSuche": "Arzttermin suchen"
+    },
+    "videosprechstunde": {
+      "name": "TeleClinic",
+      "domain": "teleclinic.com",
+      "url": "https://www.teleclinic.com/",
+      "textEigen": "Videosprechstunde öffnen",
+      "textSuche": "Videosprechstunde buchen"
+    }
   }
 }
