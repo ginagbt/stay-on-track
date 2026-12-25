@@ -2,15 +2,15 @@
 import { writeFileSync } from 'node:fs'
 import { crc32, deflateSync } from 'node:zlib'
 
-const GRUND = [23, 92, 85]
-const HELL = [255, 255, 255]
-// Eine Wegstrecke aus drei Punkten [x, y, Radius], Anteile der Kantenlänge
-const PUNKTE = [[0.29, 0.66, 0.06], [0.48, 0.5, 0.08], [0.69, 0.33, 0.105]]
+const GRUND = [255, 255, 255]
+const TUERKIS = [11, 138, 143]
+// Eine Strecke mit einem Punkt, Anteile der Kantenlänge
+const LINIE = { von: 0.2, bis: 0.8, y: 0.5, halbeDicke: 0.032 }
+const PUNKT = { x: 0.6, y: 0.5, radius: 0.13 }
 
-function abstandZurLinie(x, y) {
-  const [ax, ay] = PUNKTE[0], [bx, by] = PUNKTE[2]
-  const t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)))
-  return Math.hypot(x - ax - t * (bx - ax), y - ay - t * (by - ay))
+function abstand(x, y) {
+  const linie = Math.hypot(x - Math.max(LINIE.von, Math.min(LINIE.bis, x)), y - LINIE.y) - LINIE.halbeDicke
+  return Math.min(linie, Math.hypot(x - PUNKT.x, y - PUNKT.y) - PUNKT.radius)
 }
 function block(typ, daten) {
   const inhalt = Buffer.concat([Buffer.from(typ), daten])
@@ -23,10 +23,8 @@ for (const n of [180, 192, 512]) {
   const roh = Buffer.alloc(n * (n * 3 + 1))
   for (let j = 0; j < n; j++)
     for (let i = 0; i < n; i++) {
-      const x = (i + 0.5) / n, y = (j + 0.5) / n
-      const d = Math.min(abstandZurLinie(x, y) - 0.018, ...PUNKTE.map(([px, py, r]) => Math.hypot(x - px, y - py) - r))
-      const anteil = Math.max(0, Math.min(1, 0.5 - d * n))
-      GRUND.forEach((g, k) => (roh[j * (n * 3 + 1) + 1 + i * 3 + k] = Math.round(g + (HELL[k] - g) * anteil)))
+      const anteil = Math.max(0, Math.min(1, 0.5 - abstand((i + 0.5) / n, (j + 0.5) / n) * n))
+      GRUND.forEach((g, k) => (roh[j * (n * 3 + 1) + 1 + i * 3 + k] = Math.round(g + (TUERKIS[k] - g) * anteil)))
     }
   const kopf = Buffer.alloc(13)
   kopf.writeUInt32BE(n, 0)

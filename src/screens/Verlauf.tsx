@@ -1,4 +1,5 @@
-import { StufenMarke, Titel } from '../components/Bausteine'
+import { StufenAbzeichen, Titel } from '../components/Bausteine'
+import { dosisAm, Strecke } from '../components/Strecke'
 import { Verlaufsbild } from '../components/Verlaufsbild'
 import { formatDatum, tageZwischen } from '../logic/datum'
 import { beschwerdeName, formatMg, regelwerk, wirkstoffVon } from '../logic/regelwerk'
@@ -24,13 +25,35 @@ export function Verlauf({ daten, sichern }: { daten: AppDaten; sichern: (d: AppD
   return (
     <>
       <Titel>Verlauf</Titel>
-      {eintraege.length === 0 && <p>Sie haben noch keine Beschwerden eingetragen.</p>}
+      {regelwerk.wirkstoffe
+        .filter((w) => dosen.some((d) => d.wirkstoff === w.id))
+        .map((w) => (
+          <section key={w.id} className="karte">
+            <h2>Deine Strecke mit {w.name}</h2>
+            <p className="neben">Dosisstufen in mg, darunter deine Einträge</p>
+            <Strecke
+              wirkstoff={w.id}
+              aktuell={dosen.filter((d) => d.wirkstoff === w.id).at(-1)!.mg}
+              eintraege={eintraege
+                .map((eintrag) => ({ eintrag, dosis: dosisAm(dosen, eintrag.datum) }))
+                .filter(({ dosis }) => dosis.wirkstoff === w.id)
+                .map(({ eintrag, dosis }) => ({ eintrag, mg: dosis.mg }))}
+            />
+            {eintraege.length > 0 ? (
+              <div className="legende">
+                {([1, 2, 3] as const).map((s) => (
+                  <StufenAbzeichen key={s} stufe={s} />
+                ))}
+              </div>
+            ) : (
+              <p>Hier erscheint nach deinem ersten Eintrag, wie es dir geht.</p>
+            )}
+          </section>
+        ))}
       {vorgekommen.length > 0 && (
         <section className="karte">
           <h2>Schwere je Beschwerde</h2>
-          <p className="klein legende">
-            <span className="legende-linie" aria-hidden="true" /> Gestrichelte Linie: Beginn einer Dosisstufe
-          </p>
+          <p className="neben">Gestrichelte Linie: Beginn einer Dosisstufe</p>
           {vorgekommen.map((b) => (
             <Verlaufsbild key={b.id} daten={daten} beschwerde={b.id} />
           ))}
@@ -48,11 +71,11 @@ export function Verlauf({ daten, sichern }: { daten: AppDaten; sichern: (d: AppD
             </li>
           ) : (
             <li key={eintrag!.id} className="karte">
-              <p className="klein">
+              <p className="neben">
                 {formatDatum(datum)}
                 {woche(datum) > 0 && `, Therapiewoche ${woche(datum)}`}
               </p>
-              <StufenMarke stufe={eintrag!.stufe} />
+              <StufenAbzeichen stufe={eintrag!.stufe} />
               <p>
                 {regelwerk.beschwerden
                   .filter((b) => eintrag!.beschwerden[b.id])

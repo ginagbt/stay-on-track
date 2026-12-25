@@ -1,5 +1,7 @@
+import { Printer, Share2 } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Titel } from '../components/Bausteine'
+import { dateiSpeichern } from '../logic/datei'
 import { formatDatum, heute } from '../logic/datum'
 import { formatMg, regelwerk, wirkstoffVon } from '../logic/regelwerk'
 import type { AppDaten } from '../logic/typen'
@@ -26,12 +28,7 @@ export function Bericht({ daten }: { daten: AppDaten }) {
         // Teilen nicht möglich: stattdessen als Datei speichern
       }
     }
-    const url = URL.createObjectURL(datei)
-    const link = document.createElement('a')
-    link.href = url
-    link.download = datei.name
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(url), 10_000)
+    dateiSpeichern(datei)
     setMeldung(`Gespeichert als „${datei.name}“.`)
   }
 
@@ -39,11 +36,15 @@ export function Bericht({ daten }: { daten: AppDaten }) {
     <>
       <div className="nicht-drucken">
         <Titel>Bericht</Titel>
-        <p>Diese Übersicht können Sie Ihrer Praxis zeigen. Die App verschickt nichts von selbst. Sie entscheiden, wer den Bericht bekommt.</p>
+        <p>Diese Übersicht kannst du deiner Praxis zeigen. Die App verschickt nichts von selbst. Du entscheidest, wer den Bericht bekommt.</p>
         <button className="haupt" onClick={teilen}>
+          <Share2 aria-hidden="true" />
           Als Datei teilen
         </button>
-        <button onClick={() => print()}>Drucken oder als PDF speichern</button>
+        <button onClick={() => print()}>
+          <Printer aria-hidden="true" />
+          Drucken oder als PDF
+        </button>
         <p role="status">{meldung}</p>
       </div>
       <div ref={ref} className="karte bericht">
@@ -104,9 +105,7 @@ export function Bericht({ daten }: { daten: AppDaten }) {
             </tbody>
           </table>
         )}
-        <p>
-          Die Stufen beruhen auf eigenen Angaben und sind keine Diagnose. {regelwerk.texte.dosisSatz}
-        </p>
+        <p>Die Stufen beruhen auf eigenen Angaben. Sie sind keine Diagnose und keine Empfehlung zur Dosis.</p>
       </div>
     </>
   )

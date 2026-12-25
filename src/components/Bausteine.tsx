@@ -1,6 +1,17 @@
+import { Check, ChevronDown, CircleAlert, Contrast, Droplets, Hourglass, Leaf, Toilet, Waves, Zap, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { regelwerk } from '../logic/regelwerk'
-import type { Stufe } from '../logic/typen'
+import type { BeschwerdeId, Stufe } from '../logic/typen'
+
+export const BESCHWERDE_ICONS: Record<BeschwerdeId | 'allgemein', LucideIcon> = {
+  uebelkeit: Waves,
+  erbrechen: Droplets,
+  durchfall: Toilet,
+  verstopfung: Hourglass,
+  bauchschmerzen: Zap,
+  allgemein: Leaf,
+}
+const STUFEN_ICONS: Record<Stufe, LucideIcon> = { 1: Check, 2: Contrast, 3: CircleAlert }
 
 /** Überschrift, die beim Öffnen nach oben scrollt und Vorleseprogrammen den neuen Screen ansagt */
 export function Titel({ children }: { children: ReactNode }) {
@@ -16,7 +27,7 @@ export function Titel({ children }: { children: ReactNode }) {
   )
 }
 
-export function Auswahl<T extends string | number | boolean>(props: {
+export function Auswahl<T extends string | number>(props: {
   frage: string
   name: string
   optionen: { wert: T; text: string }[]
@@ -29,7 +40,7 @@ export function Auswahl<T extends string | number | boolean>(props: {
       <legend>{props.frage}</legend>
       <div className={props.kompakt ? 'optionen kompakt' : 'optionen'}>
         {props.optionen.map((o) => (
-          <label key={String(o.wert)} className="option">
+          <label key={o.wert} className="option">
             <input type="radio" name={props.name} checked={props.wert === o.wert} onChange={() => props.onChange(o.wert)} />
             <span>{o.text}</span>
           </label>
@@ -39,11 +50,43 @@ export function Auswahl<T extends string | number | boolean>(props: {
   )
 }
 
-export function StufenMarke({ stufe }: { stufe: Stufe }) {
+export function Aufklappen({ titel, children }: { titel: string; children: ReactNode }) {
   return (
-    <span className="stufen-marke">
-      <span className={`punkt stufe-${stufe}`} aria-hidden="true" />
-      Stufe {stufe}: {regelwerk.stufen[stufe].name}
+    <details>
+      <summary>
+        {titel}
+        <ChevronDown aria-hidden="true" />
+      </summary>
+      {children}
+    </details>
+  )
+}
+
+/** Farbiger Kreis mit Symbol. Steht immer neben dem Wort oder einer Legende. */
+export function StufenSymbol({ stufe, gross }: { stufe: Stufe; gross?: boolean }) {
+  const Icon = STUFEN_ICONS[stufe]
+  return (
+    <span className={`stufen-symbol stufe-${stufe}${gross ? ' gross' : ''}`} aria-hidden="true">
+      <Icon />
     </span>
+  )
+}
+
+export function StufenAbzeichen({ stufe }: { stufe: Stufe }) {
+  return (
+    <span className="abzeichen">
+      <StufenSymbol stufe={stufe} />
+      {regelwerk.stufen[stufe].name}
+    </span>
+  )
+}
+
+export function AppSymbol() {
+  return (
+    <svg className="app-symbol" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="24" className="app-symbol-grund" />
+      <path d="M12 24h24" className="app-symbol-linie" />
+      <circle cx="28" cy="24" r="6" className="app-symbol-punkt" />
+    </svg>
   )
 }
