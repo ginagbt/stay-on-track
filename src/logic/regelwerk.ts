@@ -42,7 +42,7 @@ export interface Regelwerk {
   stufen: Record<'1' | '2' | '3', StufenText>
   hinweise: Record<'allgemein' | BeschwerdeId, Hinweisgruppe>
   texte: Record<
-    'dosisSatz' | 'dosiserhoehung' | 'kennzeichnung' | 'nurAllgemein' | 'keineBeratung' | 'prototyp',
+    'dosisSatz' | 'dosiserhoehung' | 'kennzeichnung' | 'keineBeratung' | 'prototyp' | 'aufKurs' | 'allesGut',
     string
   >
 }

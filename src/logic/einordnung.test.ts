@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { heute, naechsteEingabe, plusTage, tageZwischen, wochentag } from './datum'
-import { einordnen, hinweiseFuer, type Eingabe } from './einordnung'
+import { formatTag, heute, naechsteEingabe, plusTage, tageZwischen, wochennummer, wochentag } from './datum'
+import { einordnen, hinweiseAufteilen, hinweiseFuer, type Eingabe } from './einordnung'
 import { regelwerk, skalenwert } from './regelwerk'
 import type { Bewertung } from './typen'
 
@@ -76,6 +76,16 @@ describe('Ausgabe', () => {
     for (const stufe of [1, 2] as const)
       expect(hinweiseFuer(stufe, { uebelkeit: bewertung('leicht') }).map((h) => h.id)).toEqual(['uebelkeit', 'allgemein'])
   })
+  it('zeigt zuerst höchstens drei Hinweise, von jeder Beschwerde mindestens einen', () => {
+    const leicht = bewertung('leicht')
+    const { erste, weitere } = hinweiseAufteilen(hinweiseFuer(1, { uebelkeit: leicht, durchfall: leicht, verstopfung: leicht }))
+    expect(erste.map((h) => h.id)).toEqual(['uebelkeit', 'durchfall', 'verstopfung'])
+    expect(erste.length + weitere.length).toBe(2 + 4 + 3 + 7)
+    expect(hinweiseAufteilen(hinweiseFuer(1, { bauchschmerzen: leicht })).erste.map((h) => h.id)).toEqual(Array(3).fill('allgemein'))
+  })
+  it('spricht überall mit "du" an', () => {
+    expect(JSON.stringify(regelwerk)).not.toMatch(/\b(Ihr|Ihre|Ihrer|Ihrem|Ihren|Ihnen|Haben Sie|\w+en Sie)\b/)
+  })
   it('Jeder Hinweis hat eine Quelle', () => {
     for (const h of Object.values(regelwerk.hinweise)) expect(h.quelle).not.toBe('')
   })
@@ -97,6 +107,11 @@ describe('Datum', () => {
   })
   it('nutzt das Datum am Ort, auch kurz nach Mitternacht', () => {
     expect(heute(new Date(2026, 0, 5, 0, 10))).toBe('2026-01-05')
+  })
+  it('zeigt den Tag ausgeschrieben und wechselt die Woche am Montag', () => {
+    expect(formatTag('2026-01-05')).toBe('Montag, 5. Januar')
+    expect(wochennummer('2026-01-05')).toBe(wochennummer('2026-01-04') + 1)
+    expect(wochennummer('2026-01-11')).toBe(wochennummer('2026-01-05'))
   })
   it('legt die nächste Eingabe auf den gewählten Wochentag', () => {
     expect(naechsteEingabe(null, 0, STICHTAG)).toBe(STICHTAG)

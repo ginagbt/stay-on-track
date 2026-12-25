@@ -34,13 +34,19 @@ export interface Eintrag {
   regel: string | null
 }
 
+export type Darstellung = 'auto' | 'hell' | 'dunkel'
+
 export interface Einstellungen {
+  /** Freiwillig */
+  vorname?: string
   praxisTelefon: string
   terminportal: string
   videosprechstunde: string
   /** 0 = Sonntag ... 6 = Samstag */
   erinnerungTag: number
   erinnerungZeit: string
+  /** Fehlt bei älteren Daten, dann gilt die Einstellung des Handys */
+  darstellung?: Darstellung
 }
 
 export interface AppDaten {

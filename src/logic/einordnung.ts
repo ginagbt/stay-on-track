@@ -53,3 +53,21 @@ export function hinweiseFuer(stufe: Stufe, beschwerden: Beschwerden): HinweisBlo
   if (!regelwerk.stufen[stufe].hinweiseZeigen || ids.length === 0) return []
   return [...ids, 'allgemein' as const].map((id) => ({ id, ...regelwerk.hinweise[id] }))
 }
+
+export interface EinzelHinweis {
+  id: HinweisBlock['id']
+  text: string
+}
+
+/**
+ * Teilt die Hinweise in die ersten drei und den Rest. Reihum aus jeder Beschwerde,
+ * damit keine untergeht. Allgemeine Hinweise kommen zuletzt.
+ */
+export function hinweiseAufteilen(bloecke: HinweisBlock[], anzahl = 3) {
+  const einzeln = (b: HinweisBlock) => b.texte.map((text): EinzelHinweis => ({ id: b.id, text }))
+  const eigene = bloecke.filter((b) => b.id !== 'allgemein').map(einzeln)
+  const reihum: EinzelHinweis[] = []
+  for (let i = 0; eigene.some((l) => i < l.length); i++) for (const l of eigene) if (l[i]) reihum.push(l[i])
+  const alle = [...reihum, ...bloecke.filter((b) => b.id === 'allgemein').flatMap(einzeln)]
+  return { erste: alle.slice(0, anzahl), weitere: alle.slice(anzahl) }
+}

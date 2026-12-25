@@ -39,3 +39,10 @@ export function naechsteEingabe(letzterEintrag: Datum | null, erinnerungTag: num
   const start = plusTage(letzterEintrag, 4)
   return plusTage(start, (erinnerungTag - wochentag(start) + 7) % 7)
 }
+
+/** Zum Beispiel "Montag, 5. Januar" */
+export const formatTag = (datum: Datum) =>
+  new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(alsUtc(datum))
+
+/** Fortlaufende Nummer der Kalenderwoche, wechselt jeden Montag */
+export const wochennummer = (datum: Datum) => Math.floor((alsUtc(datum) / TAG_MS + 3) / 7)
