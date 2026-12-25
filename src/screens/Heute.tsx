@@ -1,5 +1,6 @@
 import { CalendarDays, Check, ChevronRight, ClipboardList, ClipboardPlus, Lightbulb, Phone, Smile, TrendingUp, Undo2 } from 'lucide-react'
 import { useState } from 'react'
+import { AnbieterHinweis, AnbieterKnopf } from '../components/Anbieter'
 import { AppSymbol, Aufklappen, StufenAbzeichen, Titel } from '../components/Bausteine'
 import { Strecke } from '../components/Strecke'
 import { formatTag, heute, naechsteEingabe, tageZwischen, wochennummer } from '../logic/datum'
@@ -16,9 +17,10 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
   const letzter = eintraege.at(-1)
   const naechste = naechsteEingabe(letzter?.datum ?? null, einstellungen.erinnerungTag, stichtag)
   const faellig = naechste <= stichtag
-  // Bei Stufe 2 und 3 wäre "Du bist auf Kurs" irreführend, bei Stufe 3 ein Tipp zur Selbsthilfe ebenso
+  // Bei Stufe 2 und 3 wäre "Du bist auf Kurs" irreführend
   const aufKurs = !letzter || letzter.stufe === 1
-  const tippZeigen = letzter?.stufe !== 3
+  // Bei Stufe 3 zählt nur die sofortige Abklärung, also weder Tipps noch Online-Buchung
+  const warnzeichen = letzter?.stufe === 3
   const tipps = regelwerk.hinweise.allgemein
   const tipp = tipps.texte[wochennummer(stichtag) % tipps.texte.length]
 
@@ -108,7 +110,16 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
         Beschwerden eintragen
       </a>
 
-      {tippZeigen && (
+      {!warnzeichen && (
+        <section className="termine">
+          <h2>Mit einer Ärztin oder einem Arzt sprechen</h2>
+          <AnbieterKnopf art="terminportal" eigenerLink={einstellungen.terminportal} />
+          <AnbieterKnopf art="videosprechstunde" eigenerLink={einstellungen.videosprechstunde} />
+          <AnbieterHinweis />
+        </section>
+      )}
+
+      {!warnzeichen && (
         <section className="karte tipp">
           <h2>
             <Lightbulb aria-hidden="true" />

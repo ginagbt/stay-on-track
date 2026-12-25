@@ -88,6 +88,8 @@ button.textknopf { width: auto; min-height: 48px; margin: 0; padding: 0 8px; bor
 button.icon-knopf { width: 48px; min-height: 48px; margin: 0; padding: 0; border: 0; background: none; color: var(--text); }
 .icon-knopf svg { color: inherit; }
 
+.termine { margin: 32px 0 24px; }
+.termine .knopf { margin: 12px 0; }
 .anbieter span { flex: 1; text-align: left; }
 .anbieter svg.extern { width: 18px; height: 18px; color: var(--neben); }
 

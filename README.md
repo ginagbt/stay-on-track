@@ -51,7 +51,7 @@ Alle Eingaben liegen nur im Browserspeicher des Geräts (localStorage). Es gibt 
 - **Erinnerung:** Die App erzeugt aus Wochentag und Uhrzeit einen wöchentlichen Termin (.ics) für den Handykalender. Sie sendet selbst keine Benachrichtigungen. Nach einer Änderung den Termin neu übernehmen und den alten im Kalender löschen.
 - **„Mir geht’s gut diese Woche“:** speichert einen Eintrag ohne Beschwerden mit einem Tipp. Die Warnzeichen W1 und W2 werden dabei nicht abgefragt und gelten als „Nein“.
 - **„Du bist auf Kurs“:** erscheint nur ohne Eintrag oder wenn der letzte Eintrag Stufe 1 hat. Nach Stufe 3 entfällt auch der Tipp der Woche.
-- **Doctolib und TeleClinic:** erscheinen nur bei Stufe 2 und nur als Links. Ein eigener Link der Praxis hat Vorrang. Name, Adresse und Beschriftung stehen in `regelwerk.json` unter `anbieter`. Es sind Beispielanbieter ohne Kooperation, deshalb nur mit Namen und ohne Logo.
+- **Doctolib und TeleClinic:** erscheinen auf „Heute“ und bei Stufe 2, nur als Links. Nach einem Eintrag mit Stufe 3 sind sie ausgeblendet. Ein eigener Link der Praxis hat Vorrang. Name, Adresse und Beschriftung stehen in `regelwerk.json` unter `anbieter`. Es sind Beispielanbieter ohne Kooperation, deshalb nur mit Namen und ohne Logo.
 - **Farben:** Flächen und Schrift nutzen teils ein dunkleres Türkis als #0B8A8F, weil weiße Schrift darauf WCAG AA (4,5:1) knapp verfehlt.
 - **Datenverlust:** Offene Fenster gleichen sich ab, unlesbare Daten bleiben als Kopie erhalten. Löscht das Handy den Browserspeicher, sind die Einträge trotzdem weg.
 - **Dosis:** Senkung der Dosis und Wechsel des Wirkstoffs werden nicht als eigenes Ereignis erfasst.
