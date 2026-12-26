@@ -9,6 +9,8 @@ const csp =
 
 export default defineConfig({
   base: './', // relative Pfade, damit die App unter jeder GitHub-Pages-Adresse läuft
+  // Zusatzteile von jsPDF (HTML und SVG in PDF umwandeln), die die App nie aufruft
+  build: { rolldownOptions: { external: ['html2canvas', 'dompurify', 'canvg'] } },
   plugins: [
     react(),
     {

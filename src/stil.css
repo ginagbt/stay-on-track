@@ -91,6 +91,7 @@ button svg, .knopf svg { color: var(--primaer); }
 .knopf small { display: block; font-size: 15px; font-weight: 400; }
 button.haupt, .knopf.haupt { background: var(--primaer-kraeftig); border-color: var(--primaer-kraeftig); color: var(--auf-primaer); }
 .haupt svg, .notruf svg, .gefahr svg, .textknopf svg { color: inherit; }
+button.mit-hinweis { margin-bottom: 0; }
 .haupt:disabled { opacity: 0.45; cursor: default; }
 button.gefahr { color: var(--fehler); border-color: var(--fehler); }
 /* Dunkleres Rot als die Ampel, damit weiße Schrift gut lesbar ist */
