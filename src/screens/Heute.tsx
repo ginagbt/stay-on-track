@@ -1,7 +1,7 @@
 import { CalendarDays, Check, ChevronRight, ClipboardList, ClipboardPlus, Lightbulb, Phone, Smile, TrendingUp, Undo2 } from 'lucide-react'
 import { useState } from 'react'
 import { AnbieterHinweis } from '../components/Anbieter'
-import { AppSymbol, Aufklappen, StufenAbzeichen, StufenSymbol, Titel } from '../components/Bausteine'
+import { AppSymbol, StufenAbzeichen, StufenSymbol, Titel } from '../components/Bausteine'
 import { AuswahlFeld } from '../components/AuswahlFeld'
 import { KontaktWeg } from '../components/KontaktWeg'
 import { Strecke } from '../components/Strecke'
@@ -12,6 +12,7 @@ import type { AppDaten } from '../logic/typen'
 
 export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDaten) => boolean }) {
   const [geradeGespeichert, setGeradeGespeichert] = useState<string | null>(null)
+  const [quelleOffen, setQuelleOffen] = useState(false)
   const [praxisOffen, setPraxisOffen] = useState(false)
   const { einstellungen, eintraege } = daten
   const stichtag = heute()
@@ -128,12 +129,17 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
             <Lightbulb aria-hidden="true" />
             Tipp der Woche
           </h2>
-          <p>{tipp}</p>
-          <Aufklappen titel="Quelle">
+          <p>
+            {tipp}{' '}
+            <button type="button" className="quelle-link" aria-expanded={quelleOffen} onClick={() => setQuelleOffen(!quelleOffen)}>
+              Quelle
+            </button>
+          </p>
+          {quelleOffen && (
             <p className="neben">
               {regelwerk.texte.kennzeichnung}. {tipps.quelle}
             </p>
-          </Aufklappen>
+          )}
         </section>
       )}
 
@@ -143,7 +149,7 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
             <Phone aria-hidden="true" />
           </span>
           <strong>Meine Praxis</strong>
-          <span className="neben">Anrufen, Termin, Video</span>
+          <span className="neben">{warnzeichen ? 'Anrufen' : 'Anrufen, Termin, Video'}</span>
         </button>
         <a className="karte kachel" href="#/verlauf">
           <span className="icon-kreis">
@@ -159,9 +165,14 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
       {praxisOffen && (
         <AuswahlFeld titel="Meine Praxis" schliessen={() => setPraxisOffen(false)}>
           <KontaktWeg art="praxis" e={einstellungen} stufe={1} />
-          <KontaktWeg art="terminportal" e={einstellungen} stufe={1} />
-          <KontaktWeg art="videosprechstunde" e={einstellungen} stufe={1} />
-          <AnbieterHinweis e={einstellungen} />
+          {/* Nach Stufe 3 keine Online-Buchung */}
+          {!warnzeichen && (
+            <>
+              <KontaktWeg art="terminportal" e={einstellungen} stufe={1} />
+              <KontaktWeg art="videosprechstunde" e={einstellungen} stufe={1} />
+              <AnbieterHinweis e={einstellungen} />
+            </>
+          )}
         </AuswahlFeld>
       )}
     </>
