@@ -1,0 +1,11 @@
+# Projektregeln Stay on Track
+- Prototyp für eine Masterarbeit (Design Science Research), PWA mit Vite, React, TypeScript
+- Fachliche Grundlage ist ausschließlich src/rules/regelwerk.json. Keine eigenen medizinischen Inhalte, Schwellen oder Hinweise erfinden. Wenn etwas fehlt, nachfragen.
+- Die App gibt keine Dosisempfehlung, stellt keine Diagnose und leitet keine Daten automatisch weiter.
+- Keine Netzwerkaufrufe, kein Tracking, alle Daten nur lokal.
+- Anrede in der App immer "du", einfache Sprache, kurze Sätze.
+- Reihenfolge der Wirkstoffe überall: Tirzepatid vor Semaglutid.
+- Optik: clean, viel Weißraum, Türkis #0B8A8F als einziger kräftiger Akzent, Karten mit 16 px Radius, Dunkelmodus muss immer mitgedacht werden. Ampel nie nur über Farbe, immer mit Symbol und Wort.
+- Tests F1 bis F4 müssen nach jeder Änderung bestehen.
+- Nach jedem abgeschlossenen Schritt ein Git-Commit mit verständlicher Nachricht auf Deutsch.
+- Erkläre kurz und verständlich, was du geändert hast, da ich keine Programmiererfahrung habe.
