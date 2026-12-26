@@ -1,10 +1,10 @@
 import { CalendarDays, Check, ChevronRight, ClipboardList, ClipboardPlus, Lightbulb, Smile, TrendingUp, Undo2 } from 'lucide-react'
 import { useState } from 'react'
 import { AnbieterHinweis } from '../components/Anbieter'
-import { AppSymbol, Aufklappen, StufenAbzeichen, Titel } from '../components/Bausteine'
+import { AppSymbol, Aufklappen, StufenAbzeichen, StufenSymbol, Titel } from '../components/Bausteine'
 import { KontaktWeg } from '../components/KontaktWeg'
 import { Strecke } from '../components/Strecke'
-import { formatTag, heute, naechsteEingabe, tageZwischen, wochennummer } from '../logic/datum'
+import { formatTag, heute, tageZwischen, wocheneintrag, wochennummer } from '../logic/datum'
 import { neuerEintrag } from '../logic/eintrag'
 import { formatMg, regelwerk, wirkstoffVon } from '../logic/regelwerk'
 import type { AppDaten } from '../logic/typen'
@@ -15,8 +15,7 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
   const stichtag = heute()
   const dosis = daten.dosen.at(-1)!
   const letzter = eintraege.at(-1)
-  const naechste = naechsteEingabe(letzter?.datum ?? null, stichtag)
-  const faellig = naechste <= stichtag
+  const { faellig, naechster } = wocheneintrag(letzter?.datum ?? null, einstellungen.erinnerungTag, stichtag)
   // Bei Stufe 2 und 3 wäre "Du bist auf Kurs" irreführend
   const aufKurs = !letzter || letzter.stufe === 1
   const warnzeichen = letzter?.stufe === 3
@@ -59,7 +58,19 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
         </p>
       </section>
 
-      {faellig || !letzter ? (
+      {/* Nach Stufe 3 zählt nur die sofortige Abklärung: Warnkarte ganz oben, kein Wochenstatus, keine Online-Buchung */}
+      {warnzeichen ? (
+        <section className="karte rand-3 warnkarte">
+          <div className="zeile">
+            <StufenSymbol stufe={3} gross />
+            <h2>{regelwerk.stufen[3].name}</h2>
+          </div>
+          <p className="aussage">{regelwerk.stufen[3].text}</p>
+          {regelwerk.stufen[3].kontakte.map((k) => (
+            <KontaktWeg key={k} art={k} e={einstellungen} stufe={3} />
+          ))}
+        </section>
+      ) : faellig || !letzter ? (
         <section className="karte zeile">
           <span className="icon-kreis bernstein">
             <CalendarDays aria-hidden="true" />
@@ -77,7 +88,7 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
           <div>
             <h2>Diese Woche erledigt</h2>
             <StufenAbzeichen stufe={letzter.stufe} />
-            <p className="neben">Nächster Eintrag: <span className="zusammen">{formatTag(naechste)}</span></p>
+            <p className="neben">Nächster Eintrag: <span className="zusammen">{formatTag(naechster)}</span></p>
           </div>
           <ChevronRight className="pfeil" aria-hidden="true" />
         </a>
@@ -97,8 +108,7 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
           </div>
         )}
       </div>
-      {/* Nach einem Eintrag am selben Tag ausgeblendet, damit nichts doppelt gespeichert wird */}
-      {letzter?.datum !== stichtag && (
+      {faellig && (
         <button type="button" className="haupt" onClick={allesGut}>
           <Smile aria-hidden="true" />
           Mir geht’s gut diese Woche
@@ -109,20 +119,15 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
         Beschwerden eintragen
       </a>
 
-      {/* Bei Stufe 3 zählt nur die sofortige Abklärung, deshalb dann ohne Online-Buchung */}
-      <section className="karte termine">
-        <h2>{warnzeichen ? regelwerk.stufen[3].text : 'Meine Praxis'}</h2>
-        {warnzeichen ? (
-          regelwerk.stufen[3].kontakte.map((k) => <KontaktWeg key={k} art={k} e={einstellungen} stufe={3} />)
-        ) : (
-          <>
-            <KontaktWeg art="praxis" e={einstellungen} stufe={1} />
-            <KontaktWeg art="terminportal" e={einstellungen} stufe={1} />
-            <KontaktWeg art="videosprechstunde" e={einstellungen} stufe={1} />
-            <AnbieterHinweis e={einstellungen} />
-          </>
-        )}
-      </section>
+      {!warnzeichen && (
+        <section className="karte termine">
+          <h2>Meine Praxis</h2>
+          <KontaktWeg art="praxis" e={einstellungen} stufe={1} />
+          <KontaktWeg art="terminportal" e={einstellungen} stufe={1} />
+          <KontaktWeg art="videosprechstunde" e={einstellungen} stufe={1} />
+          <AnbieterHinweis e={einstellungen} />
+        </section>
+      )}
 
       {!warnzeichen && (
         <section className="karte tipp">

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatTag, heute, naechsteEingabe, plusTage, tageZwischen, wochennummer } from './datum'
+import { formatTag, heute, plusTage, tageZwischen, wocheneintrag, wochennummer } from './datum'
 import { einordnen, hinweiseAufteilen, hinweiseFuer, type Eingabe } from './einordnung'
 import { regelwerk, skalenwert } from './regelwerk'
 import type { Bewertung } from './typen'
@@ -114,9 +114,18 @@ describe('Datum', () => {
     expect(wochennummer('2026-01-05')).toBe(wochennummer('2026-01-04') + 1)
     expect(wochennummer('2026-01-11')).toBe(wochennummer('2026-01-05'))
   })
-  it('macht den Wocheneintrag genau 7 Tage nach dem letzten fällig, den ersten sofort', () => {
-    expect(naechsteEingabe(null, STICHTAG)).toBe(STICHTAG)
-    expect(naechsteEingabe('2026-12-18', STICHTAG)).toBe('2026-12-25')
-    expect(naechsteEingabe('2026-12-28', STICHTAG)).toBe('2027-01-04')
+  it('richtet den Wocheneintrag nach dem eingestellten Wochentag', () => {
+    const sonntag = 0
+    // 20.12. und 27.12.2026 sind Sonntage
+    expect(wocheneintrag(null, sonntag, '2026-12-23').faellig).toBe(true)
+    expect(wocheneintrag('2026-12-19', sonntag, '2026-12-20').faellig).toBe(true)
+    expect(wocheneintrag('2026-12-20', sonntag, '2026-12-20')).toEqual({ faellig: false, naechster: '2026-12-27' })
+    expect(wocheneintrag('2026-12-19', sonntag, '2026-12-26').faellig).toBe(true)
+  })
+  it('verschiebt den Rhythmus nicht durch zusätzliche Einträge', () => {
+    for (const eintrag of ['2026-12-20', '2026-12-23', '2026-12-26']) {
+      expect(wocheneintrag(eintrag, 0, '2026-12-26')).toEqual({ faellig: false, naechster: '2026-12-27' })
+      expect(wocheneintrag(eintrag, 0, '2026-12-27').faellig).toBe(true)
+    }
   })
 })

@@ -48,11 +48,12 @@ Alle Eingaben liegen nur im Browserspeicher des Geräts (localStorage). Es gibt 
 
 - **B2:** greift, wenn die Schwere höher ist als im direkt vorherigen Eintrag und die Beschwerde in beiden Einträgen vorkommt.
 - **Häufigkeit:** wird erfasst, beeinflusst die Stufe aber nicht. Beispiel: „fast ständiges“ Erbrechen mit Schwere „mäßig“ ergibt in den ersten 28 Tagen Stufe 1, wenn keine andere Regel greift. Fachlich zu klären.
-- **Fälligkeit:** Der Wocheneintrag wird genau 7 Tage nach dem letzten Eintrag fällig, der erste sofort. Wochentag und Uhrzeit gelten nur für den Kalendertermin.
+- **Fälligkeit:** Der Wocheneintrag ist ab dem Wochentag fällig, der in der Erinnerung eingestellt ist. So passen Kalender und App zusammen. Er gilt als erledigt, sobald es seit dem letzten fälligen Tag (dieser eingeschlossen) einen Eintrag gibt. Zusätzliche Einträge verschieben den Rhythmus nicht. Der allererste Eintrag ist sofort fällig.
+- **Nach Stufe 3:** „Heute“ zeigt ganz oben die Warnkarte statt des Wochenstatus, bis ein neuer Eintrag eine andere Stufe ergibt.
 - **Erinnerung:** Die App erzeugt aus Wochentag und Uhrzeit einen wöchentlichen Termin (.ics) für den Handykalender. Sie sendet selbst keine Benachrichtigungen. Nach einer Änderung den Termin neu übernehmen und den alten im Kalender löschen.
 - **„Mir geht’s gut diese Woche“:** speichert einen Eintrag ohne Beschwerden mit einem Tipp. Die Warnzeichen W1 und W2 werden dabei nicht abgefragt und gelten als „Nein“.
 - **„Du bist auf Kurs“:** erscheint nur ohne Eintrag oder wenn der letzte Eintrag Stufe 1 hat. Nach Stufe 3 entfällt auch der Tipp der Woche.
-- **Doctolib und TeleClinic:** sind Beispielanbieter ohne Kooperation und nur verlinkt. Erst beim Antippen öffnet sich ihre Seite. In den Einstellungen lassen sie sich durch einen eigenen Link ersetzen oder ausblenden. Die Knöpfe stehen auf „Heute“ unter „Meine Praxis“ und im Ergebnis bei Stufe 2. Nach einem Eintrag mit Stufe 3 zeigt „Heute“ stattdessen nur die Anrufknöpfe.
+- **Doctolib und TeleClinic:** sind Beispielanbieter ohne Kooperation und nur verlinkt. Erst beim Antippen öffnet sich ihre Seite. In den Einstellungen lassen sie sich durch einen eigenen Link ersetzen oder ausblenden. Die Knöpfe stehen auf „Heute“ unter „Meine Praxis“ und im Ergebnis bei Stufe 2. Nach einem Eintrag mit Stufe 3 sind sie auf „Heute“ ausgeblendet.
 - **Farben:** Türkis #0B8A8F ist der einzige kräftige Akzent. Flächen mit weißer Schrift nutzen #0A7F84, weil Weiß auf #0B8A8F nur einen Kontrast von 4,16:1 hat und WCAG AA 4,5:1 verlangt. Kleine türkise Schrift nutzt aus demselben Grund #086A6E.
 - **Mehrere Beschwerden:** Hinweise stehen nach Beschwerde gruppiert. Bei Durchfall und Verstopfung zusammen widersprechen sich die Angaben zu Ballaststoffen. Fachlich zu klären.
 - **Datenverlust:** Offene Fenster gleichen sich ab, unlesbare Daten bleiben als Kopie erhalten. Löscht das Handy den Browserspeicher, sind die Einträge trotzdem weg.

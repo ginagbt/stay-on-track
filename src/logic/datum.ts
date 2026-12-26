@@ -30,8 +30,17 @@ export function formatDatum(datum: Datum): string {
   return `${t}.${m}.${j}`
 }
 
-/** Der Wocheneintrag wird genau 7 Tage nach dem letzten Eintrag fällig, der erste sofort. */
-export const naechsteEingabe = (letzterEintrag: Datum | null, stichtag: Datum): Datum => (letzterEintrag ? plusTage(letzterEintrag, 7) : stichtag)
+/**
+ * Der Rhythmus folgt dem Wochentag aus der Erinnerung. Erledigt ist die Woche, sobald es seit dem
+ * letzten fälligen Tag (dieser eingeschlossen) einen Eintrag gibt. Der allererste Eintrag ist sofort fällig.
+ */
+export function wocheneintrag(letzterEintrag: Datum | null, erinnerungTag: number, stichtag: Datum): { faellig: boolean; naechster: Datum } {
+  const letzterFaelligerTag = plusTage(stichtag, -((wochentag(stichtag) - erinnerungTag + 7) % 7))
+  return {
+    faellig: letzterEintrag === null || letzterEintrag < letzterFaelligerTag,
+    naechster: plusTage(letzterFaelligerTag, 7),
+  }
+}
 
 /** Zum Beispiel "Montag, 5. Januar" */
 export const formatTag = (datum: Datum) =>

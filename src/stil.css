@@ -91,6 +91,9 @@ button.icon-knopf { width: 48px; min-height: 48px; margin: 0; padding: 0; border
 .icon-knopf svg { color: inherit; }
 
 .termine .knopf { margin: 12px 0; }
+.warnkarte { border-width: 2px; }
+.warnkarte h2 { font-size: 24px; }
+.warnkarte .knopf { margin: 12px 0; }
 .letzter { font-weight: 600; min-height: 56px; }
 .letzter span { flex: 1; }
 .letzter > svg:first-child { color: var(--primaer); }
