@@ -1,7 +1,7 @@
 import { CalendarDays, Check, ChevronRight, ClipboardList, ClipboardPlus, Lightbulb, Phone, Smile, TrendingUp, Undo2 } from 'lucide-react'
 import { useState } from 'react'
 import { AnbieterHinweis } from '../components/Anbieter'
-import { AppSymbol, StufenAbzeichen, StufenSymbol, Titel } from '../components/Bausteine'
+import { AppSymbol, Quelle, StufenAbzeichen, StufenSymbol, Titel } from '../components/Bausteine'
 import { AuswahlFeld } from '../components/AuswahlFeld'
 import { KontaktWeg } from '../components/KontaktWeg'
 import { Rueckfrage } from '../components/Rueckfrage'
@@ -148,8 +148,9 @@ export function Start({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
           </h2>
           {tipp.id !== 'allgemein' && <p className="tipp-zu">Zu: {beschwerdeName(tipp.id)}</p>}
           <p>{tipp.text}</p>
-          <small className="quelle">Quelle: {tipp.quelle}</small>
-          <small className="quelle">{regelwerk.texte.kennzeichnung}.</small>
+          <Quelle>
+            {regelwerk.texte.kennzeichnung}. {tipp.quelle}
+          </Quelle>
         </section>
       )}
 

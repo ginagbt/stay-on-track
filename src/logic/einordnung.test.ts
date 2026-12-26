@@ -88,7 +88,7 @@ describe('Ausgabe', () => {
     const leicht = bewertung('leicht')
     const { erste, weitere } = hinweiseAufteilen(hinweiseFuer(1, { uebelkeit: leicht, durchfall: leicht, verstopfung: leicht }))
     expect(erste.map((h) => h.id)).toEqual(['uebelkeit', 'durchfall', 'verstopfung'])
-    expect(erste.length + weitere.length).toBe(4 + 5 + 5 + 9)
+    expect(erste.length + weitere.length).toBe(4 + 4 + 3 + 8)
     expect(hinweiseAufteilen(hinweiseFuer(1, { bauchschmerzen: leicht })).erste.map((h) => h.id)).toEqual(Array(3).fill('allgemein'))
   })
   it('spricht überall mit "du" an', () => {
@@ -101,6 +101,27 @@ describe('Ausgabe', () => {
   it('hat je Gruppe die festgelegte Zahl an Hinweisen, keinen doppelt', () => {
     const anzahl = Object.fromEntries(Object.entries(regelwerk.hinweise).map(([id, h]) => [id, new Set(h.texte.map((t) => t.text)).size]))
     expect(anzahl).toEqual({ allgemein: 9, uebelkeit: 4, erbrechen: 3, durchfall: 5, verstopfung: 5, sodbrennen: 5, bauchschmerzen: 0 })
+  })
+  it('zeigt in keiner Kombination von Beschwerden Tipps, die sich widersprechen', () => {
+    const HUNGER = 'Iss nur, wenn du Hunger hast.'
+    const STUNDEN = 'Iss morgens etwas Kleines und danach alle 3 bis 4 Stunden eine kleine Mahlzeit.'
+    const mehr = ['Iss ausreichend Ballaststoffe.', 'Steigere Ballaststoffe langsam, zum Beispiel mit Trockenpflaumen.']
+    const weniger = ['Iss vorübergehend weniger Ballaststoffe.', 'Iss in den ersten Tagen nach einer Erhöhung weniger Fettiges und weniger Ballaststoffreiches.']
+    const paare = [[HUNGER, STUNDEN], ...mehr.flatMap((m) => weniger.map((w) => [m, w]))]
+    const alle = Object.values(regelwerk.hinweise).flatMap((h) => h.texte.map((t) => t.text))
+    // Ein Tippfehler im Regelwerk würde einen Widerspruch unbemerkt durchlassen
+    for (const text of [...paare.flat(), ...regelwerk.widersprueche.flatMap((w) => w.ausblenden)]) expect(alle).toContain(text)
+    const ids = regelwerk.beschwerden.map((b) => b.id)
+    for (let n = 1; n < 2 ** ids.length; n++) {
+      const gewaehlt = ids.filter((_, i) => n & (1 << i))
+      const bloecke = hinweiseFuer(1, Object.fromEntries(gewaehlt.map((id) => [id, bewertung('leicht')])))
+      const texte = bloecke.flatMap((b) => b.texte.map((t) => t.text))
+      for (const [a, b] of paare) expect(texte.includes(a) && texte.includes(b), `${gewaehlt.join('+')}: ${a} / ${b}`).toBe(false)
+      for (const b of bloecke) if (b.id !== 'bauchschmerzen') expect(b.texte.length).toBeGreaterThan(0)
+    }
+  })
+  it('blendet einzeln eingetragen nichts von der Beschwerde aus', () => {
+    for (const { id } of regelwerk.beschwerden) expect(hinweiseFuer(1, { [id]: bewertung('leicht') })[0].texte).toEqual(regelwerk.hinweise[id].texte)
   })
   it('Tirzepatid steht vor Semaglutid', () => {
     expect(regelwerk.wirkstoffe.map((w) => w.id)).toEqual(['tirzepatid', 'semaglutid'])

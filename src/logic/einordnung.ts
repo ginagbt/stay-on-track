@@ -47,11 +47,15 @@ export interface HinweisBlock extends Hinweisgruppe {
   id: 'allgemein' | BeschwerdeId
 }
 
-/** Selbsthilfe-Hinweise zu einem Ergebnis. Bei Stufe 3 immer leer. */
+/** Selbsthilfe-Hinweise zu einem Ergebnis, ohne solche, die sich widersprechen. Bei Stufe 3 immer leer. */
 export function hinweiseFuer(stufe: Stufe, beschwerden: Beschwerden): HinweisBlock[] {
   const ids = regelwerk.beschwerden.map((b) => b.id).filter((id) => beschwerden[id])
   if (!regelwerk.stufen[stufe].hinweiseZeigen || ids.length === 0) return []
-  return [...ids, 'allgemein' as const].map((id) => ({ id, ...regelwerk.hinweise[id] }))
+  const ausgeblendet = regelwerk.widersprueche.filter((w) => w.beschwerden.every((id) => ids.includes(id))).flatMap((w) => w.ausblenden)
+  return [...ids, 'allgemein' as const].map((id) => {
+    const gruppe = regelwerk.hinweise[id]
+    return { id, ...gruppe, texte: gruppe.texte.filter((t) => !ausgeblendet.includes(t.text)) }
+  })
 }
 
 export interface EinzelHinweis extends TextMitQuelle {

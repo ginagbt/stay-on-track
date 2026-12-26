@@ -1,5 +1,5 @@
 import { Check, ChevronDown, CircleAlert, Contrast, Droplets, Flame, Hourglass, Info, Leaf, Toilet, Waves, Zap, type LucideIcon } from 'lucide-react'
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { regelwerk } from '../logic/regelwerk'
 import type { BeschwerdeId, Stufe } from '../logic/typen'
 
@@ -60,6 +60,19 @@ export function Aufklappen({ titel, children }: { titel: string; children: React
       </summary>
       {children}
     </details>
+  )
+}
+
+/** Kleine Zeile „Quelle“, der Text dazu erscheint erst nach dem Antippen */
+export function Quelle({ children }: { children: ReactNode }) {
+  const [offen, setOffen] = useState(false)
+  return (
+    <>
+      <button type="button" className="quelle-link" aria-expanded={offen} onClick={() => setOffen(!offen)}>
+        Quelle
+      </button>
+      {offen && <small className="quelle">{children}</small>}
+    </>
   )
 }
 

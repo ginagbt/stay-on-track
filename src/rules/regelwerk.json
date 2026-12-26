@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.5.1",
   "skalen": {
     "haeufigkeit": [
       "nie",
@@ -348,6 +348,38 @@
       }
     }
   },
+  "widersprueche": [
+    {
+      "beschwerden": [
+        "uebelkeit"
+      ],
+      "ausblenden": [
+        "Iss nur, wenn du Hunger hast."
+      ]
+    },
+    {
+      "beschwerden": [
+        "durchfall",
+        "verstopfung"
+      ],
+      "ausblenden": [
+        "Iss vorübergehend weniger Ballaststoffe.",
+        "Iss ausreichend Ballaststoffe.",
+        "Steigere Ballaststoffe langsam, zum Beispiel mit Trockenpflaumen."
+      ]
+    },
+    {
+      "beschwerden": [
+        "erbrechen",
+        "verstopfung"
+      ],
+      "ausblenden": [
+        "Iss in den ersten Tagen nach einer Erhöhung weniger Fettiges und weniger Ballaststoffreiches.",
+        "Iss ausreichend Ballaststoffe.",
+        "Steigere Ballaststoffe langsam, zum Beispiel mit Trockenpflaumen."
+      ]
+    }
+  ],
   "texte": {
     "dosisSatz": "Ob die Dosis angepasst wird, entscheidet deine Ärztin oder dein Arzt.",
     "dosiserhoehung": {

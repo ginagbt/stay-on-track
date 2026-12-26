@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUp, ArrowUpFromLine, type LucideIcon } from 'lucide-react'
+import { useState } from 'react'
 import { AnbieterHinweis } from '../components/Anbieter'
-import { Aufklappen, BESCHWERDE_ICONS, StufenSymbol, Titel } from '../components/Bausteine'
+import { Aufklappen, BESCHWERDE_ICONS, Quelle, StufenSymbol, Titel } from '../components/Bausteine'
 import { KontaktWeg } from '../components/KontaktWeg'
 import { formatDatum } from '../logic/datum'
 import { hinweiseAufteilen, hinweiseFuer, type EinzelHinweis } from '../logic/einordnung'
@@ -17,7 +18,7 @@ const PFEILE: Record<Richtung, LucideIcon> = {
 }
 
 /** Gruppiert nach Beschwerde, allgemeine Hinweise stehen getrennt am Ende */
-function HinweisGruppen({ hinweise }: { hinweise: EinzelHinweis[] }) {
+function HinweisGruppen({ hinweise, mitQuellen }: { hinweise: EinzelHinweis[]; mitQuellen: boolean }) {
   const reihenfolge = [...regelwerk.beschwerden.map((b) => b.id), 'allgemein' as const]
   return reihenfolge.filter((id) => hinweise.some((h) => h.id === id)).map((id) => {
     const Icon = BESCHWERDE_ICONS[id]
@@ -33,7 +34,7 @@ function HinweisGruppen({ hinweise }: { hinweise: EinzelHinweis[] }) {
             .map((h) => (
               <li key={h.text}>
                 {h.text}
-                <small className="quelle">Quelle: {h.quelle}</small>
+                {mitQuellen && <small className="quelle">Quelle: {h.quelle}</small>}
               </li>
             ))}
         </ul>
@@ -43,6 +44,7 @@ function HinweisGruppen({ hinweise }: { hinweise: EinzelHinweis[] }) {
 }
 
 export function Ergebnis({ eintrag, vorheriger, einstellungen }: { eintrag: Eintrag; vorheriger?: Eintrag; einstellungen: Einstellungen }) {
+  const [mitQuellen, setMitQuellen] = useState(false)
   const { stufe } = eintrag
   const text = regelwerk.stufen[stufe]
   const regel = regelwerk.regeln.find((r) => r.id === eintrag.regel)
@@ -74,7 +76,7 @@ export function Ergebnis({ eintrag, vorheriger, einstellungen }: { eintrag: Eint
         {!ohneBeschwerden && text.zusatzMitBeschwerden && (
           <div className="ergebnis-zusatz">
             {text.zusatzMitBeschwerden.text}
-            <small className="quelle">Quelle: {text.zusatzMitBeschwerden.quelle}</small>
+            <Quelle>{text.zusatzMitBeschwerden.quelle}</Quelle>
           </div>
         )}
       </section>
@@ -107,7 +109,7 @@ export function Ergebnis({ eintrag, vorheriger, einstellungen }: { eintrag: Eint
               <Icon aria-hidden="true" />
               <div>
                 {stattTipps.text}
-                <small className="quelle">Quelle: {stattTipps.quelle}</small>
+                <Quelle>{stattTipps.quelle}</Quelle>
               </div>
             </div>
           )
@@ -116,11 +118,16 @@ export function Ergebnis({ eintrag, vorheriger, einstellungen }: { eintrag: Eint
 
       {erste.length > 0 && (
         <section className="karte">
-          <h2>Das kannst du selbst tun</h2>
-          <HinweisGruppen hinweise={erste} />
+          <div className="kopf-mit-quellen">
+            <h2>Das kannst du selbst tun</h2>
+            <button type="button" className="quelle-link" aria-expanded={mitQuellen} onClick={() => setMitQuellen(!mitQuellen)}>
+              Quellen
+            </button>
+          </div>
+          <HinweisGruppen hinweise={erste} mitQuellen={mitQuellen} />
           {weitere.length > 0 && (
             <Aufklappen titel="Weitere Hinweise">
-              <HinweisGruppen hinweise={weitere} />
+              <HinweisGruppen hinweise={weitere} mitQuellen={mitQuellen} />
             </Aufklappen>
           )}
           {text.zusatz && <p>{text.zusatz}</p>}

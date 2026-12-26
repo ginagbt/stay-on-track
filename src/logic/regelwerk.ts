@@ -61,6 +61,8 @@ export interface Regelwerk {
   regeln: Regel[]
   stufen: Record<'1' | '2' | '3', StufenText>
   hinweise: Record<'allgemein' | BeschwerdeId, Hinweisgruppe>
+  /** Sind alle genannten Beschwerden eingetragen, entfallen diese Tipps, weil sie sich sonst widersprechen */
+  widersprueche: { beschwerden: BeschwerdeId[]; ausblenden: string[] }[]
   anbieter: Record<'terminportal' | 'videosprechstunde', Anbieter>
   texte: Record<
     'dosisSatz' | 'kennzeichnung' | 'keineBeratung' | 'prototyp' | 'aufKurs' | 'allesGut' | 'extern' | 'beispielanbieter' | 'anbieterWahl',

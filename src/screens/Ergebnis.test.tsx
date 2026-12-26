@@ -43,7 +43,6 @@ describe('Bauchschmerzen', () => {
       const html = zeige('tirzepatid', KEINE, { bauchschmerzen: wert })
       expect(html).toContain(stufe)
       expect(html).toContain(HINWEIS)
-      expect(html).toContain('Wharton et al., 2022b, Abschnitt 2.3.2')
       expect(html).toContain('Iss langsam.')
     }
   })
@@ -68,4 +67,11 @@ it('Die Vergleichskarte steht bei Stufe 1 und 2, nicht bei Stufe 3 und nicht bei
   expect(zeige('tirzepatid', KEINE, { uebelkeit: schwer }, vorher)).toContain('Übelkeit: gleich wie beim letzten Mal')
   expect(zeige('tirzepatid', { W1: true, W2: false }, { uebelkeit: schwer }, vorher)).not.toContain(KARTE)
   expect(zeige('tirzepatid', KEINE, { uebelkeit: leicht })).not.toContain(KARTE)
+})
+
+it('Quellen von Tipps und Hinweisen stehen erst nach dem Antippen da', () => {
+  const html = zeige('tirzepatid', KEINE, { uebelkeit: leicht, bauchschmerzen: leicht })
+  expect(html).toContain('aria-expanded="false"')
+  expect(html).not.toMatch(/Gorgojo|Wharton|Mozaffarian|Saha/)
+  expect(html).toContain('Fachliche Empfehlung, ersetzt keine ärztliche Beratung')
 })
