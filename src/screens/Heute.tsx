@@ -15,7 +15,7 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
   const stichtag = heute()
   const dosis = daten.dosen.at(-1)!
   const letzter = eintraege.at(-1)
-  const naechste = naechsteEingabe(letzter?.datum ?? null, einstellungen.erinnerungTag, stichtag)
+  const naechste = naechsteEingabe(letzter?.datum ?? null, stichtag)
   const faellig = naechste <= stichtag
   // Bei Stufe 2 und 3 wäre "Du bist auf Kurs" irreführend
   const aufKurs = !letzter || letzter.stufe === 1

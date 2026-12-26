@@ -30,15 +30,8 @@ export function formatDatum(datum: Datum): string {
   return `${t}.${m}.${j}`
 }
 
-/**
- * Nächste Wocheneingabe: der gewählte Wochentag, der einer Woche Abstand am nächsten liegt
- * (4 bis 10 Tage nach dem letzten Eintrag). Ohne Eintrag ist die Eingabe sofort fällig.
- */
-export function naechsteEingabe(letzterEintrag: Datum | null, erinnerungTag: number, stichtag: Datum): Datum {
-  if (!letzterEintrag) return stichtag
-  const start = plusTage(letzterEintrag, 4)
-  return plusTage(start, (erinnerungTag - wochentag(start) + 7) % 7)
-}
+/** Der Wocheneintrag wird genau 7 Tage nach dem letzten Eintrag fällig, der erste sofort. */
+export const naechsteEingabe = (letzterEintrag: Datum | null, stichtag: Datum): Datum => (letzterEintrag ? plusTage(letzterEintrag, 7) : stichtag)
 
 /** Zum Beispiel "Montag, 5. Januar" */
 export const formatTag = (datum: Datum) =>

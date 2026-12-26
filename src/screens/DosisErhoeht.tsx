@@ -1,9 +1,9 @@
 import { Info } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { Auswahl, Titel } from '../components/Bausteine'
+import { Auswahl, DosisHinweis, Titel } from '../components/Bausteine'
 import { Strecke } from '../components/Strecke'
 import { formatDatum, heute, plusTage } from '../logic/datum'
-import { formatMg, regelwerk, wirkstoffVon } from '../logic/regelwerk'
+import { formatMg, wirkstoffVon } from '../logic/regelwerk'
 import type { AppDaten } from '../logic/typen'
 
 export function DosisErhoeht({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDaten) => boolean }) {
@@ -25,10 +25,7 @@ export function DosisErhoeht({ daten, sichern }: { daten: AppDaten; sichern: (d:
           </p>
           <Strecke wirkstoff={wirkstoff.id} aktuell={mg!} />
         </section>
-        <p className="hinweis">
-          <Info aria-hidden="true" />
-          {regelwerk.texte.dosiserhoehung}
-        </p>
+        <DosisHinweis />
         <a className="knopf haupt" href="#/heute">
           Alles klar
         </a>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatTag, heute, naechsteEingabe, plusTage, tageZwischen, wochennummer, wochentag } from './datum'
+import { formatTag, heute, naechsteEingabe, plusTage, tageZwischen, wochennummer } from './datum'
 import { einordnen, hinweiseAufteilen, hinweiseFuer, type Eingabe } from './einordnung'
 import { regelwerk, skalenwert } from './regelwerk'
 import type { Bewertung } from './typen'
@@ -88,6 +88,7 @@ describe('Ausgabe', () => {
   })
   it('Jeder Hinweis hat eine Quelle', () => {
     for (const h of Object.values(regelwerk.hinweise)) expect(h.quelle).not.toBe('')
+    expect(regelwerk.texte.dosiserhoehung.quelle).not.toBe('')
   })
   it('Tirzepatid steht vor Semaglutid', () => {
     expect(regelwerk.wirkstoffe.map((w) => w.id)).toEqual(['tirzepatid', 'semaglutid'])
@@ -113,13 +114,9 @@ describe('Datum', () => {
     expect(wochennummer('2026-01-05')).toBe(wochennummer('2026-01-04') + 1)
     expect(wochennummer('2026-01-11')).toBe(wochennummer('2026-01-05'))
   })
-  it('legt die nächste Eingabe auf den gewählten Wochentag', () => {
-    expect(naechsteEingabe(null, 0, STICHTAG)).toBe(STICHTAG)
-    for (let tag = 0; tag < 7; tag++) {
-      const naechste = naechsteEingabe(STICHTAG, tag, STICHTAG)
-      expect(wochentag(naechste)).toBe(tag)
-      expect(tageZwischen(STICHTAG, naechste)).toBeGreaterThanOrEqual(4)
-      expect(tageZwischen(STICHTAG, naechste)).toBeLessThanOrEqual(10)
-    }
+  it('macht den Wocheneintrag genau 7 Tage nach dem letzten fällig, den ersten sofort', () => {
+    expect(naechsteEingabe(null, STICHTAG)).toBe(STICHTAG)
+    expect(naechsteEingabe('2026-12-18', STICHTAG)).toBe('2026-12-25')
+    expect(naechsteEingabe('2026-12-28', STICHTAG)).toBe('2027-01-04')
   })
 })

@@ -67,6 +67,10 @@ svg.lucide { width: 22px; height: 22px; flex: none; }
 .karte { display: block; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 16px; box-shadow: var(--schatten); padding: 16px; margin: 16px 0; }
 .karte > :last-child { margin-bottom: 0; }
 .hinweis { display: flex; gap: 12px; background: var(--primaer-zart); border-radius: 16px; padding: 16px; margin: 16px 0; }
+.mit-quelle { padding-bottom: 4px; }
+.mit-quelle > div { flex: 1; min-width: 0; }
+.mit-quelle p { margin: 0; }
+.mit-quelle details p { margin-bottom: 12px; }
 .hinweis svg { color: var(--primaer-text); }
 
 button, .knopf {

@@ -1,7 +1,7 @@
 import { CalendarPlus, Info, Trash2 } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { gehe } from '../App'
-import { AppSymbol, Auswahl, Titel } from '../components/Bausteine'
+import { AppSymbol, Auswahl, DosisHinweis, Titel } from '../components/Bausteine'
 import { heute, WOCHENTAGE } from '../logic/datum'
 import { dateiSpeichern } from '../logic/datei'
 import { kalenderdatei } from '../logic/kalender'
@@ -166,7 +166,7 @@ export function Einrichtung({ daten, sichern, loeschen, zumTelefon }: Props) {
             <span className="neben">Noch keine Erhöhung? Dann der Beginn deiner Therapie.</span>
             <input type="date" value={datum} max={heute()} onChange={(x) => setDatum(x.target.value)} />
           </label>
-          {!daten && datum && <p className="hinweis">{regelwerk.texte.dosiserhoehung}</p>}
+          {!daten && datum && <DosisHinweis />}
         </section>
 
         <section className="karte">

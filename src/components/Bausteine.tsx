@@ -1,4 +1,4 @@
-import { Check, ChevronDown, CircleAlert, Contrast, Droplets, Hourglass, Leaf, Toilet, Waves, Zap, type LucideIcon } from 'lucide-react'
+import { Check, ChevronDown, CircleAlert, Contrast, Droplets, Hourglass, Info, Leaf, Toilet, Waves, Zap, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { regelwerk } from '../logic/regelwerk'
 import type { BeschwerdeId, Stufe } from '../logic/typen'
@@ -59,6 +59,23 @@ export function Aufklappen({ titel, children }: { titel: string; children: React
       </summary>
       {children}
     </details>
+  )
+}
+
+export function DosisHinweis() {
+  const { text, quelle } = regelwerk.texte.dosiserhoehung
+  return (
+    <div className="hinweis mit-quelle">
+      <Info aria-hidden="true" />
+      <div>
+        <p>{text}</p>
+        <Aufklappen titel="Quelle">
+          <p className="neben">
+            {regelwerk.texte.kennzeichnung}. {quelle}
+          </p>
+        </Aufklappen>
+      </div>
+    </div>
   )
 }
 

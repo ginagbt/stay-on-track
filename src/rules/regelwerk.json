@@ -1,5 +1,5 @@
 {
-  "version": "v0.1",
+  "version": "v0.2",
   "skalen": {
     "haeufigkeit": [
       "nie",
@@ -89,7 +89,7 @@
         "warnzeichen": "W1"
       },
       "begruendung": "Du hast anhaltendes oder ungewöhnlich starkes Erbrechen mit Schwindel, Verwirrtheit oder Müdigkeit angegeben.",
-      "quelle": "Gorgojo-Martínez et al., 2022; Fachinformationen"
+      "quelle": "Gorgojo-Martínez et al., 2022; Eli Lilly Nederland B.V., 2026; Novo Nordisk A/S, 2026b"
     },
     {
       "id": "W2",
@@ -222,13 +222,16 @@
       ]
     },
     "bauchschmerzen": {
-      "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2",
+      "quelle": "Nur allgemeine Hinweise",
       "texte": []
     }
   },
   "texte": {
     "dosisSatz": "Ob die Dosis angepasst wird, entscheidet deine Ärztin oder dein Arzt.",
-    "dosiserhoehung": "In den Wochen nach einer Dosiserhöhung treten Übelkeit, Erbrechen und Durchfall häufiger auf und werden danach meist wieder weniger.",
+    "dosiserhoehung": {
+      "text": "In den Wochen nach einer Dosiserhöhung treten Übelkeit, Erbrechen und Durchfall häufiger auf und werden danach meist wieder weniger.",
+      "quelle": "Eli Lilly Nederland B.V., 2026; Novo Nordisk A/S, 2026b; Wharton et al., 2022a"
+    },
     "kennzeichnung": "Fachliche Empfehlung, ersetzt keine ärztliche Beratung",
     "keineBeratung": "Diese App ersetzt keine ärztliche Beratung. Sie stellt keine Diagnose und empfiehlt keine Dosis.",
     "prototyp": "Forschungsprototyp: bitte nur erfundene Daten eingeben",
