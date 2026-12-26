@@ -213,6 +213,14 @@
         {
           "text": "Meide sehr fettreiche oder zuckerreiche Speisen.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2; Saha et al., 2025"
+        },
+        {
+          "text": "Iss nur, wenn du Hunger hast.",
+          "quelle": "Wharton et al., 2022b, Abschnitt 2.1"
+        },
+        {
+          "text": "Meide scharfes Essen, vor allem in den ersten Wochen nach einer Erhöhung.",
+          "quelle": "Wharton et al., 2022b, Abschnitt 2.1"
         }
       ]
     },
@@ -224,7 +232,15 @@
         },
         {
           "text": "Probiere zum Beispiel Cracker, Apfel, Minze oder Ingwer.",
-          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2; Mozaffarian et al., 2025"
+        },
+        {
+          "text": "Iss morgens etwas Kleines und danach alle 3 bis 4 Stunden eine kleine Mahlzeit.",
+          "quelle": "Mozaffarian et al., 2025, Management of GI side effects"
+        },
+        {
+          "text": "Trink möglichst keinen Alkohol und weniger Sprudel.",
+          "quelle": "Mozaffarian et al., 2025; Wharton et al., 2022b, Abschnitt 2.3.1"
         }
       ]
     },
@@ -237,6 +253,10 @@
         {
           "text": "Iss kleinere Mengen, dafür öfter.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
+        },
+        {
+          "text": "Iss in den ersten Tagen nach einer Erhöhung weniger Fettiges und weniger Ballaststoffreiches.",
+          "quelle": "Mozaffarian et al., 2025, Management of GI side effects"
         }
       ]
     },
@@ -257,6 +277,10 @@
         {
           "text": "Geeignet sind zum Beispiel Brühe, Reis und Karotten.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
+        },
+        {
+          "text": "Meide große oder sehr fettige Mahlzeiten.",
+          "quelle": "Mozaffarian et al., 2025, Management of GI side effects"
         }
       ]
     },
@@ -273,6 +297,14 @@
         {
           "text": "Trink viel zuckerfreie Flüssigkeit.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
+        },
+        {
+          "text": "Steigere Ballaststoffe langsam, zum Beispiel mit Trockenpflaumen.",
+          "quelle": "Mozaffarian et al., 2025, Management of GI side effects"
+        },
+        {
+          "text": "Iss vorübergehend weniger sehr eiweißreiche oder fettreiche Speisen.",
+          "quelle": "Mozaffarian et al., 2025, Management of GI side effects"
         }
       ]
     },

@@ -80,7 +80,7 @@ describe('Ausgabe', () => {
     const leicht = bewertung('leicht')
     const { erste, weitere } = hinweiseAufteilen(hinweiseFuer(1, { uebelkeit: leicht, durchfall: leicht, verstopfung: leicht }))
     expect(erste.map((h) => h.id)).toEqual(['uebelkeit', 'durchfall', 'verstopfung'])
-    expect(erste.length + weitere.length).toBe(2 + 4 + 3 + 7)
+    expect(erste.length + weitere.length).toBe(4 + 5 + 5 + 9)
     expect(hinweiseAufteilen(hinweiseFuer(1, { bauchschmerzen: leicht })).erste.map((h) => h.id)).toEqual(Array(3).fill('allgemein'))
   })
   it('spricht überall mit "du" an', () => {
@@ -89,6 +89,10 @@ describe('Ausgabe', () => {
   it('Jeder Hinweis hat eine Quelle', () => {
     for (const h of Object.values(regelwerk.hinweise)) for (const t of h.texte) expect([t.text, t.quelle]).not.toContain('')
     expect(regelwerk.texte.dosiserhoehung.quelle).not.toBe('')
+  })
+  it('hat je Gruppe die festgelegte Zahl an Hinweisen, keinen doppelt', () => {
+    const anzahl = Object.fromEntries(Object.entries(regelwerk.hinweise).map(([id, h]) => [id, new Set(h.texte.map((t) => t.text)).size]))
+    expect(anzahl).toEqual({ allgemein: 9, uebelkeit: 4, erbrechen: 3, durchfall: 5, verstopfung: 5, bauchschmerzen: 0 })
   })
   it('Tirzepatid steht vor Semaglutid', () => {
     expect(regelwerk.wirkstoffe.map((w) => w.id)).toEqual(['tirzepatid', 'semaglutid'])
