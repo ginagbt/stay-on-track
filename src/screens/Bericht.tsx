@@ -82,6 +82,7 @@ export function Bericht({ daten }: { daten: AppDaten }) {
                       Stufe {e.stufe}: {regelwerk.stufen[e.stufe].name}
                       {e.regel && ` (Regel ${e.regel})`}
                     </strong>
+                    {e.abgeklaertAm && ` · ärztlich abgeklärt am ${formatDatum(e.abgeklaertAm)}`}
                     {regelwerk.beschwerden.map((b) => {
                       const w = e.beschwerden[b.id]
                       return (

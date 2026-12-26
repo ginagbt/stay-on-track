@@ -6,7 +6,7 @@ import { AuswahlFeld } from '../components/AuswahlFeld'
 import { KontaktWeg } from '../components/KontaktWeg'
 import { Strecke } from '../components/Strecke'
 import { formatDatum, formatTag, heute, tageZwischen, wocheneintrag, wochennummer } from '../logic/datum'
-import { neuerEintrag } from '../logic/eintrag'
+import { bestaetigeAbklaerung, neuerEintrag } from '../logic/eintrag'
 import { formatMg, regelwerk, wirkstoffVon } from '../logic/regelwerk'
 import type { AppDaten } from '../logic/typen'
 
@@ -14,6 +14,7 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
   const [geradeGespeichert, setGeradeGespeichert] = useState<string | null>(null)
   const [quelleOffen, setQuelleOffen] = useState(false)
   const [praxisOffen, setPraxisOffen] = useState(false)
+  const [rueckfrageOffen, setRueckfrageOffen] = useState(false)
   const { einstellungen, eintraege } = daten
   const stichtag = heute()
   const dosis = daten.dosen.at(-1)!
@@ -21,13 +22,18 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
   const { faellig, naechster } = wocheneintrag(letzter?.datum ?? null, einstellungen.erinnerungTag, stichtag)
   // Bei Stufe 2 und 3 wäre "Du bist auf Kurs" irreführend
   const aufKurs = !letzter || letzter.stufe === 1
-  const warnzeichen = letzter?.stufe === 3
+  // Die Warnkarte bleibt bis zum nächsten Eintrag oder bis zur Bestätigung der Abklärung
+  const warnzeichen = letzter?.stufe === 3 && !letzter.abgeklaertAm
+  const abgeklaert = letzter?.stufe === 3 && !warnzeichen
   const tipps = regelwerk.hinweise.allgemein
   const tipp = tipps.texte[wochennummer(stichtag) % tipps.texte.length]
 
   const allesGut = () => {
     const eintrag = neuerEintrag(daten, {}, { W1: false, W2: false })
     if (sichern({ ...daten, eintraege: [...eintraege, eintrag] })) setGeradeGespeichert(eintrag.id)
+  }
+  const bestaetigen = () => {
+    if (sichern(bestaetigeAbklaerung(daten, letzter!.id))) setRueckfrageOffen(false)
   }
   const rueckgaengig = () => {
     if (sichern({ ...daten, eintraege: eintraege.filter((e) => e.id !== geradeGespeichert) })) setGeradeGespeichert(null)
@@ -61,6 +67,14 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
         </p>
       </section>
 
+      {abgeklaert && (
+        <a className="karte zeile abgeklaert" href={`#/ergebnis/${letzter.id}`}>
+          <StufenSymbol stufe={3} />
+          <div>Letzter Eintrag: {regelwerk.stufen[3].name} · ärztlich abgeklärt</div>
+          <ChevronRight className="pfeil" aria-hidden="true" />
+        </a>
+      )}
+
       {/* Nach Stufe 3 zählt nur die sofortige Abklärung: Warnkarte ganz oben, ohne Wochenstatus, Schnelleintrag und Tipp */}
       {warnzeichen ? (
         <section className="karte rand-3 warnkarte">
@@ -72,6 +86,9 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
           {regelwerk.stufen[3].kontakte.map((k) => (
             <KontaktWeg key={k} art={k} e={einstellungen} stufe={3} />
           ))}
+          <button type="button" className="textknopf dezent" aria-haspopup="dialog" onClick={() => setRueckfrageOffen(true)}>
+            Ich habe das abklären lassen
+          </button>
         </section>
       ) : faellig || !letzter ? (
         <section className="karte zeile">
@@ -122,19 +139,16 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
         Beschwerden eintragen
       </a>
 
-
       {!warnzeichen && (
         <section className="karte tipp">
           <h2>
             <Lightbulb aria-hidden="true" />
             Tipp der Woche
           </h2>
-          <p>
-            {tipp}{' '}
-            <button type="button" className="quelle-link" aria-expanded={quelleOffen} onClick={() => setQuelleOffen(!quelleOffen)}>
-              Quelle
-            </button>
-          </p>
+          <p>{tipp}</p>
+          <button type="button" className="quelle-link" aria-expanded={quelleOffen} onClick={() => setQuelleOffen(!quelleOffen)}>
+            Quelle
+          </button>
           {quelleOffen && (
             <p className="neben">
               {regelwerk.texte.kennzeichnung}. {tipps.quelle}
@@ -162,6 +176,18 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
         </a>
       </div>
 
+      {rueckfrageOffen && (
+        <AuswahlFeld titel="Hast du die Beschwerden ärztlich abklären lassen?" schliessen={() => setRueckfrageOffen(false)}>
+          <div className="nebeneinander">
+            <button type="button" onClick={() => setRueckfrageOffen(false)}>
+              Abbrechen
+            </button>
+            <button type="button" className="haupt" onClick={bestaetigen}>
+              Ja
+            </button>
+          </div>
+        </AuswahlFeld>
+      )}
       {praxisOffen && (
         <AuswahlFeld titel="Meine Praxis" schliessen={() => setPraxisOffen(false)}>
           <KontaktWeg art="praxis" e={einstellungen} stufe={1} />

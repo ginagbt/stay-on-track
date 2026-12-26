@@ -11,3 +11,9 @@ export function neuerEintrag(daten: AppDaten, beschwerden: Beschwerden, warnzeic
   const { stufe, regel } = einordnen({ beschwerden, warnzeichen, tageSeitErhoehung, vorherige })
   return { id: String(jetzt.getTime()), datum, beschwerden, warnzeichen, dosis, tageSeitErhoehung, stufe, regel: regel?.id ?? null }
 }
+
+/** Merkt sich am Eintrag, dass die Beschwerden ärztlich abgeklärt sind. Stufe und Regel bleiben unverändert. */
+export const bestaetigeAbklaerung = (daten: AppDaten, id: string, jetzt = new Date()): AppDaten => ({
+  ...daten,
+  eintraege: daten.eintraege.map((e) => (e.id === id && e.stufe === 3 ? { ...e, abgeklaertAm: heute(jetzt) } : e)),
+})

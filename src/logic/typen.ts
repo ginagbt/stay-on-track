@@ -32,6 +32,8 @@ export interface Eintrag {
   tageSeitErhoehung: number
   stufe: Stufe
   regel: string | null
+  /** Nur nach Stufe 3: Tag, an dem die Person die ärztliche Abklärung bestätigt hat. Die Stufe bleibt gleich. */
+  abgeklaertAm?: Datum
 }
 
 /** Beispielanbieter, eigener Link oder gar kein Knopf */
