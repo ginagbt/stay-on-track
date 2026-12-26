@@ -4,7 +4,7 @@ import { heute } from '../logic/datum'
 import { bestaetigeAbklaerung, neuerEintrag } from '../logic/eintrag'
 import type { AppDaten } from '../logic/typen'
 import { Bericht } from './Bericht'
-import { Heute } from './Heute'
+import { Start } from './Start'
 
 const leer: AppDaten = {
   schema: 1,
@@ -15,7 +15,7 @@ const leer: AppDaten = {
 const eintrag = neuerEintrag(leer, {}, { W1: true, W2: false })
 const offen: AppDaten = { ...leer, eintraege: [eintrag] }
 const bestaetigt = bestaetigeAbklaerung(offen, eintrag.id, new Date(2026, 11, 26))
-const zeige = (daten: AppDaten) => renderToStaticMarkup(<Heute daten={daten} sichern={() => true} />)
+const zeige = (daten: AppDaten) => renderToStaticMarkup(<Start daten={daten} sichern={() => true} />)
 const ZEILE = 'Letzter Eintrag: Abklären lassen · ärztlich abgeklärt'
 
 describe('Warnkarte nach Stufe 3', () => {

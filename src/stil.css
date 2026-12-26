@@ -127,7 +127,7 @@ button.dezent { margin: 0 auto; font-size: 0.8824rem; font-weight: 400; color: v
 .abzeichen { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8824rem; font-weight: 600; color: var(--text); }
 .legende { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; }
 
-/* Heute */
+/* Start */
 .kopf { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 8px; }
 .kopf p, .kopf h1 { margin: 0; }
 .kopf > div { min-width: 0; }
@@ -176,7 +176,7 @@ button.dezent { margin: 0 auto; font-size: 0.8824rem; font-weight: 400; color: v
 .kachel .icon-kreis svg.lucide { width: 18px; height: 18px; }
 .kachel .icon-kreis svg { color: inherit; }
 
-/* Nur die beiden Hauptknöpfe auf Heute rücken zusammen, nicht die Anrufknöpfe */
+/* Nur die beiden Hauptknöpfe auf Start rücken zusammen, nicht die Anrufknöpfe */
 main > button.haupt + a.knopf { margin-top: -8px; }
 main > .kopf { margin-top: -8px; }
 main > .zeile { padding: 12px 16px; }

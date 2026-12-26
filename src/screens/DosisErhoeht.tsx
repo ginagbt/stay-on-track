@@ -27,7 +27,7 @@ export function DosisErhoeht({ daten, sichern }: { daten: AppDaten; sichern: (d:
           <Strecke dosen={daten.dosen} wirkstoff={wirkstoff.id} />
         </section>
         <DosisHinweis />
-        <a className="knopf haupt" href="#/heute">
+        <a className="knopf haupt" href="#/start">
           Alles klar
         </a>
       </>
@@ -77,7 +77,7 @@ export function DosisErhoeht({ daten, sichern }: { daten: AppDaten; sichern: (d:
           <button className="haupt">Speichern</button>
         </>
       )}
-      <a className="knopf" href="#/heute">
+      <a className="knopf" href="#/start">
         Abbrechen
       </a>
     </form>

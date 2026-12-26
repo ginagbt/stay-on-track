@@ -37,7 +37,7 @@ export function EintragScreen({ daten, sichern }: { daten: AppDaten; sichern: (d
   const schritt = schritte[nummer]
   const letzter = nummer === schritte.length - 1
 
-  const verlassen = () => (gewaehlt.length > 0 ? setVerwerfen(true) : gehe('heute'))
+  const verlassen = () => (gewaehlt.length > 0 ? setVerwerfen(true) : gehe('start'))
 
   const speichern = () => {
     const beschwerden = Object.fromEntries(ids.map((id) => [id, werte[id]])) as Beschwerden
@@ -123,7 +123,7 @@ export function EintragScreen({ daten, sichern }: { daten: AppDaten; sichern: (d
         )}
       </Ablauf>
       {verwerfen && (
-        <Rueckfrage frage="Eintrag verwerfen?" ja="Verwerfen" nein="Weiter ausfüllen" gefahr bestaetigt={() => gehe('heute')} schliessen={() => setVerwerfen(false)}>
+        <Rueckfrage frage="Eintrag verwerfen?" ja="Verwerfen" nein="Weiter ausfüllen" gefahr bestaetigt={() => gehe('start')} schliessen={() => setVerwerfen(false)}>
           <p>Deine Angaben werden dann nicht gespeichert.</p>
         </Rueckfrage>
       )}

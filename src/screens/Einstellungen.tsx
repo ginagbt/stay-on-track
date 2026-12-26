@@ -130,7 +130,7 @@ export function Einstellungen({ daten, sichern, loeschen, beispielLaden, beispie
       <form onSubmit={absenden} onChange={() => setMeldung(null)} noValidate>
         <section className="karte">
           <h2>Deine Therapie</h2>
-          <p className="neben">Hier berichtigst du deine aktuelle Angabe. Eine neue Erhöhung trägst du unter „Heute“ ein.</p>
+          <p className="neben">Hier berichtigst du deine aktuelle Angabe. Eine neue Erhöhung trägst du unter „Start“ ein.</p>
           <Auswahl
             frage="Wirkstoff"
             name="wirkstoff"

@@ -12,17 +12,24 @@ import { Einrichtung } from './screens/Einrichtung'
 import { Einstellungen } from './screens/Einstellungen'
 import { EintragScreen } from './screens/Eintrag'
 import { Ergebnis } from './screens/Ergebnis'
-import { Heute } from './screens/Heute'
+import { Start } from './screens/Start'
 import { Verlauf } from './screens/Verlauf'
 
 const NAVIGATION = [
-  ['heute', 'Heute', House],
+  ['start', 'Start', House],
   ['verlauf', 'Verlauf', ChartLine],
   ['bericht', 'Bericht', FileText],
   ['einstellungen', 'Einstellungen', Settings],
 ] as const
 
-const leseRoute = () => location.hash.replace(/^#\/?/, '').split('/')
+/** Der Startbildschirm hieß früher „Heute“. Alte Lesezeichen führen weiter zum richtigen Ziel. */
+export const zielVon = (hash: string) => hash.replace(/^#\/?/, '').replace(/^heute(?=\/|$)/, 'start')
+
+const leseRoute = () => {
+  const ziel = zielVon(location.hash)
+  if (location.hash.startsWith('#/heute') && ziel.startsWith('start')) history.replaceState(null, '', `#/${ziel}`)
+  return ziel.split('/')
+}
 
 export function gehe(ziel: string, ersetzen = false) {
   if (ersetzen) location.replace(`#/${ziel}`)
@@ -78,7 +85,7 @@ export function App() {
     allesLoeschen()
     stand.current = null
     setDaten(null)
-    gehe('heute', true)
+    gehe('start', true)
   }
 
   const beispielLaden = (wirkstoff: WirkstoffId) => {
@@ -88,13 +95,13 @@ export function App() {
     } catch {
       return alert('Das klappt gerade nicht. Bitte prüfe den freien Speicher.')
     }
-    if (sichern(beispieldaten(wirkstoff).daten)) gehe('heute')
+    if (sichern(beispieldaten(wirkstoff).daten)) gehe('start')
   }
   const beispielEntfernen = () => {
     const eigene = eigeneZurueckholen()
     stand.current = rohdaten()
     setDaten(eigene)
-    gehe('heute')
+    gehe('start')
   }
 
   const [seite, id] = route
@@ -106,7 +113,7 @@ export function App() {
       case 'ergebnis': {
         const i = daten.eintraege.findIndex((e) => e.id === id)
         const eintrag = daten.eintraege[i]
-        return eintrag ? <Ergebnis eintrag={eintrag} vorheriger={daten.eintraege[i - 1]} einstellungen={daten.einstellungen} /> : <Heute daten={daten} sichern={sichern} />
+        return eintrag ? <Ergebnis eintrag={eintrag} vorheriger={daten.eintraege[i - 1]} einstellungen={daten.einstellungen} /> : <Start daten={daten} sichern={sichern} />
       }
       case 'dosis':
         return <DosisErhoeht daten={daten} sichern={sichern} />
@@ -126,15 +133,15 @@ export function App() {
           />
         )
       default:
-        return <Heute daten={daten} sichern={sichern} />
+        return <Start daten={daten} sichern={sichern} />
     }
   }
   const vollbild = !daten || seite === 'eintrag'
-  const aktiv = NAVIGATION.some(([ziel]) => ziel === seite) ? seite : 'heute'
+  const aktiv = NAVIGATION.some(([ziel]) => ziel === seite) ? seite : 'start'
 
   return (
     <>
-      <main key={daten ? `${seite}/${id ?? ''}` : 'start'} className={vollbild ? 'vollbild' : undefined}>
+      <main key={daten ? `${seite}/${id ?? ''}` : 'einrichtung'} className={vollbild ? 'vollbild' : undefined}>
         {aktualisieren && !vollbild && (
           <button type="button" className="neue-version nicht-drucken" onClick={aktualisieren}>
             <RefreshCw aria-hidden="true" />

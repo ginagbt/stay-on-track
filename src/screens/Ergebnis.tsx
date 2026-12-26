@@ -137,7 +137,7 @@ export function Ergebnis({ eintrag, vorheriger, einstellungen }: { eintrag: Eint
 
       <p className="hinweis">{regelwerk.texte.dosisSatz}</p>
       {stufe === 3 && warum}
-      <a className={stufe === 1 ? 'knopf haupt' : 'knopf'} href="#/heute">
+      <a className={stufe === 1 ? 'knopf haupt' : 'knopf'} href="#/start">
         Fertig
       </a>
       <p className="neben">{regelwerk.texte.keineBeratung}</p>

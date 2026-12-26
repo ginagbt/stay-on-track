@@ -12,7 +12,7 @@ import { bestaetigeAbklaerung, neuerEintrag } from '../logic/eintrag'
 import { beschwerdeName, formatMg, regelwerk, wirkstoffVon } from '../logic/regelwerk'
 import type { AppDaten } from '../logic/typen'
 
-export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDaten) => boolean }) {
+export function Start({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDaten) => boolean }) {
   const [geradeGespeichert, setGeradeGespeichert] = useState<string | null>(null)
   const [praxisOffen, setPraxisOffen] = useState(false)
   const [rueckfrageOffen, setRueckfrageOffen] = useState(false)

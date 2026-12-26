@@ -48,7 +48,7 @@ export function Einrichtung({ sichern }: { sichern: (daten: AppDaten) => boolean
       dosen: [{ wirkstoff: wirkstoff!, mg: mg!, datum }],
       eintraege: [],
     })
-    if (gespeichert) gehe('heute', true)
+    if (gespeichert) gehe('start', true)
   }
   const meldung = fehler && (
     <p className="fehler" role="alert">
