@@ -53,9 +53,9 @@ Alle Eingaben liegen nur im Browserspeicher des Geräts (localStorage). Es gibt 
 ## Gestaltungsentscheidungen
 
 - **Eine Frage pro Bildschirm** in Eintrag und Einrichtung, mit Schrittzahl und Fortschrittsbalken. Skalenfragen gehen nach dem Antippen von selbst weiter. Die Warnfragen brauchen eine Bestätigung, weil sie über Stufe 3 entscheiden.
-- **Ampel nie nur über Farbe:** Jede Stufe hat Farbe, Symbol und Wort.
+- **Ampel:** Im Ergebnis stehen Farbe, Symbol und Wort. Kleine Farbkreise haben kein Symbol, das Wort steht daneben oder in der Legende. In der Kachel „Letzter Eintrag“ steht nur die Farbe, Vorleseprogramme nennen das Wort.
 - **Stufe 3 bleibt nüchtern:** Aussage und Anrufknöpfe zuerst, keine Tipps, keine Online-Buchung.
-- **Eine höhere Dosis ist kein Ziel:** Die App zeigt nur die bisherigen Dosisstufen und die aktuelle, keine kommenden Stufen und keinen Fortschritt. Im Verlauf stehen die Einträge als Punkte an ihrer Stufe.
+- **Eine höhere Dosis ist kein Ziel:** Die App zeigt nur die bisherigen Dosisstufen und die aktuelle, keine kommenden Stufen und keinen Fortschritt. Im Verlauf hat jede Dosisstufe eine Zeile mit einem Farbkreis je Eintrag.
 - **Rückmeldung ohne Belohnung:** Der Vergleich mit dem letzten Eintrag ist sachlich, mit Pfeil und Wort. Es gibt kein Lob, keine Punkte und keine Serien.
 - **Rückfragen** erscheinen als Feld von unten, vor allem vor dem Verwerfen, Löschen und Wechseln des Wirkstoffs.
 - **Ein Akzent:** Türkis, dazu Weißraum, Karten mit 16 px Radius, heller und dunkler Modus.
@@ -71,8 +71,7 @@ Alle Eingaben liegen nur im Browserspeicher des Geräts (localStorage). Es gibt 
 - **Bericht:** Die App erzeugt die PDF auf dem Gerät (jsPDF, fest eingebaut, ohne Netz) und öffnet das Teilen-Menü. Geht Teilen nicht, wird die Datei heruntergeladen. Schlägt die PDF fehl, entsteht als Notlösung eine HTML-Datei. „Drucken“ fehlt in der installierten App auf iPhone und iPad, weil print() dort gesperrt ist.
 - **Erinnerung:** Die App erzeugt aus Wochentag und Uhrzeit einen wöchentlichen Termin (.ics) für den Handykalender. Sie sendet selbst keine Benachrichtigungen. Nach einer Änderung den Termin neu übernehmen und den alten im Kalender löschen.
 - **„Mir geht’s gut diese Woche“:** speichert einen Eintrag ohne Beschwerden mit einem Tipp. Die Warnzeichen W1 und W2 werden dabei nicht abgefragt und gelten als „Nein“.
-- **„Du bist auf Kurs“:** erscheint nur ohne Eintrag oder wenn der letzte Eintrag Stufe 1 hat. Eine bestätigte Abklärung ändert daran nichts.
-- **Doctolib und TeleClinic:** sind Beispielanbieter ohne Kooperation und nur verlinkt. Erst beim Antippen öffnet sich ihre Seite. In den Einstellungen lassen sie sich durch einen eigenen Link ersetzen oder ausblenden. Die Knöpfe stehen auf „Start“ in der Kachel „Meine Praxis“ und im Ergebnis bei Stufe 2. Solange die Warnkarte steht, zeigt die Kachel nur den Anruf in der Praxis.
+- **Doctolib und TeleClinic:** sind Beispielanbieter ohne Kooperation und nur verlinkt. Erst beim Antippen öffnet sich ihre Seite. In den Einstellungen lassen sie sich durch einen eigenen Link ersetzen oder ausblenden. Die Knöpfe stehen auf „Start“ in der Kachel „Arzttermin vereinbaren“ und im Ergebnis bei Stufe 2. Solange die Warnkarte steht, heißt die Kachel „Praxis anrufen“ und zeigt nur den Anruf.
 - **Vergleich:** Nach Stufe 1 und 2 vergleicht das Ergebnis die Schwere je Beschwerde mit dem direkt vorherigen Eintrag. Ohne vorherigen Eintrag, bei Stufe 3 und wenn beide Einträge keine Beschwerden haben, entfällt die Karte.
 - **Quellen:** stehen bei Tipps und Hinweisen erst nach dem Antippen von „Quelle“ oder „Quellen“ da.
 - **Tipp für dich:** kommt aus den Tipps zu den Beschwerden des letzten Eintrags und wechselt jede Woche. Ohne passende Beschwerde ist er allgemein.

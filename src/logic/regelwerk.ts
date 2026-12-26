@@ -65,7 +65,7 @@ export interface Regelwerk {
   widersprueche: { beschwerden: BeschwerdeId[]; ausblenden: string[] }[]
   anbieter: Record<'terminportal' | 'videosprechstunde', Anbieter>
   texte: Record<
-    'dosisSatz' | 'kennzeichnung' | 'keineBeratung' | 'prototyp' | 'aufKurs' | 'allesGut' | 'extern' | 'beispielanbieter' | 'anbieterWahl',
+    'dosisSatz' | 'kennzeichnung' | 'keineBeratung' | 'prototyp' | 'tippsEinleitung' | 'allesGut' | 'extern' | 'beispielanbieter' | 'anbieterWahl',
     string
   > & { dosiserhoehung: TextMitQuelle; sonstiges: { titel: string; hinweis: string; maxZeichen: number } }
 }

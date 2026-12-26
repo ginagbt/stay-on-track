@@ -121,7 +121,8 @@ button.dezent { margin: 0 auto; font-size: 0.8824rem; font-weight: 400; color: v
 .stufe-2 { background: var(--bernstein); }
 .stufe-3 { background: var(--rot); }
 .stufen-symbol { display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; color: var(--auf-ampel); }
-.stufen-symbol svg.lucide { width: 14px; height: 14px; stroke-width: 3; }
+/* Feiner dunkler Rand, damit sich auch Gelb vom Weiß abhebt */
+.stufen-symbol:not(.gross) { width: 18px; height: 18px; box-shadow: inset 0 0 0 1px rgb(20 33 43 / 45%); }
 .stufen-symbol.gross { width: 56px; height: 56px; }
 .stufen-symbol.gross svg.lucide { width: 32px; height: 32px; stroke-width: 2.5; }
 .abzeichen { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8824rem; font-weight: 600; color: var(--text); }
@@ -137,14 +138,9 @@ button.dezent { margin: 0 auto; font-size: 0.8824rem; font-weight: 400; color: v
 .app-symbol-linie { stroke: var(--primaer); stroke-width: 3; stroke-linecap: round; }
 .app-symbol-punkt { fill: var(--primaer); }
 .strecken-karte { background: var(--streckenkarte); border-color: transparent; color: #fff; padding: 16px; --s-punkt: #fff; --s-linie: rgb(255 255 255 / 38%); --s-ring: #064f52; --s-luecke: #064f52; --s-text: #fff; }
-.strecken-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; }
-.strecken-karte h2 { font-size: 0.9412rem; }
-.strecken-kopf p { margin: 0; font-size: 0.8824rem; }
-.strecken-kopf strong { display: block; font-size: 1.6471rem; line-height: 1.2; }
-.strecken-kopf a { position: relative; display: flex; align-items: center; gap: 6px; flex: none; min-height: 32px; padding: 0 12px; border-radius: 16px; background: #e3f3f3; font-size: 0.8235rem; font-weight: 600; color: #086a6e; text-decoration: none; }
-/* Tippfläche 48 px hoch, auch wenn die Pill kleiner aussieht */
-.strecken-kopf a::after { content: ''; position: absolute; inset: -8px 0; }
-.strecken-kopf a svg.lucide { width: 16px; height: 16px; }
+.aktuelle-dosis { margin: 0; font-size: 0.8824rem; }
+.aktuelle-dosis strong { display: block; font-size: 1.6471rem; line-height: 1.2; }
+.strecken-karte .knopf { min-height: 48px; margin-top: 12px; border-color: transparent; background: #e3f3f3; color: #086a6e; }
 .strecken-karte :focus-visible { outline-color: #fff; }
 
 .strecke { display: flex; list-style: none; margin: 16px 0; padding: 0; font-size: min(0.7647rem, 4.4vw, 22px); color: var(--s-text, var(--neben)); }
@@ -153,7 +149,6 @@ button.dezent { margin: 0 auto; font-size: 0.8824rem; font-weight: 400; color: v
 .station { position: relative; width: 12px; height: 12px; margin: 6px; border-radius: 50%; background: var(--s-punkt, var(--primaer)); }
 .aktuell .station { width: 14px; height: 14px; margin: 5px; box-shadow: 0 0 0 3px var(--s-luecke, var(--flaeche)), 0 0 0 6px var(--s-ring, var(--primaer)); }
 .strecke .aktuell { font-weight: 700; }
-.strecke-punkte { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
 
 .zeile { display: flex; align-items: center; gap: 16px; color: inherit; text-decoration: none; }
 .zeile > div { flex: 1; min-width: 0; }
@@ -179,6 +174,7 @@ button.quelle-link { position: relative; display: block; width: auto; min-height
 .kopf-mit-quellen { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; }
 .kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.4rem), 1fr)); gap: 16px; }
 .kacheln .kachel { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; margin: 0; padding: 12px 16px 16px; border: 1px solid var(--linie); font-weight: 400; text-align: left; text-decoration: none; color: var(--text); }
+.kachel-datum { display: flex; align-items: center; gap: 8px; }
 .kachel .icon-kreis { width: 32px; height: 32px; margin-bottom: 2px; }
 .kachel .icon-kreis svg.lucide { width: 18px; height: 18px; }
 .kachel .icon-kreis svg { color: inherit; }
@@ -290,12 +286,15 @@ legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
 .eintrag-karte { display: flex; align-items: flex-start; padding: 0; }
 .eintrag-karte > a { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px 0 16px 16px; border-radius: 16px; color: inherit; text-decoration: none; }
 .eintrag-karte .icon-knopf { flex: none; margin: 4px; color: var(--neben); }
-.strecken-karte > p:not(:last-child) { margin: 0; font-size: 0.8824rem; }
-.strecken-karte .abzeichen { color: #fff; }
-.strecken-karte .stufen-symbol { box-shadow: 0 0 0 1.5px #fff; }
-.strecken-karte .strecke-punkte { gap: 6px; }
+.strecken-karte > p { margin: 0; }
+.stufen-liste { list-style: none; margin: 8px 0 0; padding: 0; }
+.stufen-liste li { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--linie); }
+.stufen-liste li > div { flex: none; width: 4.4rem; }
+.stufen-liste li > div .neben { display: block; }
+.farbkreise { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .dosis-zeile { padding: 8px 16px; margin: 16px 0; border-left: 4px solid var(--primaer); }
 .verlaufsbild { margin: 24px 0 0; }
+.verlaufsbild + .verlaufsbild { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--linie); }
 .verlaufsbild figcaption { font-weight: 600; }
 .verlaufsbild svg { display: block; width: 100%; height: auto; }
 .verlaufsbild text { font-size: 13px; fill: var(--neben); }

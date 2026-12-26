@@ -1,4 +1,4 @@
-import { CalendarDays, Check, ChevronRight, ClipboardList, ClipboardPlus, Lightbulb, Phone, Smile, TrendingUp, Undo2 } from 'lucide-react'
+import { CalendarDays, Check, ChevronRight, ClipboardList, ClipboardPlus, Lightbulb, Smile, Stethoscope, Undo2 } from 'lucide-react'
 import { useState } from 'react'
 import { AnbieterHinweis } from '../components/Anbieter'
 import { AppSymbol, Quelle, StufenAbzeichen, StufenSymbol, Titel } from '../components/Bausteine'
@@ -21,11 +21,11 @@ export function Start({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
   const dosis = daten.dosen.at(-1)!
   const letzter = eintraege.at(-1)
   const { faellig, naechster } = wocheneintrag(letzter?.datum ?? null, einstellungen.erinnerungTag, stichtag)
-  // Bei Stufe 2 und 3 wäre "Du bist auf Kurs" irreführend
-  const aufKurs = !letzter || letzter.stufe === 1
   // Die Warnkarte bleibt bis zum nächsten Eintrag oder bis zur Bestätigung der Abklärung
   const warnzeichen = letzter?.stufe === 3 && !letzter.abgeklaertAm
   const abgeklaert = letzter?.stufe === 3 && !warnzeichen
+  // Nach Stufe 3 geht es um sofortige Abklärung, nicht um einen Termin
+  const praxisTitel = warnzeichen ? 'Praxis anrufen' : 'Arzttermin vereinbaren'
   const tipp = tippFuerDich(letzter, wochennummer(stichtag))
 
   const allesGut = () => {
@@ -51,27 +51,21 @@ export function Start({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
 
       <section className="karte strecken-karte">
         <h2>Deine bisherigen Dosisstufen</h2>
-        <div className="strecken-kopf">
-          <p>
-            {wirkstoffVon(dosis.wirkstoff).name} · aktuelle Stufe
-            <strong>{formatMg(dosis.mg)}</strong>
-          </p>
-          <a href="#/dosis">
-            <TrendingUp aria-hidden="true" />
-            Dosis erhöht
-          </a>
-        </div>
-        <Strecke dosen={daten.dosen} wirkstoff={dosis.wirkstoff} />
-        <p>
-          Tag {tageZwischen(dosis.datum, stichtag)} seit deiner letzten Erhöhung{aufKurs && ' · '}
-          {aufKurs && <span className="zusammen">{regelwerk.texte.aufKurs}</span>}
+        <p className="aktuelle-dosis">
+          {wirkstoffVon(dosis.wirkstoff).name}, aktuelle Stufe
+          <strong>{formatMg(dosis.mg)}</strong>
         </p>
+        <Strecke dosen={daten.dosen} wirkstoff={dosis.wirkstoff} />
+        <p>Tag {tageZwischen(dosis.datum, stichtag)} seit deiner letzten Erhöhung</p>
+        <a className="knopf" href="#/dosis">
+          Dosiserhöhung eintragen
+        </a>
       </section>
 
       {abgeklaert && (
         <a className="karte zeile abgeklaert" href={`#/ergebnis/${letzter.id}`}>
           <StufenSymbol stufe={3} />
-          <div>Letzter Eintrag: {regelwerk.stufen[3].name} · ärztlich abgeklärt</div>
+          <div>Letzter Eintrag: {regelwerk.stufen[3].name}, ärztlich abgeklärt</div>
           <ChevronRight className="pfeil" aria-hidden="true" />
         </a>
       )}
@@ -157,19 +151,25 @@ export function Start({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
       <div className="kacheln">
         <button type="button" className="karte kachel" aria-haspopup="dialog" onClick={() => setPraxisOffen(true)}>
           <span className="icon-kreis">
-            <Phone aria-hidden="true" />
+            <Stethoscope aria-hidden="true" />
           </span>
-          <strong>Meine Praxis</strong>
-          <span className="neben">{warnzeichen ? 'Anrufen' : 'Anrufen, Termin, Video'}</span>
+          <strong>{praxisTitel}</strong>
+          <span className="neben">{warnzeichen ? 'Sofort abklären lassen' : 'Telefon, online oder Video'}</span>
         </button>
         <a className="karte kachel" href="#/verlauf">
           <span className="icon-kreis">
             <ClipboardList aria-hidden="true" />
           </span>
           <strong>Letzter Eintrag</strong>
-          <span className="neben">
-            {letzter ? `${formatDatum(letzter.datum).slice(0, 6)} · ${regelwerk.stufen[letzter.stufe].name}` : 'Noch kein Eintrag'}
-          </span>
+          {letzter ? (
+            <span className="neben kachel-datum">
+              {formatDatum(letzter.datum)}
+              <StufenSymbol stufe={letzter.stufe} />
+              <span className="nur-vorlesen">{regelwerk.stufen[letzter.stufe].name}</span>
+            </span>
+          ) : (
+            <span className="neben">Noch kein Eintrag</span>
+          )}
         </a>
       </div>
 
@@ -182,7 +182,7 @@ export function Start({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
         />
       )}
       {praxisOffen && (
-        <AuswahlFeld titel="Meine Praxis" schliessen={() => setPraxisOffen(false)}>
+        <AuswahlFeld titel={praxisTitel} schliessen={() => setPraxisOffen(false)}>
           <KontaktWeg art="praxis" e={einstellungen} stufe={1} />
           {/* Nach Stufe 3 keine Online-Buchung */}
           {!warnzeichen && (

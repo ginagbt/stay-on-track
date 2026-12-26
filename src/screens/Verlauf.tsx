@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { AuswahlFeld } from '../components/AuswahlFeld'
 import { StufenAbzeichen, Titel } from '../components/Bausteine'
 import { Rueckfrage } from '../components/Rueckfrage'
-import { dosisAm, Strecke } from '../components/Strecke'
+import { StufenListe } from '../components/Strecke'
 import { Verlaufsbild } from '../components/Verlaufsbild'
 import { formatDatum, tageZwischen } from '../logic/datum'
 import { formatMg, regelwerk, wirkstoffVon } from '../logic/regelwerk'
@@ -34,17 +34,10 @@ export function Verlauf({ daten, sichern }: { daten: AppDaten; sichern: (d: AppD
       {regelwerk.wirkstoffe
         .filter((w) => dosen.some((d) => d.wirkstoff === w.id))
         .map((w) => (
-          <section key={w.id} className="karte strecken-karte">
+          <section key={w.id} className="karte">
             <h2>Deine bisherigen Dosisstufen</h2>
-            <p>{w.name}, Angaben in mg, darunter deine Einträge</p>
-            <Strecke
-              dosen={dosen}
-              wirkstoff={w.id}
-              eintraege={eintraege
-                .map((eintrag) => ({ eintrag, dosis: dosisAm(dosen, eintrag.datum) }))
-                .filter(({ dosis }) => dosis.wirkstoff === w.id)
-                .map(({ eintrag, dosis }) => ({ eintrag, mg: dosis.mg }))}
-            />
+            <p className="neben">{w.name}, ein Kreis je Eintrag</p>
+            <StufenListe dosen={dosen} wirkstoff={w.id} eintraege={eintraege} />
             {eintraege.length > 0 && (
               <div className="legende">
                 {([1, 2, 3] as const).map((s) => (

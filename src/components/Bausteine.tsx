@@ -93,12 +93,12 @@ export function DosisHinweis() {
   )
 }
 
-/** Farbiger Kreis mit Symbol. Steht immer neben dem Wort oder einer Legende. */
+/** Farbkreis der Stufe. Nur der große im Ergebnis und in der Warnkarte trägt ein Symbol. Das Wort steht daneben, in der Legende oder als Vorlesetext. */
 export function StufenSymbol({ stufe, gross }: { stufe: Stufe; gross?: boolean }) {
   const Icon = STUFEN_ICONS[stufe]
   return (
     <span className={`stufen-symbol stufe-${stufe}${gross ? ' gross' : ''}`} aria-hidden="true">
-      <Icon />
+      {gross && <Icon />}
     </span>
   )
 }

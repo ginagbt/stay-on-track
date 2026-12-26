@@ -43,7 +43,7 @@ describe('Bauchschmerzen', () => {
       const html = zeige('tirzepatid', KEINE, { bauchschmerzen: wert })
       expect(html).toContain(stufe)
       expect(html).toContain(HINWEIS)
-      expect(html).toContain('Iss langsam.')
+      expect(html).toContain('Nimm dir beim Essen Zeit und iss langsam.')
     }
   })
   it('zeigen den Hinweis nicht bei Stufe 3 und nicht ohne Bauchschmerzen', () => {

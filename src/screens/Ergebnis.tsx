@@ -124,6 +124,7 @@ export function Ergebnis({ eintrag, vorheriger, einstellungen }: { eintrag: Eint
               Quellen
             </button>
           </div>
+          <p>{regelwerk.texte.tippsEinleitung}</p>
           <HinweisGruppen hinweise={erste} mitQuellen={mitQuellen} />
           {weitere.length > 0 && (
             <Aufklappen titel="Weitere Hinweise">

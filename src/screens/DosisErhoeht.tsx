@@ -43,7 +43,7 @@ export function DosisErhoeht({ daten, sichern }: { daten: AppDaten; sichern: (d:
 
   return (
     <form onSubmit={absenden} onChange={() => setFehler('')} noValidate>
-      <Titel key="eingabe">Dosis erhöht</Titel>
+      <Titel key="eingabe">Dosiserhöhung eintragen</Titel>
       <p className="neben">
         Bisher: {wirkstoff.name} {formatMg(aktuell.mg)}, seit {formatDatum(aktuell.datum)}
       </p>

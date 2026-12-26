@@ -1,5 +1,5 @@
 {
-  "version": "0.5.1",
+  "version": "0.6.0",
   "skalen": {
     "haeufigkeit": [
       "nie",
@@ -195,39 +195,39 @@
     "allgemein": {
       "texte": [
         {
-          "text": "Iss langsam.",
+          "text": "Nimm dir beim Essen Zeit und iss langsam.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2; Saha et al., 2025"
         },
         {
-          "text": "Iss kleinere Portionen, dafür öfter.",
+          "text": "Probiere es mit kleineren Portionen und iss dafür öfter.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2; Saha et al., 2025"
         },
         {
-          "text": "Hör auf zu essen, wenn du satt bist.",
+          "text": "Hör auf dein Gefühl: Wenn du satt bist, ist es Zeit aufzuhören.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2; Saha et al., 2025"
         },
         {
-          "text": "Leg dich nach dem Essen nicht hin. Iss nicht kurz vor dem Schlafen.",
+          "text": "Leg dich nach dem Essen lieber nicht gleich hin und iss nicht kurz vor dem Schlafen.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2; Saha et al., 2025"
         },
         {
-          "text": "Wähle leicht verdauliche, fettarme Speisen.",
+          "text": "Gönn dir leicht verdauliche, fettarme Speisen.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2; Saha et al., 2025"
         },
         {
-          "text": "Trink in kleinen Schlucken.",
+          "text": "Trink in Ruhe und in kleinen Schlucken.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2; Saha et al., 2025"
         },
         {
-          "text": "Meide sehr fettreiche oder zuckerreiche Speisen.",
+          "text": "Lass sehr fettreiche oder zuckerreiche Speisen am besten weg.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2; Saha et al., 2025"
         },
         {
-          "text": "Iss nur, wenn du Hunger hast.",
+          "text": "Du musst dich nicht zum Essen zwingen. Iss nur, wenn du Hunger hast.",
           "quelle": "Wharton et al., 2022b, Abschnitt 2.1"
         },
         {
-          "text": "Meide scharfes Essen, vor allem in den ersten Wochen nach einer Erhöhung.",
+          "text": "Verzichte lieber auf scharfes Essen, vor allem in den ersten Wochen nach einer Erhöhung.",
           "quelle": "Wharton et al., 2022b, Abschnitt 2.1"
         }
       ]
@@ -235,19 +235,19 @@
     "uebelkeit": {
       "texte": [
         {
-          "text": "Meide starke Gerüche.",
+          "text": "Geh starken Gerüchen am besten aus dem Weg.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
         },
         {
-          "text": "Probiere zum Beispiel Cracker, Apfel, Minze oder Ingwer.",
+          "text": "Vielleicht tun dir Cracker, Apfel, Minze oder Ingwer gut. Probiere es einfach aus.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2; Mozaffarian et al., 2025"
         },
         {
-          "text": "Iss morgens etwas Kleines und danach alle 3 bis 4 Stunden eine kleine Mahlzeit.",
+          "text": "Starte morgens mit etwas Kleinem. Iss danach alle 3 bis 4 Stunden eine kleine Mahlzeit.",
           "quelle": "Mozaffarian et al., 2025, Management of GI side effects"
         },
         {
-          "text": "Trink möglichst keinen Alkohol und weniger Sprudel.",
+          "text": "Deinem Magen zuliebe: Trink möglichst keinen Alkohol und weniger Sprudel.",
           "quelle": "Mozaffarian et al., 2025; Wharton et al., 2022b, Abschnitt 2.3.1"
         }
       ]
@@ -255,15 +255,15 @@
     "erbrechen": {
       "texte": [
         {
-          "text": "Achte besonders darauf, genug zu trinken.",
+          "text": "Erbrechen ist anstrengend. Achte jetzt besonders darauf, genug zu trinken.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
         },
         {
-          "text": "Iss kleinere Mengen, dafür öfter.",
+          "text": "Mute dir keine großen Mengen zu. Iss lieber weniger, dafür öfter.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
         },
         {
-          "text": "Iss in den ersten Tagen nach einer Erhöhung weniger Fettiges und weniger Ballaststoffreiches.",
+          "text": "Geh es in den ersten Tagen nach einer Erhöhung sanft an: Iss weniger Fettiges und weniger Ballaststoffreiches.",
           "quelle": "Mozaffarian et al., 2025, Management of GI side effects"
         }
       ]
@@ -271,23 +271,23 @@
     "durchfall": {
       "texte": [
         {
-          "text": "Trink reichlich.",
+          "text": "Sorg gut für dich und trink reichlich.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
         },
         {
-          "text": "Meide Milchprodukte, Koffein, Alkohol, Softdrinks und Zuckeraustauschstoffe, die auf „-ol“ enden.",
+          "text": "Lass Milchprodukte, Koffein, Alkohol und Softdrinks am besten weg. Das gilt auch für Zuckeraustauschstoffe, die auf „-ol“ enden.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
         },
         {
-          "text": "Iss vorübergehend weniger Ballaststoffe.",
+          "text": "Schone deinen Darm und iss vorübergehend weniger Ballaststoffe.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
         },
         {
-          "text": "Geeignet sind zum Beispiel Brühe, Reis und Karotten.",
+          "text": "Gut geeignet sind jetzt zum Beispiel Brühe, Reis und Karotten.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
         },
         {
-          "text": "Meide große oder sehr fettige Mahlzeiten.",
+          "text": "Verzichte lieber auf große oder sehr fettige Mahlzeiten.",
           "quelle": "Mozaffarian et al., 2025, Management of GI side effects"
         }
       ]
@@ -295,23 +295,23 @@
     "verstopfung": {
       "texte": [
         {
-          "text": "Iss ausreichend Ballaststoffe.",
+          "text": "Achte darauf, ausreichend Ballaststoffe zu essen.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
         },
         {
-          "text": "Beweg dich mehr.",
+          "text": "Beweg dich etwas mehr, so wie es dir guttut.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
         },
         {
-          "text": "Trink viel zuckerfreie Flüssigkeit.",
+          "text": "Denk ans Trinken: Viel zuckerfreie Flüssigkeit ist jetzt gut.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
         },
         {
-          "text": "Steigere Ballaststoffe langsam, zum Beispiel mit Trockenpflaumen.",
+          "text": "Lass dir Zeit: Steigere Ballaststoffe langsam, zum Beispiel mit Trockenpflaumen.",
           "quelle": "Mozaffarian et al., 2025, Management of GI side effects"
         },
         {
-          "text": "Iss vorübergehend weniger sehr eiweißreiche oder fettreiche Speisen.",
+          "text": "Iss vorübergehend lieber weniger sehr eiweißreiche oder fettreiche Speisen.",
           "quelle": "Mozaffarian et al., 2025, Management of GI side effects"
         }
       ]
@@ -319,23 +319,23 @@
     "sodbrennen": {
       "texte": [
         {
-          "text": "Iss kleinere Portionen.",
+          "text": "Probiere es mit kleineren Portionen.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 4, Szenario 2"
         },
         {
-          "text": "Meide fettiges Essen.",
+          "text": "Lass fettiges Essen am besten weg.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 4, Szenario 2"
         },
         {
-          "text": "Verzichte auf Alkohol und kohlensäurehaltige Getränke.",
+          "text": "Verzichte lieber auf Alkohol und kohlensäurehaltige Getränke.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 4, Szenario 2; Mozaffarian et al., 2025"
         },
         {
-          "text": "Meide anregende Getränke, zum Beispiel Kaffee.",
+          "text": "Lass anregende Getränke am besten weg, zum Beispiel Kaffee.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 4, Szenario 2"
         },
         {
-          "text": "Leg dich nach dem Essen nicht hin.",
+          "text": "Bleib nach dem Essen lieber auf und leg dich nicht hin.",
           "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 4, Szenario 2"
         }
       ]
@@ -354,7 +354,7 @@
         "uebelkeit"
       ],
       "ausblenden": [
-        "Iss nur, wenn du Hunger hast."
+        "Du musst dich nicht zum Essen zwingen. Iss nur, wenn du Hunger hast."
       ]
     },
     {
@@ -363,9 +363,9 @@
         "verstopfung"
       ],
       "ausblenden": [
-        "Iss vorübergehend weniger Ballaststoffe.",
-        "Iss ausreichend Ballaststoffe.",
-        "Steigere Ballaststoffe langsam, zum Beispiel mit Trockenpflaumen."
+        "Schone deinen Darm und iss vorübergehend weniger Ballaststoffe.",
+        "Achte darauf, ausreichend Ballaststoffe zu essen.",
+        "Lass dir Zeit: Steigere Ballaststoffe langsam, zum Beispiel mit Trockenpflaumen."
       ]
     },
     {
@@ -374,9 +374,9 @@
         "verstopfung"
       ],
       "ausblenden": [
-        "Iss in den ersten Tagen nach einer Erhöhung weniger Fettiges und weniger Ballaststoffreiches.",
-        "Iss ausreichend Ballaststoffe.",
-        "Steigere Ballaststoffe langsam, zum Beispiel mit Trockenpflaumen."
+        "Geh es in den ersten Tagen nach einer Erhöhung sanft an: Iss weniger Fettiges und weniger Ballaststoffreiches.",
+        "Achte darauf, ausreichend Ballaststoffe zu essen.",
+        "Lass dir Zeit: Steigere Ballaststoffe langsam, zum Beispiel mit Trockenpflaumen."
       ]
     }
   ],
@@ -389,7 +389,6 @@
     "kennzeichnung": "Fachliche Empfehlung, ersetzt keine ärztliche Beratung",
     "keineBeratung": "Diese App ersetzt keine ärztliche Beratung. Sie stellt keine Diagnose und empfiehlt keine Dosis.",
     "prototyp": "Forschungsprototyp: bitte nur erfundene Daten eingeben",
-    "aufKurs": "Du bist auf Kurs",
     "allesGut": "Schön, dass es dir gut geht!",
     "extern": "Öffnet eine externe Seite. Dort gilt der Datenschutz des Anbieters. Deine Einträge gibt die App nicht weiter.",
     "beispielanbieter": "Doctolib und TeleClinic sind Beispielanbieter. Es besteht keine Kooperation.",
@@ -398,7 +397,8 @@
       "titel": "Sonstiges (nur für deinen Bericht)",
       "hinweis": "Diese Angabe ordnet die App nicht ein. Bei starken oder ungewöhnlichen Beschwerden lass dich ärztlich beraten.",
       "maxZeichen": 200
-    }
+    },
+    "tippsEinleitung": "Geh es in Ruhe an. Du musst nicht alles auf einmal umsetzen."
   },
   "anbieter": {
     "terminportal": {

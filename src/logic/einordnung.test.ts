@@ -103,10 +103,10 @@ describe('Ausgabe', () => {
     expect(anzahl).toEqual({ allgemein: 9, uebelkeit: 4, erbrechen: 3, durchfall: 5, verstopfung: 5, sodbrennen: 5, bauchschmerzen: 0 })
   })
   it('zeigt in keiner Kombination von Beschwerden Tipps, die sich widersprechen', () => {
-    const HUNGER = 'Iss nur, wenn du Hunger hast.'
-    const STUNDEN = 'Iss morgens etwas Kleines und danach alle 3 bis 4 Stunden eine kleine Mahlzeit.'
-    const mehr = ['Iss ausreichend Ballaststoffe.', 'Steigere Ballaststoffe langsam, zum Beispiel mit Trockenpflaumen.']
-    const weniger = ['Iss vorübergehend weniger Ballaststoffe.', 'Iss in den ersten Tagen nach einer Erhöhung weniger Fettiges und weniger Ballaststoffreiches.']
+    const HUNGER = 'Du musst dich nicht zum Essen zwingen. Iss nur, wenn du Hunger hast.'
+    const STUNDEN = 'Starte morgens mit etwas Kleinem. Iss danach alle 3 bis 4 Stunden eine kleine Mahlzeit.'
+    const mehr = ['Achte darauf, ausreichend Ballaststoffe zu essen.', 'Lass dir Zeit: Steigere Ballaststoffe langsam, zum Beispiel mit Trockenpflaumen.']
+    const weniger = ['Schone deinen Darm und iss vorübergehend weniger Ballaststoffe.', 'Geh es in den ersten Tagen nach einer Erhöhung sanft an: Iss weniger Fettiges und weniger Ballaststoffreiches.']
     const paare = [[HUNGER, STUNDEN], ...mehr.flatMap((m) => weniger.map((w) => [m, w]))]
     const alle = Object.values(regelwerk.hinweise).flatMap((h) => h.texte.map((t) => t.text))
     // Ein Tippfehler im Regelwerk würde einen Widerspruch unbemerkt durchlassen
