@@ -1,18 +1,22 @@
 import { renderToStaticMarkup } from 'react-dom/server'
-import { expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { neuerEintrag } from '../logic/eintrag'
 import { regelQuelle, regelwerk } from '../logic/regelwerk'
-import type { AppDaten, Warnzeichen, WirkstoffId } from '../logic/typen'
+import type { AppDaten, Beschwerden, Warnzeichen, WirkstoffId } from '../logic/typen'
 import { Ergebnis } from './Ergebnis'
 
-const zeige = (wirkstoff: WirkstoffId, warnzeichen: Warnzeichen) => {
+const KEINE = { W1: false, W2: false }
+const leicht = { haeufigkeit: 1, schwere: 1, beeintraechtigung: 1 }
+const schwer = { ...leicht, schwere: 3 }
+
+const zeige = (wirkstoff: WirkstoffId, warnzeichen: Warnzeichen, beschwerden: Beschwerden = {}) => {
   const daten: AppDaten = {
     schema: 1,
     einstellungen: { praxisTelefon: '', terminportal: '', videosprechstunde: '', erinnerungTag: 0, erinnerungZeit: '18:00' },
     dosen: [{ wirkstoff, mg: 1, datum: '2026-12-01' }],
     eintraege: [],
   }
-  const eintrag = neuerEintrag(daten, {}, warnzeichen, new Date(2026, 11, 10))
+  const eintrag = neuerEintrag(daten, beschwerden, warnzeichen, new Date(2026, 11, 10))
   return renderToStaticMarkup(<Ergebnis eintrag={eintrag} einstellungen={daten.einstellungen} />)
 }
 
@@ -30,4 +34,21 @@ it('W1 = ja zeigt die Fachinformation zum Wirkstoff', () => {
 })
 it('Jede Regel hat für jeden Wirkstoff eine Quelle', () => {
   for (const r of regelwerk.regeln) for (const w of regelwerk.wirkstoffe) expect(regelQuelle(r.id, w.id)).toBeTruthy()
+})
+
+describe('Bauchschmerzen', () => {
+  const HINWEIS = 'Für Bauchschmerzen gibt es keine eigenen Tipps.'
+  it('zeigen bei Stufe 1 und 2 den eigenen Hinweis und die allgemeinen Tipps', () => {
+    for (const [wert, stufe] of [[leicht, 'Stufe 1 von 3'], [schwer, 'Stufe 2 von 3']] as const) {
+      const html = zeige('tirzepatid', KEINE, { bauchschmerzen: wert })
+      expect(html).toContain(stufe)
+      expect(html).toContain(HINWEIS)
+      expect(html).toContain('Wharton et al., 2022b, Abschnitt 2.3.2')
+      expect(html).toContain('Iss langsam.')
+    }
+  })
+  it('zeigen den Hinweis nicht bei Stufe 3 und nicht ohne Bauchschmerzen', () => {
+    expect(zeige('tirzepatid', { W1: false, W2: true }, { bauchschmerzen: schwer })).not.toContain(HINWEIS)
+    expect(zeige('tirzepatid', KEINE, { uebelkeit: leicht })).not.toContain(HINWEIS)
+  })
 })

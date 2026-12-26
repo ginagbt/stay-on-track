@@ -23,7 +23,7 @@ const quellenFuer = (wirkstoff: WirkstoffId) => [
   ...regelwerk.regeln.map((r) => ({ wofuer: `Regel ${r.id}`, quelle: regelQuelle(r.id, wirkstoff) })),
   ...Object.entries(regelwerk.hinweise).map(([id, h]) => ({
     wofuer: id === 'allgemein' ? 'Allgemeine Hinweise' : `Hinweise bei ${beschwerdeName(id as BeschwerdeId)}`,
-    quelle: gesammelt(h.texte.map((t) => t.quelle)),
+    quelle: gesammelt([...h.texte, ...(h.stattTipps ? [h.stattTipps] : [])].map((t) => t.quelle)),
   })),
   { wofuer: 'Hinweis zur Dosiserhöhung', quelle: regelwerk.texte.dosiserhoehung.quelle },
 ].filter((q) => q.quelle)

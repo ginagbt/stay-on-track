@@ -337,7 +337,11 @@
       ]
     },
     "bauchschmerzen": {
-      "texte": []
+      "texte": [],
+      "stattTipps": {
+        "text": "Für Bauchschmerzen gibt es keine eigenen Tipps. Halten sie an oder werden sie stärker, lass sie ärztlich abklären.",
+        "quelle": "Wharton et al., 2022b, Abschnitt 2.3.2"
+      }
     }
   },
   "texte": {

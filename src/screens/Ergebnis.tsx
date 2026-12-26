@@ -36,7 +36,8 @@ export function Ergebnis({ eintrag, einstellungen }: { eintrag: Eintrag; einstel
   const { stufe } = eintrag
   const text = regelwerk.stufen[stufe]
   const regel = regelwerk.regeln.find((r) => r.id === eintrag.regel)
-  const { erste, weitere } = hinweiseAufteilen(hinweiseFuer(stufe, eintrag.beschwerden))
+  const bloecke = hinweiseFuer(stufe, eintrag.beschwerden)
+  const { erste, weitere } = hinweiseAufteilen(bloecke)
   const ohneBeschwerden = Object.keys(eintrag.beschwerden).length === 0
 
   const warum = regel && (
@@ -62,6 +63,21 @@ export function Ergebnis({ eintrag, einstellungen }: { eintrag: Eintrag; einstel
 
       {/* Bei Stufe 3 kommen die Anrufknöpfe zuerst, die Begründung steht darunter */}
       {stufe !== 3 && warum}
+
+      {bloecke.map(({ id, stattTipps }) => {
+        const Icon = BESCHWERDE_ICONS[id]
+        return (
+          stattTipps && (
+            <div key={id} className="hinweis">
+              <Icon aria-hidden="true" />
+              <div>
+                {stattTipps.text}
+                <small className="quelle">Quelle: {stattTipps.quelle}</small>
+              </div>
+            </div>
+          )
+        )
+      })}
 
       {erste.length > 0 && (
         <section className="karte">

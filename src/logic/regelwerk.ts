@@ -37,6 +37,8 @@ export interface TextMitQuelle {
 
 export interface Hinweisgruppe {
   texte: TextMitQuelle[]
+  /** Erscheint, wenn es für diese Beschwerde keine eigenen Tipps gibt */
+  stattTipps?: TextMitQuelle
 }
 
 /** Externer Anbieter für Termine. Wird nur verlinkt, nie von der App selbst aufgerufen. */
