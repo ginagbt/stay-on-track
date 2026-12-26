@@ -26,7 +26,14 @@ describe.each(['tirzepatid', 'semaglutid'] as const)('Beispiel %s', (wirkstoff) 
     expect(daten.dosen.every((d) => d.wirkstoff === wirkstoff)).toBe(true)
     expect(daten.eintraege.every((e) => e.dosis.wirkstoff === wirkstoff)).toBe(true)
     expect(daten.dosen.map((d) => d.mg)).toEqual(wirkstoffVon(wirkstoff).dosisstufenMg.slice(0, daten.dosen.length))
-    daten.dosen.slice(1).forEach((d, i) => expect(tageZwischen(daten.dosen[i].datum, d.datum)).toBe(28))
+  })
+  it('erhöht nicht in festem Takt, sondern erst nach abgeklungenen Beschwerden', () => {
+    const abstaende = daten.dosen.slice(1).map((d, i) => tageZwischen(daten.dosen[i].datum, d.datum))
+    expect(new Set(abstaende).size).toBe(abstaende.length)
+    for (const d of daten.dosen.slice(1)) {
+      const zuletzt = daten.eintraege.filter((e) => e.datum < d.datum).slice(-2)
+      expect(zuletzt.map((e) => Object.keys(e.beschwerden).length)).toEqual([0, 0])
+    }
   })
   it('alle übrigen Einträge sind Stufe 1', () => {
     const uebrige = daten.eintraege.filter((e) => !Object.values(faelle).includes(e.id))

@@ -30,7 +30,7 @@ Prüft die Fallbeispiele F1 bis F4, die Regeln B1 bis B4, die Berechnung der Tag
 
 ## Vorführen
 
-Unter **Einstellungen → Vorführung** gibt es zwei erfundene Verläufe: „Beispiel Tirzepatid“ über 12 Wochen mit F1 und F4, „Beispiel Semaglutid“ über gut 14 Wochen mit F2, F3a und F3b. Die Dosis steigt jeweils alle 28 Tage um eine Stufe, ohne Wechsel des Wirkstoffs. Eine Praxisnummer ist nicht hinterlegt. Die Stufen berechnet dabei das Regelwerk. Die eigenen Daten liegen so lange auf dem Gerät bereit und kommen mit „Beispieldaten entfernen“ zurück.
+Unter **Einstellungen → Vorführung** gibt es zwei erfundene Verläufe: „Beispiel Tirzepatid“ über 17 Wochen mit F1 und F4, „Beispiel Semaglutid“ über 20 Wochen mit F2, F3a und F3b. Die Dosis steigt darin nicht in festem Takt, sondern erst, wenn die Beschwerden abgeklungen sind. Nach stärkeren Beschwerden dauert es länger. Der Wirkstoff wechselt nicht. Eine Praxisnummer ist nicht hinterlegt. Die Stufen berechnet dabei das Regelwerk. Die eigenen Daten liegen so lange auf dem Gerät bereit und kommen mit „Beispieldaten entfernen“ zurück.
 
 ## Regeln und Texte ändern
 
