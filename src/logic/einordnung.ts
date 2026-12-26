@@ -1,5 +1,5 @@
 import { regelwerk, skalenwert, type Bedingung, type Hinweisgruppe, type Regel, type TextMitQuelle } from './regelwerk'
-import type { BeschwerdeId, Beschwerden, Stufe, Warnzeichen } from './typen'
+import type { BeschwerdeId, Beschwerden, Eintrag, Stufe, Warnzeichen } from './typen'
 
 export interface Eingabe {
   beschwerden: Beschwerden
@@ -58,15 +58,30 @@ export interface EinzelHinweis extends TextMitQuelle {
   id: HinweisBlock['id']
 }
 
+/** Nimmt abwechselnd aus jeder Gruppe einen Hinweis */
+function reihum(bloecke: HinweisBlock[]): EinzelHinweis[] {
+  const listen = bloecke.map((b) => b.texte.map((t): EinzelHinweis => ({ id: b.id, ...t })))
+  const alle: EinzelHinweis[] = []
+  for (let i = 0; listen.some((l) => i < l.length); i++) for (const l of listen) if (l[i]) alle.push(l[i])
+  return alle
+}
+
 /**
  * Teilt die Hinweise in die ersten drei und den Rest. Reihum aus jeder Beschwerde,
  * damit keine untergeht. Allgemeine Hinweise kommen zuletzt.
  */
 export function hinweiseAufteilen(bloecke: HinweisBlock[], anzahl = 3) {
-  const einzeln = (b: HinweisBlock) => b.texte.map((t): EinzelHinweis => ({ id: b.id, ...t }))
-  const eigene = bloecke.filter((b) => b.id !== 'allgemein').map(einzeln)
-  const reihum: EinzelHinweis[] = []
-  for (let i = 0; eigene.some((l) => i < l.length); i++) for (const l of eigene) if (l[i]) reihum.push(l[i])
-  const alle = [...reihum, ...bloecke.filter((b) => b.id === 'allgemein').flatMap(einzeln)]
+  const alle = [...reihum(bloecke.filter((b) => b.id !== 'allgemein')), ...reihum(bloecke.filter((b) => b.id === 'allgemein'))]
   return { erste: alle.slice(0, anzahl), weitere: alle.slice(anzahl) }
+}
+
+/**
+ * Tipp für den Startbildschirm, wechselt jede Woche. Nach Beschwerden mit Stufe 1 oder 2 passend dazu,
+ * sonst allgemein. Solange die Warnkarte nach Stufe 3 offen ist, gibt es keinen Tipp.
+ */
+export function tippFuerDich(letzter: Eintrag | undefined, woche: number): EinzelHinweis | null {
+  if (letzter?.stufe === 3 && !letzter.abgeklaertAm) return null
+  const eigene = letzter ? reihum(hinweiseFuer(letzter.stufe, letzter.beschwerden).filter((b) => b.id !== 'allgemein')) : []
+  const auswahl = eigene.length > 0 ? eigene : reihum([{ id: 'allgemein', ...regelwerk.hinweise.allgemein }])
+  return auswahl[woche % auswahl.length]
 }

@@ -7,13 +7,13 @@ import { KontaktWeg } from '../components/KontaktWeg'
 import { Rueckfrage } from '../components/Rueckfrage'
 import { Strecke } from '../components/Strecke'
 import { formatDatum, formatTag, heute, tageZwischen, wocheneintrag, wochennummer } from '../logic/datum'
+import { tippFuerDich } from '../logic/einordnung'
 import { bestaetigeAbklaerung, neuerEintrag } from '../logic/eintrag'
-import { formatMg, regelwerk, wirkstoffVon } from '../logic/regelwerk'
+import { beschwerdeName, formatMg, regelwerk, wirkstoffVon } from '../logic/regelwerk'
 import type { AppDaten } from '../logic/typen'
 
 export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDaten) => boolean }) {
   const [geradeGespeichert, setGeradeGespeichert] = useState<string | null>(null)
-  const [quelleOffen, setQuelleOffen] = useState(false)
   const [praxisOffen, setPraxisOffen] = useState(false)
   const [rueckfrageOffen, setRueckfrageOffen] = useState(false)
   const { einstellungen, eintraege } = daten
@@ -26,8 +26,7 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
   // Die Warnkarte bleibt bis zum nächsten Eintrag oder bis zur Bestätigung der Abklärung
   const warnzeichen = letzter?.stufe === 3 && !letzter.abgeklaertAm
   const abgeklaert = letzter?.stufe === 3 && !warnzeichen
-  const tipps = regelwerk.hinweise.allgemein
-  const tipp = tipps.texte[wochennummer(stichtag) % tipps.texte.length]
+  const tipp = tippFuerDich(letzter, wochennummer(stichtag))
 
   const allesGut = () => {
     const eintrag = neuerEintrag(daten, {}, { W1: false, W2: false })
@@ -140,21 +139,16 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
         Beschwerden eintragen
       </a>
 
-      {!warnzeichen && (
+      {tipp && (
         <section className="karte tipp">
           <h2>
             <Lightbulb aria-hidden="true" />
-            Tipp der Woche
+            Tipp für dich
           </h2>
+          {tipp.id !== 'allgemein' && <p className="tipp-zu">Zu: {beschwerdeName(tipp.id)}</p>}
           <p>{tipp.text}</p>
-          <button type="button" className="quelle-link" aria-expanded={quelleOffen} onClick={() => setQuelleOffen(!quelleOffen)}>
-            Quelle
-          </button>
-          {quelleOffen && (
-            <p className="neben">
-              {regelwerk.texte.kennzeichnung}. {tipp.quelle}
-            </p>
-          )}
+          <small className="quelle">Quelle: {tipp.quelle}</small>
+          <small className="quelle">{regelwerk.texte.kennzeichnung}.</small>
         </section>
       )}
 
