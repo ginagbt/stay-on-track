@@ -13,7 +13,9 @@ export interface Regel {
   stufe: Stufe
   bedingung: Bedingung
   begruendung: string
-  quelle: string
+  /** Entweder eine Quelle für alle oder je Wirkstoff die passende Fachinformation */
+  quelle?: string
+  quelleJeWirkstoff?: Record<WirkstoffId, string>
 }
 
 export type Kontakt = 'praxis' | 'terminportal' | 'videosprechstunde' | 'bericht' | '116117' | '112'
@@ -64,6 +66,14 @@ export function skalenwert(skala: keyof Regelwerk['skalen'], wort: string): numb
   const wert = regelwerk.skalen[skala].indexOf(wort)
   if (wert < 0) throw new Error(`"${wort}" fehlt in der Skala "${skala}" im Regelwerk`)
   return wert
+}
+
+/** Quelle einer Regel, passend zum Wirkstoff */
+export function regelQuelle(id: string, wirkstoff: WirkstoffId): string {
+  const regel = regelwerk.regeln.find((r) => r.id === id)
+  const quelle = regel?.quelleJeWirkstoff?.[wirkstoff] ?? regel?.quelle
+  if (!quelle) throw new Error(`Für die Regel "${id}" fehlt im Regelwerk eine Quelle`)
+  return quelle
 }
 
 export const beschwerdeName = (id: BeschwerdeId) => regelwerk.beschwerden.find((b) => b.id === id)!.name

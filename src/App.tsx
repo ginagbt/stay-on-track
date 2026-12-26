@@ -55,8 +55,8 @@ export function App() {
 
   const eingerichtet = daten !== null
   useEffect(() => {
-    // Bittet den Browser, die Daten nicht von selbst aufzuräumen
-    if (eingerichtet) navigator.storage?.persist?.().catch(() => {})
+    // Bittet das Handy schon beim ersten Start und nach der Einrichtung, die Daten nicht von selbst zu löschen
+    navigator.storage?.persist?.().catch(() => {})
   }, [eingerichtet])
 
   const darstellung = daten?.einstellungen.darstellung

@@ -2,10 +2,10 @@ import { Check } from 'lucide-react'
 import { useState } from 'react'
 import { gehe } from '../App'
 import { Ablauf, Antworten, useSchritte } from '../components/Ablauf'
-import { BESCHWERDE_ICONS, Titel } from '../components/Bausteine'
+import { Aufklappen, BESCHWERDE_ICONS, Titel } from '../components/Bausteine'
 import { Rueckfrage } from '../components/Rueckfrage'
 import { neuerEintrag } from '../logic/eintrag'
-import { beschwerdeName, regelwerk } from '../logic/regelwerk'
+import { beschwerdeName, regelQuelle, regelwerk } from '../logic/regelwerk'
 import type { AppDaten, BeschwerdeId, Beschwerden, Bewertung, Warnzeichen, WarnzeichenId } from '../logic/typen'
 
 const FRAGEN: { feld: keyof Bewertung; frage: (name: string) => string }[] = [
@@ -107,6 +107,11 @@ export function EintragScreen({ daten, sichern }: { daten: AppDaten; sichern: (d
             <Titel>{schritt.frage}</Titel>
             <div className="ja-nein">
               <Antworten optionen={JA_NEIN} wert={warn[schritt.id]} waehle={(wert) => setWarn({ ...warn, [schritt.id]: wert })} />
+            </div>
+            <div className="klein">
+              <Aufklappen titel="Quelle">
+                <p className="neben">{regelQuelle(schritt.id, daten.dosen.at(-1)!.wirkstoff)}</p>
+              </Aufklappen>
             </div>
             {/* Hier bewusst mit Bestätigung, weil die Antwort über Stufe 3 entscheidet */}
             <div className="fuss">

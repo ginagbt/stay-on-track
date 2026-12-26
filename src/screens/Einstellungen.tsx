@@ -6,7 +6,7 @@ import { ErinnerungFelder } from '../components/Erinnerung'
 import { Rueckfrage } from '../components/Rueckfrage'
 import { heute } from '../logic/datum'
 import { buchungswahl, pruefeLink, pruefeTelefon, type Buchungsart } from '../logic/kontakt'
-import { beschwerdeName, formatMg, regelwerk, wirkstoffVon } from '../logic/regelwerk'
+import { beschwerdeName, formatMg, regelQuelle, regelwerk, wirkstoffVon } from '../logic/regelwerk'
 import type { AppDaten, BeschwerdeId, Buchungswahl, Darstellung, WirkstoffId } from '../logic/typen'
 
 const DARSTELLUNGEN: { wert: Darstellung; text: string }[] = [
@@ -15,9 +15,9 @@ const DARSTELLUNGEN: { wert: Darstellung; text: string }[] = [
   { wert: 'dunkel', text: 'Dunkel' },
 ]
 
-/** Alle Quellen wörtlich aus dem Regelwerk, geordnet nach der Stelle, an der sie gelten */
-const QUELLEN = [
-  ...regelwerk.regeln.map((r) => ({ wofuer: `Regel ${r.id}`, quelle: r.quelle })),
+/** Quellen wörtlich aus dem Regelwerk, geordnet nach der Stelle, an der sie gelten, passend zum Wirkstoff */
+const quellenFuer = (wirkstoff: WirkstoffId) => [
+  ...regelwerk.regeln.map((r) => ({ wofuer: `Regel ${r.id}`, quelle: regelQuelle(r.id, wirkstoff) })),
   ...Object.entries(regelwerk.hinweise).map(([id, h]) => ({
     wofuer: id === 'allgemein' ? 'Allgemeine Hinweise' : `Hinweise bei ${beschwerdeName(id as BeschwerdeId)}`,
     quelle: h.quelle,
@@ -218,7 +218,7 @@ export function Einstellungen({ daten, sichern, loeschen, beispielLaden, beispie
         </Aufklappen>
         <Aufklappen titel="Quellen">
           <ul className="neben">
-            {QUELLEN.map((q) => (
+            {quellenFuer(dosis.wirkstoff).map((q) => (
               <li key={q.wofuer}>
                 {q.wofuer}: {q.quelle}
               </li>

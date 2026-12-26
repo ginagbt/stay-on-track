@@ -3,7 +3,7 @@ import { Aufklappen, BESCHWERDE_ICONS, StufenSymbol, Titel } from '../components
 import { KontaktWeg } from '../components/KontaktWeg'
 import { formatDatum } from '../logic/datum'
 import { hinweiseAufteilen, hinweiseFuer, type EinzelHinweis } from '../logic/einordnung'
-import { beschwerdeName, regelwerk } from '../logic/regelwerk'
+import { beschwerdeName, regelQuelle, regelwerk } from '../logic/regelwerk'
 import type { Einstellungen, Eintrag } from '../logic/typen'
 
 const hinweisName = (id: EinzelHinweis['id']) => (id === 'allgemein' ? 'Allgemein' : beschwerdeName(id))
@@ -44,7 +44,7 @@ export function Ergebnis({ eintrag, einstellungen }: { eintrag: Eintrag; einstel
       <Aufklappen titel="Warum diese Einordnung?">
         <p>{regel.begruendung}</p>
         <p className="neben">
-          Regel {regel.id}. Quelle: {regel.quelle}
+          Regel {regel.id}. Quelle: {regelQuelle(regel.id, eintrag.dosis.wirkstoff)}
         </p>
       </Aufklappen>
     </section>
