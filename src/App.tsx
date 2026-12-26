@@ -1,5 +1,6 @@
-import { ChartLine, FileText, House, Settings } from 'lucide-react'
+import { ChartLine, FileText, House, RefreshCw, Settings } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { useNeueVersion } from './components/neueVersion'
 import { setzeDarstellung } from './logic/darstellung'
 import { regelwerk } from './logic/regelwerk'
 import { beispieldaten } from './logic/beispiel'
@@ -32,6 +33,7 @@ export function App() {
   const [daten, setDaten] = useState(laden)
   const [route, setRoute] = useState(leseRoute)
   const stand = useRef(rohdaten())
+  const aktualisieren = useNeueVersion()
 
   useEffect(() => {
     const beiWechsel = () => setRoute(leseRoute())
@@ -131,6 +133,12 @@ export function App() {
   return (
     <>
       <main key={daten ? `${seite}/${id ?? ''}` : 'start'} className={vollbild ? 'vollbild' : undefined}>
+        {aktualisieren && !vollbild && (
+          <button type="button" className="neue-version nicht-drucken" onClick={aktualisieren}>
+            <RefreshCw aria-hidden="true" />
+            Neue Version verfügbar – tippen zum Aktualisieren
+          </button>
+        )}
         {daten?.beispiel && <p className="beispiel-hinweis nicht-drucken">Beispieldaten, frei erfunden</p>}
         {inhalt()}
         <p className="prototyp nicht-drucken">{regelwerk.texte.prototyp}</p>

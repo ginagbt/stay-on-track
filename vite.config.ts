@@ -21,8 +21,9 @@ export default defineConfig({
       ],
     },
     VitePWA({
-      registerType: 'autoUpdate',
-      injectRegister: 'script',
+      // Neue Fassungen übernimmt die App erst nach Antippen, siehe neueVersion.ts
+      registerType: 'prompt',
+      injectRegister: null,
       includeAssets: ['icon-180.png'],
       manifest: {
         name: 'Stay on Track',

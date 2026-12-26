@@ -26,7 +26,11 @@ npm run preview
 npm test
 ```
 
-Prüft die Fallbeispiele F1 bis F4, die Regeln B1 bis B4, die Berechnung der Tage und die Ausgabe je Stufe.
+Prüft die Fallbeispiele F1 bis F4, die Regeln B1 bis B4, die Berechnung der Tage, die Ausgabe je Stufe, die Warnkarte mit Bestätigung, den PDF-Bericht und die Beispieldaten.
+
+## Vorführen
+
+Unter **Einstellungen → Vorführung → Beispieldaten laden** zeigt die App einen erfundenen Verlauf über rund 26 Wochen. Er enthält je einen Eintrag zu F1, F2, F3a, F3b und F4. Die Stufen berechnet dabei das Regelwerk. Die eigenen Daten liegen so lange auf dem Gerät bereit und kommen mit „Beispieldaten entfernen“ zurück.
 
 ## Regeln und Texte ändern
 
@@ -40,9 +44,21 @@ Regeln, Schwellen, Hinweise und Quellen stehen in [`src/rules/regelwerk.json`](s
 
 Die Seite ist dann öffentlich erreichbar. Eingaben bleiben trotzdem auf dem jeweiligen Gerät.
 
+Nach jedem Hochladen meldet die App beim nächsten Öffnen „Neue Version verfügbar – tippen zum Aktualisieren“. Die Versionsnummer steht in `package.json`.
+
 ## Daten
 
 Alle Eingaben liegen nur im Browserspeicher des Geräts (localStorage). Es gibt keinen eigenen Server, keine Konten und kein Tracking. „Alle Daten löschen“ steht unter Einstellungen. Der Bericht verlässt das Gerät nur, wenn die Person ihn selbst teilt.
+
+## Gestaltungsentscheidungen
+
+- **Eine Frage pro Bildschirm** in Eintrag und Einrichtung, mit Schrittzahl und Fortschrittsbalken. Skalenfragen gehen nach dem Antippen von selbst weiter. Die Warnfragen brauchen eine Bestätigung, weil sie über Stufe 3 entscheiden.
+- **Ampel nie nur über Farbe:** Jede Stufe hat Farbe, Symbol und Wort.
+- **Stufe 3 bleibt nüchtern:** Aussage und Anrufknöpfe zuerst, keine Tipps, keine Online-Buchung.
+- **Strecke statt Diagramm:** Die Dosisstufen sind Stationen. Im Verlauf stehen die Einträge als Punkte an ihrer Stufe.
+- **Rückfragen** erscheinen als Feld von unten, vor allem vor dem Verwerfen, Löschen und Wechseln des Wirkstoffs.
+- **Ein Akzent:** Türkis, dazu Weißraum, Karten mit 16 px Radius, heller und dunkler Modus.
+- **Barrierefreiheit:** Tippflächen ab 48 px, Kontraste nach WCAG AA, Beschriftungen für Vorleseprogramme, Schrift wächst mit der Systemschrift (iPhone sowie Chrome auf Android in neueren Fassungen), reduzierte Bewegung wird beachtet.
 
 ## Festlegungen und offene Punkte
 
@@ -59,4 +75,5 @@ Alle Eingaben liegen nur im Browserspeicher des Geräts (localStorage). Es gibt 
 - **Farben:** Türkis #0B8A8F ist der einzige kräftige Akzent. Flächen mit weißer Schrift nutzen #0A7F84, weil Weiß auf #0B8A8F nur einen Kontrast von 4,16:1 hat und WCAG AA 4,5:1 verlangt. Kleine türkise Schrift nutzt aus demselben Grund #086A6E.
 - **Mehrere Beschwerden:** Hinweise stehen nach Beschwerde gruppiert. Bei Durchfall und Verstopfung zusammen widersprechen sich die Angaben zu Ballaststoffen. Fachlich zu klären.
 - **Datenverlust:** Offene Fenster gleichen sich ab, unlesbare Daten bleiben als Kopie erhalten. Löscht das Handy den Browserspeicher, sind die Einträge trotzdem weg.
+- **Eintrag:** Ohne ausgewählte Beschwerde geht es nicht weiter. Eine Woche ohne Beschwerden hält „Mir geht’s gut diese Woche“ fest, sobald der Wocheneintrag fällig ist.
 - **Dosis:** Senkung der Dosis und Wechsel des Wirkstoffs werden nicht als eigenes Ereignis erfasst.

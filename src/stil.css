@@ -52,22 +52,25 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; background: var(--grund); }
-body { margin: 0; background: var(--grund); color: var(--text); font: 17px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; overflow-wrap: break-word; -webkit-tap-highlight-color: transparent; }
+/* 1rem = 17px bei normaler Schriftgröße. Alle Schriften in rem, damit sie mit der Systemschrift wachsen. */
+html { font-size: 106.25%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--grund); }
+/* Nur iPhone und iPad: Diese Schrift folgt der Textgröße aus den Einstellungen */
+@supports (-webkit-touch-callout: none) { html { font: -apple-system-body; } }
+body { margin: 0; background: var(--grund); color: var(--text); font: 1rem/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; overflow-wrap: break-word; -webkit-tap-highlight-color: transparent; }
 main {
   max-width: 560px; margin: 0 auto;
   padding: calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
 }
-h1 { font-size: 26px; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 8px; text-wrap: balance; }
+h1 { font-size: 1.5294rem; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 8px; text-wrap: balance; }
 h1:focus { outline: none; }
-h2 { font-size: 18px; line-height: 1.35; margin: 0 0 8px; }
-h3 { font-size: 17px; margin: 16px 0 8px; }
+h2 { font-size: 1.0588rem; line-height: 1.35; margin: 0 0 8px; }
+h3 { font-size: 1rem; margin: 16px 0 8px; }
 p { margin: 8px 0; }
 ul { margin: 8px 0; padding-left: 20px; }
 a { color: var(--primaer-text); }
 svg.lucide { width: 22px; height: 22px; flex: none; }
-.neben { font-size: 15px; color: var(--neben); }
-.prototyp { margin: 24px 0 0; font-size: 13px; text-align: center; color: var(--neben); }
+.neben { font-size: 0.8824rem; color: var(--neben); }
+.prototyp { margin: 24px 0 0; font-size: 0.7647rem; text-align: center; color: var(--neben); }
 .zusammen { white-space: nowrap; }
 .fehler { color: var(--fehler); font-weight: 600; }
 .erfolg { color: var(--primaer-text); font-weight: 600; }
@@ -89,8 +92,12 @@ button, .knopf {
   color: var(--text); background: var(--flaeche); border: 1.5px solid var(--primaer); border-radius: 16px;
 }
 button svg, .knopf svg { color: var(--primaer); }
-.knopf small { display: block; font-size: 15px; font-weight: 400; }
+.knopf small { display: block; font-size: 0.8824rem; font-weight: 400; }
 button.haupt, .knopf.haupt { background: var(--primaer-kraeftig); border-color: var(--primaer-kraeftig); color: var(--auf-primaer); }
+.knopf span, .eintrag-karte > a, .bericht, .option span, h1, h2, .hinweis { overflow-wrap: anywhere; }
+/* Nur sehr lange Wörter trennen */
+@supports (hyphenate-limit-chars: 16) { main { hyphens: auto; hyphenate-limit-chars: 16 5 5; } }
+.knopf span, .option span { min-width: 0; }
 .haupt svg, .notruf svg, .gefahr svg, .textknopf svg { color: inherit; }
 button.mit-hinweis { margin-bottom: 0; }
 .haupt:disabled { opacity: 0.45; cursor: default; }
@@ -102,10 +109,10 @@ button.icon-knopf { width: 48px; min-height: 48px; margin: 0; padding: 0; border
 .icon-knopf svg { color: inherit; }
 
 .warnkarte { border-width: 2px; }
-.warnkarte h2 { font-size: 24px; }
+.warnkarte h2 { font-size: 1.4118rem; }
 .warnkarte .knopf { margin: 12px 0; }
-button.dezent { margin: 0 auto; font-size: 15px; font-weight: 400; color: var(--neben); text-decoration: underline; text-underline-offset: 3px; }
-.abgeklaert { gap: 12px; font-size: 15px; }
+button.dezent { margin: 0 auto; font-size: 0.8824rem; font-weight: 400; color: var(--neben); text-decoration: underline; text-underline-offset: 3px; }
+.abgeklaert { gap: 12px; font-size: 0.8824rem; }
 .anbieter span { flex: 1; text-align: left; }
 .anbieter svg.extern { width: 18px; height: 18px; color: var(--neben); }
 
@@ -117,29 +124,29 @@ button.dezent { margin: 0 auto; font-size: 15px; font-weight: 400; color: var(--
 .stufen-symbol svg.lucide { width: 14px; height: 14px; stroke-width: 3; }
 .stufen-symbol.gross { width: 56px; height: 56px; }
 .stufen-symbol.gross svg.lucide { width: 32px; height: 32px; stroke-width: 2.5; }
-.abzeichen { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--text); }
+.abzeichen { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8824rem; font-weight: 600; color: var(--text); }
 .legende { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; }
 
 /* Heute */
 .kopf { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 8px; }
 .kopf p, .kopf h1 { margin: 0; }
 .kopf > div { min-width: 0; }
-.kopf h1 { font-size: 28px; }
+.kopf h1 { font-size: 1.6471rem; }
 .app-symbol { width: 48px; height: 48px; flex: none; }
 .app-symbol-grund { fill: var(--primaer-zart); }
 .app-symbol-linie { stroke: var(--primaer); stroke-width: 3; stroke-linecap: round; }
 .app-symbol-punkt { fill: var(--primaer); }
 .strecken-karte { background: var(--streckenkarte); border-color: transparent; color: #fff; padding: 16px; --s-erreicht: #fff; --s-kommend: rgb(255 255 255 / 38%); --s-ring: #064f52; --s-luecke: #064f52; --s-text: #fff; }
-.strecken-kopf { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-.strecken-kopf p { margin: 0; font-size: 15px; }
-.strecken-kopf strong { display: block; font-size: 28px; line-height: 1.2; }
-.strecken-kopf a { position: relative; display: flex; align-items: center; gap: 6px; flex: none; min-height: 32px; padding: 0 12px; border-radius: 16px; background: #e3f3f3; font-size: 14px; font-weight: 600; color: #086a6e; text-decoration: none; }
+.strecken-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.strecken-kopf p { margin: 0; font-size: 0.8824rem; }
+.strecken-kopf strong { display: block; font-size: 1.6471rem; line-height: 1.2; }
+.strecken-kopf a { position: relative; display: flex; align-items: center; gap: 6px; flex: none; min-height: 32px; padding: 0 12px; border-radius: 16px; background: #e3f3f3; font-size: 0.8235rem; font-weight: 600; color: #086a6e; text-decoration: none; }
 /* Tippfläche 48 px hoch, auch wenn die Pill kleiner aussieht */
 .strecken-kopf a::after { content: ''; position: absolute; inset: -8px 0; }
 .strecken-kopf a svg.lucide { width: 16px; height: 16px; }
 .strecken-karte :focus-visible { outline-color: #fff; }
 
-.strecke { display: flex; list-style: none; margin: 16px 0; padding: 0; font-size: 13px; color: var(--s-text, var(--neben)); }
+.strecke { display: flex; list-style: none; margin: 16px 0; padding: 0; font-size: min(0.7647rem, 4.4vw, 22px); color: var(--s-text, var(--neben)); }
 .strecke li { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .strecke li:not(:last-child)::before { content: ''; position: absolute; top: 10px; left: 50%; width: 100%; height: 4px; background: var(--s-kommend, var(--linie)); }
 .strecke .erreicht:not(:last-child)::before { background: var(--s-erreicht, var(--primaer)); }
@@ -161,14 +168,14 @@ button.dezent { margin: 0 auto; font-size: 15px; font-weight: 400; color: var(--
 .rueckmeldung > svg { color: var(--primaer-text); }
 .rueckmeldung p { flex: 1 1 200px; }
 .tipp { background: var(--grau-karte); border: 0; box-shadow: none; padding: 8px 16px 10px; }
-.tipp h2 { display: flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--neben); }
+.tipp h2 { display: flex; align-items: center; gap: 8px; font-size: 0.7647rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--neben); }
 .tipp h2 svg.lucide { width: 18px; height: 18px; color: var(--primaer); }
 .tipp h2, .tipp p { margin: 0; }
 .tipp .neben { margin-top: 8px; }
-button.quelle-link { position: relative; display: block; width: auto; min-height: 0; margin: 0; padding: 0; border: 0; background: none; font-size: 13px; line-height: 1.3; font-weight: 400; color: var(--neben); text-decoration: underline; text-underline-offset: 3px; }
+button.quelle-link { position: relative; display: block; width: auto; min-height: 0; margin: 0; padding: 0; border: 0; background: none; font-size: 0.7647rem; line-height: 1.3; font-weight: 400; color: var(--neben); text-decoration: underline; text-underline-offset: 3px; }
 /* Größere Tippfläche als der sichtbare Text */
 .quelle-link::after { content: ''; position: absolute; inset: -14px -12px; }
-.kacheln { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.4rem), 1fr)); gap: 16px; }
 .kacheln .kachel { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; margin: 0; padding: 12px 16px 16px; border: 1px solid var(--linie); font-weight: 400; text-align: left; text-decoration: none; color: var(--text); }
 .kachel .icon-kreis { width: 32px; height: 32px; margin-bottom: 2px; }
 .kachel .icon-kreis svg.lucide { width: 18px; height: 18px; }
@@ -186,21 +193,21 @@ main > .zeile { padding: 12px 16px; }
 .feld-inhalt { padding: 8px calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); }
 .griff { display: block; width: 40px; height: 4px; margin: 0 auto 8px; border-radius: 2px; background: var(--feldrand); }
 .feld-kopf { display: flex; align-items: center; justify-content: space-between; margin-right: -12px; }
-.feld-kopf h2 { margin: 0; font-size: 20px; }
+.feld-kopf h2 { margin: 0; font-size: 1.1765rem; }
 .feld-inhalt .knopf { margin: 8px 0 16px; }
 html:has(dialog[open]) { overflow: hidden; overscroll-behavior: none; }
 
-.nebeneinander { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.nebeneinander { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: 12px; }
 
-details summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-size: 15px; font-weight: 600; color: var(--primaer-text); cursor: pointer; list-style: none; }
+details summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-size: 0.8824rem; font-weight: 600; color: var(--primaer-text); cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 details[open] > summary svg { transform: rotate(180deg); }
 
 /* Eintrag und Einrichtung: eine Frage pro Bildschirm */
 main.vollbild { display: flex; flex-direction: column; min-height: 100dvh; padding-bottom: calc(16px + env(safe-area-inset-bottom)); overflow-x: clip; }
 .vollbild .prototyp { margin-top: 8px; }
-.ablauf-kopf { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; margin: -8px -8px 8px; }
-.ablauf-kopf p { margin: 0; font-size: 15px; font-weight: 600; text-align: center; color: var(--neben); }
+.ablauf-kopf { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; min-height: 48px; margin: -8px -8px 8px; }
+.ablauf-kopf p { margin: 0; font-size: 0.8824rem; font-weight: 600; text-align: center; color: var(--neben); }
 progress { display: block; flex: none; width: 100%; height: 4px; margin-bottom: 24px; appearance: none; border: 0; border-radius: 2px; overflow: hidden; background: var(--linie); }
 progress::-webkit-progress-bar { background: var(--linie); }
 progress::-webkit-progress-value { background: var(--primaer); border-radius: 2px; transition: inline-size 0.2s; }
@@ -209,13 +216,13 @@ progress::-moz-progress-bar { background: var(--primaer); }
 /* Knopf bleibt unten sichtbar, auch wenn der Inhalt länger ist */
 .fuss { position: sticky; bottom: 0; margin-top: auto; padding: 12px 0 max(8px, env(safe-area-inset-bottom)); background: var(--grund); }
 .fuss button.haupt { margin: 0; }
-.thema { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--primaer-text); }
+.thema { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 0.8824rem; font-weight: 600; color: var(--primaer-text); }
 .antworten { display: grid; gap: 12px; margin: 16px 0; }
 button.antwort { justify-content: space-between; min-height: 60px; margin: 0; padding: 8px 20px; border: 2px solid var(--linie); box-shadow: var(--schatten); text-align: left; }
 button.antwort[aria-pressed='true'] { border-color: var(--primaer-kraeftig); background: var(--primaer-kraeftig); color: var(--auf-primaer); }
 .antwort svg { color: inherit; }
-.ja-nein button.antwort { min-height: 76px; font-size: 20px; }
-.beschwerden { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.ja-nein button.antwort { min-height: 76px; font-size: 1.1765rem; }
+.beschwerden { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.4rem), 1fr)); gap: 12px; margin: 16px 0; }
 button.beschwerde { position: relative; flex-direction: column; justify-content: center; gap: 8px; min-height: 124px; margin: 0; padding: 12px 8px; border: 2px solid var(--linie); box-shadow: var(--schatten); }
 .beschwerde:last-child { grid-column: 1 / -1; }
 .beschwerde .icon-kreis { width: 52px; height: 52px; }
@@ -226,13 +233,15 @@ button.beschwerde[aria-pressed='true'] { border-color: var(--primaer); }
 
 button.mittig { margin: 4px auto 0; }
 .schritt > .app-symbol { width: 72px; height: 72px; margin: 16px 0; }
-.beispiel-hinweis { margin: 0 0 16px; padding: 4px 12px; border: 1px dashed var(--feldrand); border-radius: 16px; font-size: 13px; font-weight: 600; text-align: center; color: var(--neben); }
+button.neue-version { min-height: 48px; margin: 0 0 16px; padding: 4px 12px; border-width: 1px; font-size: 0.8235rem; }
+.neue-version svg.lucide { width: 18px; height: 18px; }
+.beispiel-hinweis { margin: 0 0 16px; padding: 4px 12px; border: 1px dashed var(--feldrand); border-radius: 16px; font-size: 0.7647rem; font-weight: 600; text-align: center; color: var(--neben); }
 
 /* Formulare */
 fieldset { border: 0; margin: 16px 0; padding: 0; min-width: 0; }
 legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
 .optionen { display: grid; gap: 8px; }
-.kompakt { grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); }
+.kompakt { grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.6rem), 1fr)); }
 .option { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 12px; border: 2px solid var(--linie); border-radius: 12px; cursor: pointer; }
 .option input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--primaer); }
 .option:has(:checked) { border-color: var(--primaer); background: var(--primaer-zart); font-weight: 600; }
@@ -247,17 +256,17 @@ legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
 /* Ergebnis */
 .ergebnis { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 2px solid; padding: 20px 16px 24px; text-align: center; }
 .ergebnis h1, .ergebnis p { margin: 0; }
-.ergebnis h1 { font-size: 28px; }
+.ergebnis h1 { font-size: 1.6471rem; }
 .ergebnis .stufen-symbol { width: 80px; height: 80px; margin: 12px 0 8px; }
 .ergebnis .stufen-symbol svg.lucide { width: 44px; height: 44px; }
 .ergebnis.rand-1 { background: var(--gruen-zart); }
 .ergebnis.rand-2 { background: var(--bernstein-zart); }
 .ergebnis.rand-3 { background: var(--rot-zart); }
 .ergebnis .neben { color: var(--text); }
-.aussage { font-size: 19px; font-weight: 600; line-height: 1.4; }
+.aussage { font-size: 1.1176rem; font-weight: 600; line-height: 1.4; }
 .ergebnis .aussage { margin-top: 12px; }
 .karte.schmal { padding: 4px 16px; }
-.klein summary { font-size: 13px; font-weight: 400; color: var(--neben); }
+.klein summary { font-size: 0.7647rem; font-weight: 400; color: var(--neben); }
 .rand-1 { border-color: var(--gruen); }
 .rand-2 { border-color: var(--bernstein); }
 .rand-3 { border-color: var(--rot); box-shadow: none; }
@@ -271,7 +280,7 @@ legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
 .eintrag-karte { display: flex; align-items: flex-start; padding: 0; }
 .eintrag-karte > a { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px 0 16px 16px; border-radius: 16px; color: inherit; text-decoration: none; }
 .eintrag-karte .icon-knopf { flex: none; margin: 4px; color: var(--neben); }
-.strecken-karte > p:not(:last-child) { margin: 0; font-size: 15px; }
+.strecken-karte > p:not(:last-child) { margin: 0; font-size: 0.8824rem; }
 .strecken-karte .abzeichen { color: #fff; }
 .strecken-karte .stufen-symbol { box-shadow: 0 0 0 1.5px #fff; }
 .strecken-karte .strecke-punkte { gap: 6px; }
@@ -284,11 +293,14 @@ legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
 .dosislinie { stroke: var(--neben); stroke-width: 1.5; stroke-dasharray: 6 4; }
 .datenlinie { fill: none; stroke: var(--primaer); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .datenpunkt { fill: var(--primaer); stroke: var(--flaeche); stroke-width: 2; }
-.bericht table { width: 100%; border-collapse: collapse; font-size: 15px; }
+/* Bei sehr großer Schrift stehen die Spalten untereinander */
+.bericht { container-type: inline-size; }
+.bericht table { width: 100%; border-collapse: collapse; font-size: 0.8824rem; }
 .bericht th, .bericht td { text-align: left; vertical-align: top; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--linie); }
+@container (max-width: 15rem) { .bericht thead { display: none; } .bericht tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--linie); } .bericht td { display: block; padding: 0; border: 0; } }
 
 nav { position: fixed; inset: auto 0 0; display: flex; justify-content: center; background: var(--flaeche); border-top: 1px solid var(--linie); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
-nav a { flex: 1 1 0; max-width: 140px; min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; text-decoration: none; color: var(--neben); }
+nav a { flex: 1 1 0; max-width: 140px; min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: min(0.7059rem, 3.4vw, 20px); text-decoration: none; color: var(--neben); }
 nav a[aria-current] { color: var(--primaer-kraeftig); font-weight: 700; }
 
 @media (prefers-reduced-motion: no-preference) {

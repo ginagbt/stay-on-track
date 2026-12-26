@@ -179,7 +179,6 @@ export function Einstellungen({ daten, sichern, loeschen, beispielLaden, beispie
       <section className="karte">
         <h2>Darstellung</h2>
         <Auswahl
-          kompakt
           frage="Farben"
           name="darstellung"
           optionen={DARSTELLUNGEN}
