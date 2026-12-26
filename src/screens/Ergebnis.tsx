@@ -39,17 +39,29 @@ export function Ergebnis({ eintrag, einstellungen }: { eintrag: Eintrag; einstel
   const { erste, weitere } = hinweiseAufteilen(bloecke)
   const ohneBeschwerden = Object.keys(eintrag.beschwerden).length === 0
 
+  const warum = regel && (
+    <section className="karte schmal">
+      <Aufklappen titel="Warum diese Einordnung?">
+        <p>{regel.begruendung}</p>
+        <p className="neben">
+          Regel {regel.id}. Quelle: {regel.quelle}
+        </p>
+      </Aufklappen>
+    </section>
+  )
+
   return (
     <>
-      <p className="neben">Eintrag vom {formatDatum(eintrag.datum)}</p>
       <section className={`karte ergebnis rand-${stufe}`}>
+        <p className="neben">Eintrag vom {formatDatum(eintrag.datum)}</p>
         <StufenSymbol stufe={stufe} gross />
-        <div>
-          <Titel>{text.name}</Titel>
-          <p className="neben">Stufe {stufe} von 3</p>
-        </div>
+        <Titel>{text.name}</Titel>
+        <p className="neben">Stufe {stufe} von 3</p>
         <p className="aussage">{(ohneBeschwerden && stufe === 1 && text.textOhneBeschwerden) || text.text}</p>
       </section>
+
+      {/* Bei Stufe 3 kommen die Anrufknöpfe zuerst, die Begründung steht darunter */}
+      {stufe !== 3 && warum}
 
       {erste.length > 0 && (
         <section className="karte">
@@ -60,19 +72,21 @@ export function Ergebnis({ eintrag, einstellungen }: { eintrag: Eintrag; einstel
               <HinweisGruppen hinweise={weitere} />
             </Aufklappen>
           )}
+          {text.zusatz && <p>{text.zusatz}</p>}
           <p className="neben">{regelwerk.texte.kennzeichnung}.</p>
-          <Aufklappen titel="Quellen">
-            <ul className="neben">
-              {bloecke.map((b) => (
-                <li key={b.id}>
-                  {hinweisName(b.id)}: {b.quelle}
-                </li>
-              ))}
-            </ul>
-          </Aufklappen>
+          <div className="klein">
+            <Aufklappen titel="Quellen">
+              <ul className="neben">
+                {bloecke.map((b) => (
+                  <li key={b.id}>
+                    {hinweisName(b.id)}: {b.quelle}
+                  </li>
+                ))}
+              </ul>
+            </Aufklappen>
+          </div>
         </section>
       )}
-      {text.zusatz && erste.length > 0 && <p>{text.zusatz}</p>}
 
       <section className="kontakte" aria-label="Kontakt">
         {text.kontakte.map((k) => (
@@ -82,17 +96,10 @@ export function Ergebnis({ eintrag, einstellungen }: { eintrag: Eintrag; einstel
       </section>
 
       <p className="hinweis">{regelwerk.texte.dosisSatz}</p>
-      {regel && (
-        <Aufklappen titel="Warum diese Einordnung?">
-          <p>{regel.begruendung}</p>
-          <p className="neben">Quelle: {regel.quelle}</p>
-        </Aufklappen>
-      )}
-      {stufe === 1 && (
-        <a className="knopf haupt" href="#/heute">
-          Fertig
-        </a>
-      )}
+      {stufe === 3 && warum}
+      <a className={stufe === 1 ? 'knopf haupt' : 'knopf'} href="#/heute">
+        Fertig
+      </a>
       <p className="neben">{regelwerk.texte.keineBeratung}</p>
     </>
   )

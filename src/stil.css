@@ -25,6 +25,7 @@
   --bernstein-symbol: #946200;
   --gruen-zart: #e2f4eb;
   --gruen-symbol: #1f7a50;
+  --rot-zart: #fbe9e9;
 }
 :root[data-theme='dunkel'] {
   color-scheme: dark;
@@ -47,6 +48,7 @@
   --bernstein-symbol: #e3a008;
   --gruen-zart: #17372c;
   --gruen-symbol: #5cc795;
+  --rot-zart: #3b2026;
 }
 
 * { box-sizing: border-box; }
@@ -239,12 +241,19 @@ legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
 .nebeneinander .feld { margin: 8px 0; min-width: 0; }
 
 /* Ergebnis */
-.ergebnis { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; border: 2px solid; padding: 20px 16px; }
-.ergebnis > div { flex: 1; min-width: 0; }
+.ergebnis { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 2px solid; padding: 20px 16px 24px; text-align: center; }
 .ergebnis h1, .ergebnis p { margin: 0; }
-.ergebnis h1 { font-size: 24px; }
-.aussage { flex-basis: 100%; font-size: 19px; font-weight: 600; line-height: 1.4; }
-.ergebnis .aussage { margin-top: 8px; }
+.ergebnis h1 { font-size: 28px; }
+.ergebnis .stufen-symbol { width: 80px; height: 80px; margin: 12px 0 8px; }
+.ergebnis .stufen-symbol svg.lucide { width: 44px; height: 44px; }
+.ergebnis.rand-1 { background: var(--gruen-zart); }
+.ergebnis.rand-2 { background: var(--bernstein-zart); }
+.ergebnis.rand-3 { background: var(--rot-zart); }
+.ergebnis .neben { color: var(--text); }
+.aussage { font-size: 19px; font-weight: 600; line-height: 1.4; }
+.ergebnis .aussage { margin-top: 12px; }
+.karte.schmal { padding: 4px 16px; }
+.klein summary { font-size: 13px; font-weight: 400; color: var(--neben); }
 .rand-1 { border-color: var(--gruen); }
 .rand-2 { border-color: var(--bernstein); }
 .rand-3 { border-color: var(--rot); box-shadow: none; }
