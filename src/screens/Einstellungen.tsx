@@ -15,8 +15,11 @@ const DARSTELLUNGEN: { wert: Darstellung; text: string }[] = [
   { wert: 'dunkel', text: 'Dunkel' },
 ]
 
-/** Alle Quellen einer Gruppe, jede nur einmal. Ohne eigene Tipps bleibt der Text leer. */
-const gesammelt = (quellen: string[]) => [...new Set(quellen.flatMap((q) => q.split('; ')))].join('; ')
+/** Alle Quellen einer Gruppe, jede nur einmal und mit der genauesten Angabe */
+const gesammelt = (quellen: string[]) => {
+  const einzeln = [...new Set(quellen.flatMap((q) => q.split('; ')))]
+  return einzeln.filter((q) => !einzeln.some((andere) => andere.startsWith(`${q}, `))).join('; ')
+}
 
 /** Quellen wörtlich aus dem Regelwerk, geordnet nach der Stelle, an der sie gelten, passend zum Wirkstoff */
 const quellenFuer = (wirkstoff: WirkstoffId) => [

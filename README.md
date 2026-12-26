@@ -26,7 +26,7 @@ npm run preview
 npm test
 ```
 
-Prüft die Fallbeispiele F1 bis F4, die Regeln B1 bis B4, die Berechnung der Tage, die Ausgabe je Stufe, die Warnkarte mit Bestätigung, den PDF-Bericht und die Beispieldaten.
+Prüft die Fallbeispiele F1 bis F4, die Regeln B1 bis B4, die Berechnung der Tage, die Ausgabe je Stufe, den Vergleich mit dem letzten Eintrag, den Tipp für dich, die bisherigen Dosisstufen, die Warnkarte mit Bestätigung, den PDF-Bericht und die Beispieldaten.
 
 ## Vorführen
 
@@ -34,7 +34,7 @@ Unter **Einstellungen → Vorführung** gibt es zwei erfundene Verläufe: „Bei
 
 ## Regeln und Texte ändern
 
-Regeln, Schwellen, Hinweise und Quellen stehen in [`src/rules/regelwerk.json`](src/rules/regelwerk.json). Die Regeln werden von oben nach unten geprüft, die erste zutreffende bestimmt die Stufe. Nach jeder Änderung `npm test` ausführen. Gespeicherte Einträge behalten ihre damalige Stufe.
+Regeln, Schwellen, Hinweise und Quellen stehen in [`src/rules/regelwerk.json`](src/rules/regelwerk.json). Jeder Tipp hat dort Text und eigene Quelle. Die Regeln werden von oben nach unten geprüft, die erste zutreffende bestimmt die Stufe. Nach jeder Änderung `npm test` ausführen. Gespeicherte Einträge behalten ihre damalige Stufe.
 
 ## Auf GitHub Pages bereitstellen
 
@@ -55,7 +55,8 @@ Alle Eingaben liegen nur im Browserspeicher des Geräts (localStorage). Es gibt 
 - **Eine Frage pro Bildschirm** in Eintrag und Einrichtung, mit Schrittzahl und Fortschrittsbalken. Skalenfragen gehen nach dem Antippen von selbst weiter. Die Warnfragen brauchen eine Bestätigung, weil sie über Stufe 3 entscheiden.
 - **Ampel nie nur über Farbe:** Jede Stufe hat Farbe, Symbol und Wort.
 - **Stufe 3 bleibt nüchtern:** Aussage und Anrufknöpfe zuerst, keine Tipps, keine Online-Buchung.
-- **Strecke statt Diagramm:** Die Dosisstufen sind Stationen. Im Verlauf stehen die Einträge als Punkte an ihrer Stufe.
+- **Eine höhere Dosis ist kein Ziel:** Die App zeigt nur die bisherigen Dosisstufen und die aktuelle, keine kommenden Stufen und keinen Fortschritt. Im Verlauf stehen die Einträge als Punkte an ihrer Stufe.
+- **Rückmeldung ohne Belohnung:** Der Vergleich mit dem letzten Eintrag ist sachlich, mit Pfeil und Wort. Es gibt kein Lob, keine Punkte und keine Serien.
 - **Rückfragen** erscheinen als Feld von unten, vor allem vor dem Verwerfen, Löschen und Wechseln des Wirkstoffs.
 - **Ein Akzent:** Türkis, dazu Weißraum, Karten mit 16 px Radius, heller und dunkler Modus.
 - **Barrierefreiheit:** Tippflächen ab 48 px, Kontraste nach WCAG AA, Beschriftungen für Vorleseprogramme, Schrift wächst mit der Systemschrift (iPhone sowie Chrome auf Android in neueren Fassungen), reduzierte Bewegung wird beachtet.
@@ -65,13 +66,17 @@ Alle Eingaben liegen nur im Browserspeicher des Geräts (localStorage). Es gibt 
 - **B2:** greift, wenn die Schwere höher ist als im direkt vorherigen Eintrag und die Beschwerde in beiden Einträgen vorkommt.
 - **Häufigkeit:** wird erfasst, beeinflusst die Stufe aber nicht. Beispiel: „fast ständiges“ Erbrechen mit Schwere „mäßig“ ergibt in den ersten 28 Tagen Stufe 1, wenn keine andere Regel greift. Fachlich zu klären.
 - **Fälligkeit:** Der Wocheneintrag ist ab dem Wochentag fällig, der in der Erinnerung eingestellt ist. So passen Kalender und App zusammen. Er gilt als erledigt, sobald es seit dem letzten fälligen Tag (dieser eingeschlossen) einen Eintrag gibt. Zusätzliche Einträge verschieben den Rhythmus nicht. Der allererste Eintrag ist sofort fällig.
-- **Nach Stufe 3:** „Start“ zeigt ganz oben die Warnkarte, bis ein neuer Eintrag eine andere Stufe ergibt oder die Person bestätigt, dass sie die Beschwerden ärztlich abklären ließ. Wochenstatus, „Mir geht’s gut“ und Tipp der Woche entfallen so lange.
+- **Nach Stufe 3:** „Start“ zeigt ganz oben die Warnkarte, bis ein neuer Eintrag eine andere Stufe ergibt oder die Person bestätigt, dass sie die Beschwerden ärztlich abklären ließ. Wochenstatus, „Mir geht’s gut“ und „Tipp für dich“ entfallen so lange.
 - **Abklärung bestätigt:** Das Datum wird am Eintrag gespeichert (`abgeklaertAm`) und steht im Bericht. Die Stufe 3 bleibt unverändert. „Start“ zeigt statt der Warnkarte eine schmale Zeile bis zum nächsten Eintrag. Die Angabe stammt von der Person selbst, die App prüft sie nicht.
 - **Bericht:** Die App erzeugt die PDF auf dem Gerät (jsPDF, fest eingebaut, ohne Netz) und öffnet das Teilen-Menü. Geht Teilen nicht, wird die Datei heruntergeladen. Schlägt die PDF fehl, entsteht als Notlösung eine HTML-Datei. „Drucken“ fehlt in der installierten App auf iPhone und iPad, weil print() dort gesperrt ist.
 - **Erinnerung:** Die App erzeugt aus Wochentag und Uhrzeit einen wöchentlichen Termin (.ics) für den Handykalender. Sie sendet selbst keine Benachrichtigungen. Nach einer Änderung den Termin neu übernehmen und den alten im Kalender löschen.
 - **„Mir geht’s gut diese Woche“:** speichert einen Eintrag ohne Beschwerden mit einem Tipp. Die Warnzeichen W1 und W2 werden dabei nicht abgefragt und gelten als „Nein“.
 - **„Du bist auf Kurs“:** erscheint nur ohne Eintrag oder wenn der letzte Eintrag Stufe 1 hat. Eine bestätigte Abklärung ändert daran nichts.
 - **Doctolib und TeleClinic:** sind Beispielanbieter ohne Kooperation und nur verlinkt. Erst beim Antippen öffnet sich ihre Seite. In den Einstellungen lassen sie sich durch einen eigenen Link ersetzen oder ausblenden. Die Knöpfe stehen auf „Start“ in der Kachel „Meine Praxis“ und im Ergebnis bei Stufe 2. Solange die Warnkarte steht, zeigt die Kachel nur den Anruf in der Praxis.
+- **Vergleich:** Nach Stufe 1 und 2 vergleicht das Ergebnis die Schwere je Beschwerde mit dem direkt vorherigen Eintrag. Ohne vorherigen Eintrag, bei Stufe 3 und wenn beide Einträge keine Beschwerden haben, entfällt die Karte.
+- **Tipp für dich:** kommt aus den Tipps zu den Beschwerden des letzten Eintrags und wechselt jede Woche. Ohne passende Beschwerde ist er allgemein.
+- **Bauchschmerzen:** haben keine eigenen Tipps, sondern einen eigenen Hinweis.
+- **Sonstiges:** freiwillige Notiz im Eintrag, höchstens 200 Zeichen. Sie beeinflusst die Einordnung nicht und steht nur in Verlauf und Bericht. Zeichen, die die PDF-Schrift nicht kennt, werden dort vereinfacht oder zu „?“.
 - **Farben:** Türkis #0B8A8F ist der einzige kräftige Akzent. Flächen mit weißer Schrift nutzen #0A7F84, weil Weiß auf #0B8A8F nur einen Kontrast von 4,16:1 hat und WCAG AA 4,5:1 verlangt. Kleine türkise Schrift nutzt aus demselben Grund #086A6E.
 - **Mehrere Beschwerden:** Hinweise stehen nach Beschwerde gruppiert. Bei Durchfall und Verstopfung zusammen widersprechen sich die Angaben zu Ballaststoffen. Fachlich zu klären.
 - **Quellen der Warnzeichen:** W1 und W2 haben je Wirkstoff eine eigene Quelle (`quelleJeWirkstoff`). Warnfragen und „Über diese App“ richten sich nach dem eingestellten Wirkstoff, das Ergebnis nach dem Wirkstoff zum Zeitpunkt des Eintrags.
