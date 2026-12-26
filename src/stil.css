@@ -136,8 +136,9 @@ button.dezent { margin: 0 auto; font-size: 0.8824rem; font-weight: 400; color: v
 .app-symbol-grund { fill: var(--primaer-zart); }
 .app-symbol-linie { stroke: var(--primaer); stroke-width: 3; stroke-linecap: round; }
 .app-symbol-punkt { fill: var(--primaer); }
-.strecken-karte { background: var(--streckenkarte); border-color: transparent; color: #fff; padding: 16px; --s-erreicht: #fff; --s-kommend: rgb(255 255 255 / 38%); --s-ring: #064f52; --s-luecke: #064f52; --s-text: #fff; }
+.strecken-karte { background: var(--streckenkarte); border-color: transparent; color: #fff; padding: 16px; --s-punkt: #fff; --s-linie: rgb(255 255 255 / 38%); --s-ring: #064f52; --s-luecke: #064f52; --s-text: #fff; }
 .strecken-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.strecken-karte h2 { font-size: 0.9412rem; }
 .strecken-kopf p { margin: 0; font-size: 0.8824rem; }
 .strecken-kopf strong { display: block; font-size: 1.6471rem; line-height: 1.2; }
 .strecken-kopf a { position: relative; display: flex; align-items: center; gap: 6px; flex: none; min-height: 32px; padding: 0 12px; border-radius: 16px; background: #e3f3f3; font-size: 0.8235rem; font-weight: 600; color: #086a6e; text-decoration: none; }
@@ -148,11 +149,8 @@ button.dezent { margin: 0 auto; font-size: 0.8824rem; font-weight: 400; color: v
 
 .strecke { display: flex; list-style: none; margin: 16px 0; padding: 0; font-size: min(0.7647rem, 4.4vw, 22px); color: var(--s-text, var(--neben)); }
 .strecke li { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.strecke li:not(:last-child)::before { content: ''; position: absolute; top: 10px; left: 50%; width: 100%; height: 4px; background: var(--s-kommend, var(--linie)); }
-.strecke .erreicht:not(:last-child)::before { background: var(--s-erreicht, var(--primaer)); }
-.station { position: relative; width: 12px; height: 12px; margin: 6px; border-radius: 50%; background: var(--s-erreicht, var(--primaer)); }
-.kommend .station { background: var(--s-kommend-punkt, var(--feldrand)); }
-.strecken-karte { --s-kommend-punkt: #7fbfc2; }
+.strecke li:not(:last-child)::before { content: ''; position: absolute; top: 11px; left: 50%; width: 100%; height: 2px; background: var(--s-linie, var(--linie)); }
+.station { position: relative; width: 12px; height: 12px; margin: 6px; border-radius: 50%; background: var(--s-punkt, var(--primaer)); }
 .aktuell .station { width: 14px; height: 14px; margin: 5px; box-shadow: 0 0 0 3px var(--s-luecke, var(--flaeche)), 0 0 0 6px var(--s-ring, var(--primaer)); }
 .strecke .aktuell { font-weight: 700; }
 .strecke-punkte { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }

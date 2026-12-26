@@ -49,7 +49,8 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
         <AppSymbol />
       </header>
 
-      <section className="karte strecken-karte" aria-label="Deine Strecke">
+      <section className="karte strecken-karte">
+        <h2>Deine bisherigen Dosisstufen</h2>
         <div className="strecken-kopf">
           <p>
             {wirkstoffVon(dosis.wirkstoff).name} · aktuelle Stufe
@@ -60,7 +61,7 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
             Dosis erhöht
           </a>
         </div>
-        <Strecke wirkstoff={dosis.wirkstoff} aktuell={dosis.mg} />
+        <Strecke dosen={daten.dosen} wirkstoff={dosis.wirkstoff} />
         <p>
           Tag {tageZwischen(dosis.datum, stichtag)} seit deiner letzten Erhöhung{aufKurs && ' · '}
           {aufKurs && <span className="zusammen">{regelwerk.texte.aufKurs}</span>}

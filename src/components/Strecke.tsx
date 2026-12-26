@@ -1,21 +1,27 @@
-import { formatMg, wirkstoffVon } from '../logic/regelwerk'
+import { formatMg } from '../logic/regelwerk'
 import type { Dosis, Eintrag, WirkstoffId } from '../logic/typen'
 import { StufenSymbol } from './Bausteine'
 
-/** Alle Dosisstufen als Stationen. Mit Einträgen steht unter jeder Station, wie es dort lief. */
-export function Strecke({ wirkstoff, aktuell, eintraege }: { wirkstoff: WirkstoffId; aktuell: number; eintraege?: { mg: number; eintrag: Eintrag }[] }) {
+/** Nur die Stufen, die die Person mit diesem Wirkstoff schon hatte, in zeitlicher Reihenfolge. Die letzte ist die aktuelle. */
+export const bisherigeStufen = (dosen: Dosis[], wirkstoff: WirkstoffId) => [...new Set(dosen.filter((d) => d.wirkstoff === wirkstoff).map((d) => d.mg))]
+
+/**
+ * Die bisherigen Dosisstufen. Bewusst ohne kommende Stufen und ohne Fortschritt: Eine höhere Dosis ist kein Ziel.
+ * Mit Einträgen steht unter jeder Stufe, wie es dort lief.
+ */
+export function Strecke({ dosen, wirkstoff, eintraege }: { dosen: Dosis[]; wirkstoff: WirkstoffId; eintraege?: { mg: number; eintrag: Eintrag }[] }) {
+  const aktuell = dosen.filter((d) => d.wirkstoff === wirkstoff).at(-1)?.mg
   return (
     <ol className="strecke">
-      {wirkstoffVon(wirkstoff).dosisstufenMg.map((mg) => {
-        const lage = mg < aktuell ? 'erreicht' : mg === aktuell ? 'aktuell' : 'kommend'
+      {bisherigeStufen(dosen, wirkstoff).map((mg) => {
         const hier = eintraege?.filter((e) => e.mg === mg) ?? []
         return (
-          <li key={mg} className={lage} aria-current={lage === 'aktuell' ? 'step' : undefined}>
+          <li key={mg} className={mg === aktuell ? 'aktuell' : undefined} aria-current={mg === aktuell || undefined}>
             <span className="station" aria-hidden="true" />
             <span aria-hidden="true">{formatMg(mg).replace(' mg', '')}</span>
             <span className="nur-vorlesen">
               {formatMg(mg)}
-              {lage === 'aktuell' && ', aktuelle Stufe'}
+              {mg === aktuell ? ', aktuelle Stufe' : ', frühere Stufe'}
               {hier.length > 0 && `, Einträge: ${hier.length}`}
             </span>
             {hier.length > 0 && (

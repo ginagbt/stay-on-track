@@ -35,11 +35,11 @@ export function Verlauf({ daten, sichern }: { daten: AppDaten; sichern: (d: AppD
         .filter((w) => dosen.some((d) => d.wirkstoff === w.id))
         .map((w) => (
           <section key={w.id} className="karte strecken-karte">
-            <h2>Deine Strecke mit {w.name}</h2>
-            <p>Dosisstufen in mg, darunter deine Einträge</p>
+            <h2>Deine bisherigen Dosisstufen</h2>
+            <p>{w.name}, Angaben in mg, darunter deine Einträge</p>
             <Strecke
+              dosen={dosen}
               wirkstoff={w.id}
-              aktuell={dosen.filter((d) => d.wirkstoff === w.id).at(-1)!.mg}
               eintraege={eintraege
                 .map((eintrag) => ({ eintrag, dosis: dosisAm(dosen, eintrag.datum) }))
                 .filter(({ dosis }) => dosis.wirkstoff === w.id)
@@ -56,7 +56,7 @@ export function Verlauf({ daten, sichern }: { daten: AppDaten; sichern: (d: AppD
         ))}
       {eintraege.length === 0 && (
         <section className="karte leer">
-          <p>Hier siehst du bald, wie es dir auf deiner Strecke geht.</p>
+          <p>Hier siehst du bald, wie es dir geht.</p>
           <a className="knopf haupt" href="#/eintrag">
             <ClipboardPlus aria-hidden="true" />
             Ersten Eintrag machen

@@ -20,10 +20,11 @@ export function DosisErhoeht({ daten, sichern }: { daten: AppDaten; sichern: (d:
       <>
         <Titel key="fertig">Neue Stufe gespeichert</Titel>
         <section className="karte">
+          <h2>Deine bisherigen Dosisstufen</h2>
           <p>
             {wirkstoff.name} {formatMg(mg!)}, seit {formatDatum(datum)}
           </p>
-          <Strecke wirkstoff={wirkstoff.id} aktuell={mg!} />
+          <Strecke dosen={daten.dosen} wirkstoff={wirkstoff.id} />
         </section>
         <DosisHinweis />
         <a className="knopf haupt" href="#/heute">
