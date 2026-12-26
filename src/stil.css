@@ -20,6 +20,11 @@
   --bernstein: #e3a008;
   --rot: #d64545;
   --auf-ampel: #14212b;
+  /* Zarte Kreise im Wochenstatus */
+  --bernstein-zart: #fdf2d8;
+  --bernstein-symbol: #946200;
+  --gruen-zart: #e2f4eb;
+  --gruen-symbol: #1f7a50;
 }
 :root[data-theme='dunkel'] {
   color-scheme: dark;
@@ -38,6 +43,10 @@
   --grau-karte: #1c2935;
   --fehler: #ff9b9b;
   --schatten: none;
+  --bernstein-zart: #3a3018;
+  --bernstein-symbol: #e3a008;
+  --gruen-zart: #17372c;
+  --gruen-symbol: #5cc795;
 }
 
 * { box-sizing: border-box; }
@@ -90,13 +99,9 @@ button.textknopf { width: auto; min-height: 48px; margin: 0; padding: 0 8px; bor
 button.icon-knopf { width: 48px; min-height: 48px; margin: 0; padding: 0; border: 0; background: none; color: var(--text); }
 .icon-knopf svg { color: inherit; }
 
-.termine .knopf { margin: 12px 0; }
 .warnkarte { border-width: 2px; }
 .warnkarte h2 { font-size: 24px; }
 .warnkarte .knopf { margin: 12px 0; }
-.letzter { font-weight: 600; min-height: 56px; }
-.letzter span { flex: 1; }
-.letzter > svg:first-child { color: var(--primaer); }
 .anbieter span { flex: 1; text-align: left; }
 .anbieter svg.extern { width: 18px; height: 18px; color: var(--neben); }
 
@@ -112,7 +117,7 @@ button.icon-knopf { width: 48px; min-height: 48px; margin: 0; padding: 0; border
 .legende { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; }
 
 /* Heute */
-.kopf { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 8px; }
+.kopf { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 8px; }
 .kopf p, .kopf h1 { margin: 0; }
 .kopf > div { min-width: 0; }
 .kopf h1 { font-size: 28px; }
@@ -124,8 +129,10 @@ button.icon-knopf { width: 48px; min-height: 48px; margin: 0; padding: 0; border
 .strecken-kopf { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .strecken-kopf p { margin: 0; font-size: 15px; }
 .strecken-kopf strong { display: block; font-size: 28px; line-height: 1.3; }
-.strecken-kopf a { display: flex; align-items: center; gap: 6px; flex: none; min-height: 48px; margin: -8px 0; font-size: 15px; font-weight: 600; color: #fff; text-underline-offset: 4px; }
-.strecken-kopf a svg.lucide { width: 18px; height: 18px; }
+.strecken-kopf a { position: relative; display: flex; align-items: center; gap: 6px; flex: none; min-height: 32px; padding: 0 12px; border-radius: 16px; background: #e3f3f3; font-size: 14px; font-weight: 600; color: #086a6e; text-decoration: none; }
+/* Tippfläche 48 px hoch, auch wenn die Pill kleiner aussieht */
+.strecken-kopf a::after { content: ''; position: absolute; inset: -8px 0; }
+.strecken-kopf a svg.lucide { width: 16px; height: 16px; }
 .strecken-karte :focus-visible { outline-color: #fff; }
 
 .strecke { display: flex; list-style: none; margin: 16px 0; padding: 0; font-size: 13px; color: var(--s-text, var(--neben)); }
@@ -144,14 +151,30 @@ button.icon-knopf { width: 48px; min-height: 48px; margin: 0; padding: 0; border
 .zeile h2, .zeile p { margin: 0; }
 .pfeil { color: var(--neben); }
 .icon-kreis { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--primaer-zart); color: var(--primaer-text); }
-.icon-kreis.bernstein, .icon-kreis.gruen { color: var(--auf-ampel); background: var(--bernstein); }
-.icon-kreis.gruen { background: var(--gruen); }
+.icon-kreis.bernstein { background: var(--bernstein-zart); color: var(--bernstein-symbol); }
+.icon-kreis.gruen { background: var(--gruen-zart); color: var(--gruen-symbol); }
 .rueckmeldung { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; background: var(--primaer-zart); border-radius: 16px; padding: 8px 16px; }
 .rueckmeldung > svg { color: var(--primaer-text); }
 .rueckmeldung p { flex: 1 1 200px; }
-.tipp { background: var(--grau-karte); border-color: transparent; box-shadow: none; padding-bottom: 4px; }
-.tipp h2 { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--neben); }
+.tipp { background: var(--grau-karte); border: 0; box-shadow: none; padding-bottom: 4px; }
+.tipp h2 { display: flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--neben); }
+.tipp h2 svg { color: var(--primaer); }
 .tipp .neben { margin-top: 0; }
+.kacheln { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.kacheln .kachel { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; margin: 0; padding: 16px; border: 1px solid var(--linie); font-weight: 400; text-align: left; text-decoration: none; color: var(--text); }
+.kachel .icon-kreis { margin-bottom: 12px; }
+.kachel .icon-kreis svg { color: inherit; }
+
+/* Feld von unten */
+.feld-unten { width: 100%; max-width: 560px; max-height: 88dvh; margin: auto auto 0; padding: 0; overflow-y: auto; border: 0; border-radius: 16px 16px 0 0; background: var(--flaeche); color: var(--text); box-shadow: 0 -8px 32px rgb(20 33 43 / 16%); }
+.feld-unten::backdrop { background: rgb(10 18 26 / 50%); }
+.feld-inhalt { padding: 8px calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); }
+.griff { display: block; width: 40px; height: 4px; margin: 0 auto 8px; border-radius: 2px; background: var(--feldrand); }
+.feld-kopf { display: flex; align-items: center; justify-content: space-between; margin-right: -12px; }
+.feld-kopf h2 { margin: 0; font-size: 20px; }
+.feld-inhalt .knopf { margin: 8px 0 16px; }
+html:has(dialog[open]) { overflow: hidden; overscroll-behavior: none; }
+
 .nebeneinander { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
 details summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-size: 15px; font-weight: 600; color: var(--primaer-text); cursor: pointer; list-style: none; }
@@ -228,11 +251,14 @@ nav a { flex: 1 1 0; max-width: 140px; min-height: 64px; display: flex; flex-dir
 nav a[aria-current] { color: var(--primaer-kraeftig); font-weight: 700; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .feld-unten { animation: hoch 0.24s ease-out; }
+  .feld-unten.geht { transition: transform 0.2s ease-in; }
   main, .schritt, .rueckmeldung { animation: herein 0.22s ease-out; }
   button, .knopf, .option { transition: background-color 0.15s, border-color 0.15s, transform 0.1s; }
   button:active:not(:disabled), .knopf:active { transform: scale(0.985); }
   summary svg { transition: transform 0.2s; }
 }
+@keyframes hoch { from { transform: translateY(100%); } }
 @keyframes herein { from { opacity: 0; transform: translateY(8px); } }
 
 @media print {

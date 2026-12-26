@@ -1,16 +1,18 @@
-import { CalendarDays, Check, ChevronRight, ClipboardList, ClipboardPlus, Lightbulb, Smile, TrendingUp, Undo2 } from 'lucide-react'
+import { CalendarDays, Check, ChevronRight, ClipboardList, ClipboardPlus, Lightbulb, Phone, Smile, TrendingUp, Undo2 } from 'lucide-react'
 import { useState } from 'react'
 import { AnbieterHinweis } from '../components/Anbieter'
 import { AppSymbol, Aufklappen, StufenAbzeichen, StufenSymbol, Titel } from '../components/Bausteine'
+import { AuswahlFeld } from '../components/AuswahlFeld'
 import { KontaktWeg } from '../components/KontaktWeg'
 import { Strecke } from '../components/Strecke'
-import { formatTag, heute, tageZwischen, wocheneintrag, wochennummer } from '../logic/datum'
+import { formatDatum, formatTag, heute, tageZwischen, wocheneintrag, wochennummer } from '../logic/datum'
 import { neuerEintrag } from '../logic/eintrag'
 import { formatMg, regelwerk, wirkstoffVon } from '../logic/regelwerk'
 import type { AppDaten } from '../logic/typen'
 
 export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDaten) => boolean }) {
   const [geradeGespeichert, setGeradeGespeichert] = useState<string | null>(null)
+  const [praxisOffen, setPraxisOffen] = useState(false)
   const { einstellungen, eintraege } = daten
   const stichtag = heute()
   const dosis = daten.dosen.at(-1)!
@@ -58,7 +60,7 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
         </p>
       </section>
 
-      {/* Nach Stufe 3 zählt nur die sofortige Abklärung: Warnkarte ganz oben, kein Wochenstatus, keine Online-Buchung */}
+      {/* Nach Stufe 3 zählt nur die sofortige Abklärung: Warnkarte ganz oben, ohne Wochenstatus, Schnelleintrag und Tipp */}
       {warnzeichen ? (
         <section className="karte rand-3 warnkarte">
           <div className="zeile">
@@ -108,7 +110,7 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
           </div>
         )}
       </div>
-      {faellig && (
+      {faellig && !warnzeichen && (
         <button type="button" className="haupt" onClick={allesGut}>
           <Smile aria-hidden="true" />
           Mir geht’s gut diese Woche
@@ -119,15 +121,6 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
         Beschwerden eintragen
       </a>
 
-      {!warnzeichen && (
-        <section className="karte termine">
-          <h2>Meine Praxis</h2>
-          <KontaktWeg art="praxis" e={einstellungen} stufe={1} />
-          <KontaktWeg art="terminportal" e={einstellungen} stufe={1} />
-          <KontaktWeg art="videosprechstunde" e={einstellungen} stufe={1} />
-          <AnbieterHinweis e={einstellungen} />
-        </section>
-      )}
 
       {!warnzeichen && (
         <section className="karte tipp">
@@ -144,11 +137,33 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
         </section>
       )}
 
-      <a className="karte zeile letzter" href={letzter ? `#/ergebnis/${letzter.id}` : '#/verlauf'}>
-        <ClipboardList aria-hidden="true" />
-        <span>Letzter Eintrag</span>
-        <ChevronRight className="pfeil" aria-hidden="true" />
-      </a>
+      <div className="kacheln">
+        <button type="button" className="karte kachel" aria-haspopup="dialog" onClick={() => setPraxisOffen(true)}>
+          <span className="icon-kreis">
+            <Phone aria-hidden="true" />
+          </span>
+          <strong>Meine Praxis</strong>
+          <span className="neben">Anrufen, Termin, Video</span>
+        </button>
+        <a className="karte kachel" href="#/verlauf">
+          <span className="icon-kreis">
+            <ClipboardList aria-hidden="true" />
+          </span>
+          <strong>Letzter Eintrag</strong>
+          <span className="neben">
+            {letzter ? `${formatDatum(letzter.datum).slice(0, 6)} · ${regelwerk.stufen[letzter.stufe].name}` : 'Noch kein Eintrag'}
+          </span>
+        </a>
+      </div>
+
+      {praxisOffen && (
+        <AuswahlFeld titel="Meine Praxis" schliessen={() => setPraxisOffen(false)}>
+          <KontaktWeg art="praxis" e={einstellungen} stufe={1} />
+          <KontaktWeg art="terminportal" e={einstellungen} stufe={1} />
+          <KontaktWeg art="videosprechstunde" e={einstellungen} stufe={1} />
+          <AnbieterHinweis e={einstellungen} />
+        </AuswahlFeld>
+      )}
     </>
   )
 }
