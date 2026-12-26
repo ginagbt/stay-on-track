@@ -4,6 +4,7 @@ import { AnbieterHinweis } from '../components/Anbieter'
 import { AppSymbol, StufenAbzeichen, StufenSymbol, Titel } from '../components/Bausteine'
 import { AuswahlFeld } from '../components/AuswahlFeld'
 import { KontaktWeg } from '../components/KontaktWeg'
+import { Rueckfrage } from '../components/Rueckfrage'
 import { Strecke } from '../components/Strecke'
 import { formatDatum, formatTag, heute, tageZwischen, wocheneintrag, wochennummer } from '../logic/datum'
 import { bestaetigeAbklaerung, neuerEintrag } from '../logic/eintrag'
@@ -177,16 +178,12 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
       </div>
 
       {rueckfrageOffen && (
-        <AuswahlFeld titel="Hast du die Beschwerden ärztlich abklären lassen?" schliessen={() => setRueckfrageOffen(false)}>
-          <div className="nebeneinander">
-            <button type="button" onClick={() => setRueckfrageOffen(false)}>
-              Abbrechen
-            </button>
-            <button type="button" className="haupt" onClick={bestaetigen}>
-              Ja
-            </button>
-          </div>
-        </AuswahlFeld>
+        <Rueckfrage
+          frage="Hast du die Beschwerden ärztlich abklären lassen?"
+          ja="Ja"
+          bestaetigt={bestaetigen}
+          schliessen={() => setRueckfrageOffen(false)}
+        />
       )}
       {praxisOffen && (
         <AuswahlFeld titel="Meine Praxis" schliessen={() => setPraxisOffen(false)}>
