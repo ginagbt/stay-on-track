@@ -2,6 +2,8 @@ import type { AppDaten } from './typen'
 
 const SCHLUESSEL = 'stay-on-track'
 const KOPIE = 'stay-on-track-unlesbar'
+/** Eigene Daten, solange Beispieldaten angezeigt werden */
+const EIGENE = 'stay-on-track-eigene'
 
 export const rohdaten = () => localStorage.getItem(SCHLUESSEL)
 
@@ -28,4 +30,17 @@ export const speichern = (daten: AppDaten) => localStorage.setItem(SCHLUESSEL, J
 export function allesLoeschen() {
   localStorage.removeItem(SCHLUESSEL)
   localStorage.removeItem(KOPIE)
+  localStorage.removeItem(EIGENE)
+}
+
+/** Legt die eigenen Daten beiseite, damit Beispieldaten sie nicht überschreiben */
+export const eigeneBeiseitelegen = (daten: AppDaten) => localStorage.setItem(EIGENE, JSON.stringify(daten))
+
+/** Holt die eigenen Daten zurück. null = es gab keine */
+export function eigeneZurueckholen(): AppDaten | null {
+  const eigene = localStorage.getItem(EIGENE)
+  if (eigene === null) localStorage.removeItem(SCHLUESSEL)
+  else localStorage.setItem(SCHLUESSEL, eigene)
+  localStorage.removeItem(EIGENE)
+  return laden()
 }

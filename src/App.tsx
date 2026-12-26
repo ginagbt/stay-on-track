@@ -2,11 +2,13 @@ import { ChartLine, FileText, House, Settings } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { setzeDarstellung } from './logic/darstellung'
 import { regelwerk } from './logic/regelwerk'
-import { allesLoeschen, laden, rohdaten, speichern } from './logic/speicher'
+import { beispieldaten } from './logic/beispiel'
+import { allesLoeschen, eigeneBeiseitelegen, eigeneZurueckholen, laden, rohdaten, speichern } from './logic/speicher'
 import type { AppDaten } from './logic/typen'
 import { Bericht } from './screens/Bericht'
 import { DosisErhoeht } from './screens/DosisErhoeht'
 import { Einrichtung } from './screens/Einrichtung'
+import { Einstellungen } from './screens/Einstellungen'
 import { EintragScreen } from './screens/Eintrag'
 import { Ergebnis } from './screens/Ergebnis'
 import { Heute } from './screens/Heute'
@@ -71,16 +73,30 @@ export function App() {
     return true
   }
   const loeschen = () => {
-    if (!confirm('Wirklich alle Daten löschen? Das lässt sich nicht rückgängig machen.')) return
     allesLoeschen()
     stand.current = null
     setDaten(null)
     gehe('heute', true)
   }
 
+  const beispielLaden = () => {
+    try {
+      eigeneBeiseitelegen(daten!)
+    } catch {
+      return alert('Das klappt gerade nicht. Bitte prüfe den freien Speicher.')
+    }
+    if (sichern(beispieldaten().daten)) gehe('heute')
+  }
+  const beispielEntfernen = () => {
+    const eigene = eigeneZurueckholen()
+    stand.current = rohdaten()
+    setDaten(eigene)
+    gehe('heute')
+  }
+
   const [seite, id] = route
   const inhalt = () => {
-    if (!daten) return <Einrichtung daten={null} sichern={sichern} />
+    if (!daten) return <Einrichtung sichern={sichern} />
     switch (seite) {
       case 'eintrag':
         return <EintragScreen daten={daten} sichern={sichern} />
@@ -95,7 +111,16 @@ export function App() {
       case 'bericht':
         return <Bericht daten={daten} />
       case 'einstellungen':
-        return <Einrichtung daten={daten} sichern={sichern} loeschen={loeschen} zumTelefon={id === 'telefon'} />
+        return (
+          <Einstellungen
+            daten={daten}
+            sichern={sichern}
+            loeschen={loeschen}
+            beispielLaden={beispielLaden}
+            beispielEntfernen={beispielEntfernen}
+            zumTelefon={id === 'telefon'}
+          />
+        )
       default:
         return <Heute daten={daten} sichern={sichern} />
     }
@@ -106,6 +131,7 @@ export function App() {
   return (
     <>
       <main key={daten ? `${seite}/${id ?? ''}` : 'start'} className={vollbild ? 'vollbild' : undefined}>
+        {daten?.beispiel && <p className="beispiel-hinweis nicht-drucken">Beispieldaten, frei erfunden</p>}
         {inhalt()}
         <p className="prototyp nicht-drucken">{regelwerk.texte.prototyp}</p>
       </main>

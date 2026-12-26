@@ -7,7 +7,7 @@ export function berichtInhalt(daten: AppDaten, stichtag: Datum = heute()) {
   const { skalen } = regelwerk
   return {
     titel: 'Stay on Track – Bericht',
-    erstellt: `Erstellt am ${formatDatum(stichtag)} (Forschungsprototyp)`,
+    erstellt: `Erstellt am ${formatDatum(stichtag)} (Forschungsprototyp)${daten.beispiel ? '. Beispieldaten, frei erfunden' : ''}`,
     dosen: daten.dosen.map((d) => `${wirkstoffVon(d.wirkstoff).name} ${formatMg(d.mg)}, seit ${formatDatum(d.datum)}`),
     eintraege: daten.eintraege.map((e) => ({
       id: e.id,

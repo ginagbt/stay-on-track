@@ -59,6 +59,8 @@ export interface Einstellungen {
 
 export interface AppDaten {
   schema: 1
+  /** Erfundene Daten zum Vorführen */
+  beispiel?: true
   einstellungen: Einstellungen
   /** Älteste zuerst, die letzte ist die aktuelle Dosis */
   dosen: Dosis[]
