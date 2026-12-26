@@ -58,8 +58,8 @@ export function Antworten<T extends string | number | boolean>(props: {
 }
 
 /** Schrittnummer mit Richtung. Nach einer Antwort geht es von selbst weiter, kurz gesperrt gegen Doppeltippen. */
-export function useSchritte() {
-  const [stand, setStand] = useState({ nummer: 0, rueckwaerts: false })
+export function useSchritte(start = 0) {
+  const [stand, setStand] = useState({ nummer: start, rueckwaerts: false })
   const gesperrt = useRef(false)
   const gehe = (nummer: number) => setStand({ nummer, rueckwaerts: nummer < stand.nummer })
   return {

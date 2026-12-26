@@ -1,9 +1,10 @@
 import { Check, Info } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { gehe } from '../App'
 import { Ablauf, Antworten, useSchritte } from '../components/Ablauf'
 import { Aufklappen, BESCHWERDE_ICONS, Titel } from '../components/Bausteine'
 import { Rueckfrage } from '../components/Rueckfrage'
+import { ladeEntwurf, loescheEntwurf, merkeEntwurf } from '../logic/entwurf'
 import { mitSonstiges, neuerEintrag } from '../logic/eintrag'
 import { beschwerdeName, regelQuelle, regelwerk } from '../logic/regelwerk'
 import type { AppDaten, BeschwerdeId, Beschwerden, Bewertung, Warnzeichen, WarnzeichenId } from '../logic/typen'
@@ -22,11 +23,11 @@ const JA_NEIN = [
 type Schritt = { art: 'auswahl' } | { art: 'sonstiges' } | { art: 'skala'; id: BeschwerdeId; frage: (typeof FRAGEN)[number] } | { art: 'warnzeichen'; id: WarnzeichenId; frage: string }
 
 export function EintragScreen({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDaten) => boolean }) {
-  const { nummer, rueckwaerts, weiter, zurueck, antworte } = useSchritte()
-  const [gewaehlt, setGewaehlt] = useState<BeschwerdeId[]>([])
-  const [werte, setWerte] = useState<Partial<Record<BeschwerdeId, Partial<Bewertung>>>>({})
-  const [warn, setWarn] = useState<Partial<Warnzeichen>>({})
-  const [notiz, setNotiz] = useState('')
+  const [entwurf] = useState(ladeEntwurf)
+  const [gewaehlt, setGewaehlt] = useState<BeschwerdeId[]>(entwurf?.gewaehlt ?? [])
+  const [werte, setWerte] = useState<Partial<Record<BeschwerdeId, Partial<Bewertung>>>>(entwurf?.werte ?? {})
+  const [warn, setWarn] = useState<Partial<Warnzeichen>>(entwurf?.warn ?? {})
+  const [notiz, setNotiz] = useState(entwurf?.notiz ?? '')
   const [verwerfen, setVerwerfen] = useState(false)
 
   // Feste Reihenfolge wie im Regelwerk, egal in welcher Reihenfolge angetippt wurde
@@ -37,21 +38,40 @@ export function EintragScreen({ daten, sichern }: { daten: AppDaten; sichern: (d
     { art: 'sonstiges' },
     ...regelwerk.warnzeichen.map((w) => ({ art: 'warnzeichen' as const, ...w })),
   ]
+  // Beim Fortsetzen nie an einer offenen Frage vorbei
+  const offen = schritte.findIndex((s) => (s.art === 'skala' && werte[s.id]?.[s.frage.feld] === undefined) || (s.art === 'warnzeichen' && warn[s.id] === undefined))
+  const start = entwurf ? Math.min(entwurf.nummer, offen < 0 ? schritte.length - 1 : offen) : 0
+  const { nummer, rueckwaerts, weiter, zurueck, antworte } = useSchritte(start)
+  const [startNummer] = useState(start)
+  useEffect(() => merkeEntwurf({ nummer, gewaehlt, werte, warn, notiz }), [nummer, gewaehlt, werte, warn, notiz])
   const schritt = schritte[nummer]
   const letzter = nummer === schritte.length - 1
 
   const verlassen = () => (gewaehlt.length > 0 ? setVerwerfen(true) : gehe('start'))
 
+  const verwirf = () => {
+    loescheEntwurf()
+    gehe('start')
+  }
+
   const speichern = () => {
     const beschwerden = Object.fromEntries(ids.map((id) => [id, werte[id]])) as Beschwerden
     const eintrag = mitSonstiges(neuerEintrag(daten, beschwerden, warn as Warnzeichen), notiz)
-    if (sichern({ ...daten, eintraege: [...daten.eintraege, eintrag] })) gehe(`ergebnis/${eintrag.id}`, true)
+    if (sichern({ ...daten, eintraege: [...daten.eintraege, eintrag] })) {
+      loescheEntwurf()
+      gehe(`ergebnis/${eintrag.id}`, true)
+    }
   }
 
   const Icon = schritt.art === 'skala' ? BESCHWERDE_ICONS[schritt.id] : null
   return (
     <>
       <Ablauf nummer={nummer} gesamt={schritte.length} rueckwaerts={rueckwaerts} zurueck={nummer === 0 ? verlassen : zurueck} schliessen={verlassen}>
+        {entwurf && nummer === startNummer && (
+          <p className="erfolg" role="status">
+            Dein angefangener Eintrag ist wieder da.
+          </p>
+        )}
         {schritt.art === 'auswahl' && (
           <>
             <Titel>Welche Beschwerden hattest du in den letzten sieben Tagen?</Titel>
@@ -154,7 +174,7 @@ export function EintragScreen({ daten, sichern }: { daten: AppDaten; sichern: (d
         )}
       </Ablauf>
       {verwerfen && (
-        <Rueckfrage frage="Eintrag verwerfen?" ja="Verwerfen" nein="Weiter ausfüllen" gefahr bestaetigt={() => gehe('start')} schliessen={() => setVerwerfen(false)}>
+        <Rueckfrage frage="Eintrag verwerfen?" ja="Verwerfen" nein="Weiter ausfüllen" gefahr bestaetigt={verwirf} schliessen={() => setVerwerfen(false)}>
           <p>Deine Angaben werden dann nicht gespeichert.</p>
         </Rueckfrage>
       )}

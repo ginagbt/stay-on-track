@@ -1,26 +1,52 @@
+import { loescheEntwurf } from './entwurf'
+import { pruefeDaten, type Befund } from './pruefung'
 import type { AppDaten } from './typen'
 
 const SCHLUESSEL = 'stay-on-track'
 const KOPIE = 'stay-on-track-unlesbar'
+const BEFUND = 'stay-on-track-befund'
 /** Eigene Daten, solange Beispieldaten angezeigt werden */
 const EIGENE = 'stay-on-track-eigene'
 
 export const rohdaten = () => localStorage.getItem(SCHLUESSEL)
 
+/**
+ * Lädt und prüft die Daten. Beschädigte Teile werden repariert oder ausgelassen, das Original bleibt als Kopie erhalten.
+ * null = noch nicht eingerichtet oder nicht zu retten.
+ */
 export function laden(): AppDaten | null {
   const roh = rohdaten()
   if (roh === null) return null
+  let geprueft: ReturnType<typeof pruefeDaten> = null
   try {
-    const daten = JSON.parse(roh)
-    if (daten?.schema === 1 && daten.einstellungen && Array.isArray(daten.dosen) && daten.dosen.length > 0 && Array.isArray(daten.eintraege))
-      return daten
+    geprueft = pruefeDaten(JSON.parse(roh))
   } catch {
     // unlesbar, siehe unten
   }
-  // Nicht verwerfen: Eine Kopie bleibt erhalten, auch wenn die App neu eingerichtet wird
-  localStorage.setItem(KOPIE, roh)
-  return null
+  const befund = geprueft?.befund
+  if (befund && !befund.entfernt && !befund.korrigiert && !befund.angaben) return geprueft!.daten
+  try {
+    // Erst die Kopie, dann überschreiben
+    localStorage.setItem(KOPIE, roh)
+    if (geprueft) {
+      localStorage.setItem(BEFUND, JSON.stringify(befund))
+      speichern(geprueft.daten)
+    }
+  } catch {
+    // Speicher voll: Das Original bleibt unverändert stehen
+  }
+  return geprueft?.daten ?? null
 }
+
+/** Was beim Laden repariert wurde, bis die Person es bestätigt hat */
+export function ladeBefund(): Befund | null {
+  try {
+    return JSON.parse(localStorage.getItem(BEFUND) ?? 'null')
+  } catch {
+    return null
+  }
+}
+export const befundGelesen = () => localStorage.removeItem(BEFUND)
 
 export const gibtUnlesbareDaten = () => localStorage.getItem(KOPIE) !== null
 
@@ -31,6 +57,8 @@ export function allesLoeschen() {
   localStorage.removeItem(SCHLUESSEL)
   localStorage.removeItem(KOPIE)
   localStorage.removeItem(EIGENE)
+  befundGelesen()
+  loescheEntwurf()
 }
 
 /** Legt die eigenen Daten beiseite, damit Beispieldaten sie nicht überschreiben */

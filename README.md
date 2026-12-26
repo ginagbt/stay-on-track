@@ -34,7 +34,7 @@ Unter **Einstellungen → Vorführung** gibt es zwei erfundene Verläufe: „Bei
 
 ## Regeln und Texte ändern
 
-Regeln, Schwellen, Hinweise und Quellen stehen in [`src/rules/regelwerk.json`](src/rules/regelwerk.json). Jeder Tipp hat dort Text und eigene Quelle. Die Regeln werden von oben nach unten geprüft, die erste zutreffende bestimmt die Stufe. Nach jeder Änderung `npm test` ausführen. Gespeicherte Einträge behalten ihre damalige Stufe.
+Regeln, Schwellen, Hinweise und Quellen stehen in [`src/rules/regelwerk.json`](src/rules/regelwerk.json). Jeder Tipp hat dort Text und eigene Quelle. Die Regeln werden von oben nach unten geprüft, die erste zutreffende bestimmt die Stufe. Nach jeder Änderung `npm test` ausführen. Gespeicherte Einträge behalten ihre damalige Stufe, außer ihre Antworten verlangen nach den aktuellen Regeln eine höhere.
 
 ## Auf GitHub Pages bereitstellen
 
@@ -80,6 +80,8 @@ Alle Eingaben liegen nur im Browserspeicher des Geräts (localStorage). Es gibt 
 - **Farben:** Türkis #0B8A8F ist der einzige kräftige Akzent. Flächen mit weißer Schrift nutzen #0A7F84, weil Weiß auf #0B8A8F nur einen Kontrast von 4,16:1 hat und WCAG AA 4,5:1 verlangt. Kleine türkise Schrift nutzt aus demselben Grund #086A6E.
 - **Mehrere Beschwerden:** Hinweise stehen nach Beschwerde gruppiert. Tipps, die sich widersprechen, erscheinen nie gemeinsam (`widersprueche` im Regelwerk). Der Tipp zur Beschwerde geht vor dem allgemeinen. Widersprechen sich zwei Beschwerden, etwa Durchfall und Verstopfung bei Ballaststoffen, entfallen beide Seiten.
 - **Quellen der Warnzeichen:** W1 und W2 haben je Wirkstoff eine eigene Quelle (`quelleJeWirkstoff`). Warnfragen und „Über diese App“ richten sich nach dem eingestellten Wirkstoff, das Ergebnis nach dem Wirkstoff zum Zeitpunkt des Eintrags.
-- **Datenverlust:** Die App bittet das Handy ab dem ersten Start, die Daten nicht von selbst zu löschen. Ob es zustimmt, entscheidet das Handy. Offene Fenster gleichen sich ab, unlesbare Daten bleiben als Kopie erhalten. Löscht das Handy den Browserspeicher, sind die Einträge trotzdem weg.
+- **Datenverlust:** Die App bittet das Handy ab dem ersten Start, die Daten nicht von selbst zu löschen. Ob es zustimmt, entscheidet das Handy. Offene Fenster gleichen sich ab, unlesbare Daten bleiben als Kopie erhalten. Beim Laden prüft die App jeden Eintrag: Beschädigte Einträge lässt sie weg und sagt das auf dem Bildschirm. Ist eine gespeicherte Stufe unlesbar oder niedriger, als es die Antworten verlangen, bestimmt das Regelwerk sie neu. Das gilt auch für alte Einträge, wenn Regeln später strenger werden. Gegen eine gezielte Veränderung aller Angaben am Gerät schützt das nicht.
+- **Angefangener Eintrag:** wird auf dem Gerät gemerkt und am selben Tag fortgesetzt. Danach verfällt er, weil sich die Fragen auf die letzten sieben Tage beziehen.
+- **Speicher des Browsers:** Löscht das Handy den Browserspeicher, sind die Einträge trotzdem weg.
 - **Eintrag:** Ohne ausgewählte Beschwerde geht es nicht weiter. Eine Woche ohne Beschwerden hält „Mir geht’s gut diese Woche“ fest, sobald der Wocheneintrag fällig ist.
 - **Dosis:** Senkung der Dosis und Wechsel des Wirkstoffs werden nicht als eigenes Ereignis erfasst.
