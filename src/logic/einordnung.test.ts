@@ -19,7 +19,7 @@ const tageNach = (tage: number) => tageZwischen(plusTage(STICHTAG, -tage), STICH
 
 // Wirkstoff und Dosis stehen nur im Namen: Laut Regelwerk beeinflussen sie die Stufe nicht.
 describe('Fallbeispiele', () => {
-  const f3 = { beschwerden: { erbrechen: bewertung('schwer', 'häufig') }, tageSeitErhoehung: tageNach(10) }
+  const f3 = { beschwerden: { erbrechen: bewertung('schwer', 'häufig', 'mäßig') }, tageSeitErhoehung: tageNach(10) }
 
   it('F1: Tirzepatid 5 mg, 5 Tage, Übelkeit mäßig -> Stufe 1', () => {
     expect(ergebnis({ beschwerden: { uebelkeit: bewertung('mäßig') }, tageSeitErhoehung: tageNach(5) })).toEqual([1, null])

@@ -16,7 +16,7 @@ type Ereignis = { vorTagen: number; stunde?: number; abgeklaert?: boolean; fall?
 
 const leicht = w('selten', 'leicht', 'ein wenig')
 const maessig = w('gelegentlich', 'mäßig', 'ein wenig')
-const schwer = w('häufig', 'schwer', 'ein wenig')
+const schwer = w('häufig', 'schwer', 'mäßig')
 
 /**
  * Frei erfunden, nur zum Vorführen. Je Wirkstoff ein eigener Verlauf.
