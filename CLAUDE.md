@@ -5,7 +5,7 @@
 - Keine Netzwerkaufrufe, kein Tracking, alle Daten nur lokal.
 - Anrede in der App immer "du", einfache Sprache, kurze Sätze.
 - Reihenfolge der Wirkstoffe überall: Tirzepatid vor Semaglutid.
-- Optik: clean, viel Weißraum, Türkis #0B8A8F als einziger kräftiger Akzent, Karten mit 16 px Radius, Dunkelmodus muss immer mitgedacht werden. Ampel nie nur über Farbe, immer mit Symbol und Wort.
+- Optik: clean, viel Weißraum, Türkis #0B8A8F als einziger kräftiger Akzent, Karten mit 16 px Radius, Dunkelmodus muss immer mitgedacht werden. Ampel: im Ergebnis und in der Warnkarte immer mit Farbe, Symbol und Wort. Kleine Farbkreise ohne Symbol, das Wort steht daneben oder in der Legende. Nur die Kachel „Letzter Eintrag“ zeigt allein die Farbe, dort steht das Wort für Vorleseprogramme.
 - Tests F1 bis F4 müssen nach jeder Änderung bestehen.
 - Nach jedem abgeschlossenen Schritt ein Git-Commit mit verständlicher Nachricht auf Deutsch.
 - Erkläre kurz und verständlich, was du geändert hast, da ich keine Programmiererfahrung habe.
