@@ -122,9 +122,9 @@ button.dezent { margin: 0 auto; font-size: 0.8824rem; font-weight: 400; color: v
 .stufe-3 { background: var(--rot); }
 .stufen-symbol { display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; color: var(--auf-ampel); }
 /* Feiner dunkler Rand, damit sich auch Gelb vom Weiß abhebt */
-.stufen-symbol:not(.gross) { width: 18px; height: 18px; box-shadow: inset 0 0 0 1px rgb(20 33 43 / 45%); }
-.stufen-symbol.gross { width: 56px; height: 56px; }
-.stufen-symbol.gross svg.lucide { width: 32px; height: 32px; stroke-width: 2.5; }
+.stufen-symbol:not(.gross) { width: 12px; height: 12px; box-shadow: inset 0 0 0 1px rgb(20 33 43 / 45%); }
+.stufen-symbol.gross { width: 44px; height: 44px; }
+.stufen-symbol.gross svg.lucide { width: 26px; height: 26px; stroke-width: 2.5; }
 .abzeichen { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8824rem; font-weight: 600; color: var(--text); }
 .legende { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; }
 
@@ -257,8 +257,8 @@ legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
 .ergebnis { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 2px solid; padding: 20px 16px 24px; text-align: center; }
 .ergebnis h1, .ergebnis p { margin: 0; }
 .ergebnis h1 { font-size: 1.6471rem; }
-.ergebnis .stufen-symbol { width: 80px; height: 80px; margin: 12px 0 8px; }
-.ergebnis .stufen-symbol svg.lucide { width: 44px; height: 44px; }
+.ergebnis .stufen-symbol { width: 60px; height: 60px; margin: 12px 0 8px; }
+.ergebnis .stufen-symbol svg.lucide { width: 34px; height: 34px; }
 .ergebnis.rand-1 { background: var(--gruen-zart); }
 .ergebnis.rand-2 { background: var(--bernstein-zart); }
 .ergebnis.rand-3 { background: var(--rot-zart); }

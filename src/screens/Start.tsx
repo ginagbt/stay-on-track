@@ -154,7 +154,6 @@ export function Start({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
             <Stethoscope aria-hidden="true" />
           </span>
           <strong>{praxisTitel}</strong>
-          <span className="neben">{warnzeichen ? 'Sofort abklären lassen' : 'Telefon, online oder Video'}</span>
         </button>
         <a className="karte kachel" href="#/verlauf">
           <span className="icon-kreis">
