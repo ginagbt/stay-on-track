@@ -15,15 +15,18 @@ const DARSTELLUNGEN: { wert: Darstellung; text: string }[] = [
   { wert: 'dunkel', text: 'Dunkel' },
 ]
 
+/** Alle Quellen einer Gruppe, jede nur einmal. Ohne eigene Tipps bleibt der Text leer. */
+const gesammelt = (quellen: string[]) => [...new Set(quellen.flatMap((q) => q.split('; ')))].join('; ')
+
 /** Quellen wörtlich aus dem Regelwerk, geordnet nach der Stelle, an der sie gelten, passend zum Wirkstoff */
 const quellenFuer = (wirkstoff: WirkstoffId) => [
   ...regelwerk.regeln.map((r) => ({ wofuer: `Regel ${r.id}`, quelle: regelQuelle(r.id, wirkstoff) })),
   ...Object.entries(regelwerk.hinweise).map(([id, h]) => ({
     wofuer: id === 'allgemein' ? 'Allgemeine Hinweise' : `Hinweise bei ${beschwerdeName(id as BeschwerdeId)}`,
-    quelle: h.quelle,
+    quelle: gesammelt(h.texte.map((t) => t.quelle)),
   })),
   { wofuer: 'Hinweis zur Dosiserhöhung', quelle: regelwerk.texte.dosiserhoehung.quelle },
-]
+].filter((q) => q.quelle)
 
 interface Props {
   daten: AppDaten

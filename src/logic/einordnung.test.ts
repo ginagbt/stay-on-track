@@ -87,7 +87,7 @@ describe('Ausgabe', () => {
     expect(JSON.stringify(regelwerk)).not.toMatch(/\b(Ihr|Ihre|Ihrer|Ihrem|Ihren|Ihnen|Haben Sie|\w+en Sie)\b/)
   })
   it('Jeder Hinweis hat eine Quelle', () => {
-    for (const h of Object.values(regelwerk.hinweise)) expect(h.quelle).not.toBe('')
+    for (const h of Object.values(regelwerk.hinweise)) for (const t of h.texte) expect([t.text, t.quelle]).not.toContain('')
     expect(regelwerk.texte.dosiserhoehung.quelle).not.toBe('')
   })
   it('Tirzepatid steht vor Semaglutid', () => {

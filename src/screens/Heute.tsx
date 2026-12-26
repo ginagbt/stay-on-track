@@ -146,13 +146,13 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
             <Lightbulb aria-hidden="true" />
             Tipp der Woche
           </h2>
-          <p>{tipp}</p>
+          <p>{tipp.text}</p>
           <button type="button" className="quelle-link" aria-expanded={quelleOffen} onClick={() => setQuelleOffen(!quelleOffen)}>
             Quelle
           </button>
           {quelleOffen && (
             <p className="neben">
-              {regelwerk.texte.kennzeichnung}. {tipps.quelle}
+              {regelwerk.texte.kennzeichnung}. {tipp.quelle}
             </p>
           )}
         </section>

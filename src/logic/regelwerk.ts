@@ -29,9 +29,14 @@ export interface StufenText {
   kontakte: Kontakt[]
 }
 
-export interface Hinweisgruppe {
+/** Ein Text mit seiner eigenen Quelle */
+export interface TextMitQuelle {
+  text: string
   quelle: string
-  texte: string[]
+}
+
+export interface Hinweisgruppe {
+  texte: TextMitQuelle[]
 }
 
 /** Externer Anbieter für Termine. Wird nur verlinkt, nie von der App selbst aufgerufen. */
@@ -56,7 +61,7 @@ export interface Regelwerk {
   texte: Record<
     'dosisSatz' | 'kennzeichnung' | 'keineBeratung' | 'prototyp' | 'aufKurs' | 'allesGut' | 'extern' | 'beispielanbieter' | 'anbieterWahl',
     string
-  > & { dosiserhoehung: { text: string; quelle: string } }
+  > & { dosiserhoehung: TextMitQuelle }
 }
 
 export const regelwerk = json as unknown as Regelwerk

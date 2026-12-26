@@ -6,8 +6,6 @@ import { hinweiseAufteilen, hinweiseFuer, type EinzelHinweis } from '../logic/ei
 import { beschwerdeName, regelQuelle, regelwerk } from '../logic/regelwerk'
 import type { Einstellungen, Eintrag } from '../logic/typen'
 
-const hinweisName = (id: EinzelHinweis['id']) => (id === 'allgemein' ? 'Allgemein' : beschwerdeName(id))
-
 /** Gruppiert nach Beschwerde, allgemeine Hinweise stehen getrennt am Ende */
 function HinweisGruppen({ hinweise }: { hinweise: EinzelHinweis[] }) {
   const reihenfolge = [...regelwerk.beschwerden.map((b) => b.id), 'allgemein' as const]
@@ -23,7 +21,10 @@ function HinweisGruppen({ hinweise }: { hinweise: EinzelHinweis[] }) {
           {hinweise
             .filter((h) => h.id === id)
             .map((h) => (
-              <li key={h.text}>{h.text}</li>
+              <li key={h.text}>
+                {h.text}
+                <small className="quelle">Quelle: {h.quelle}</small>
+              </li>
             ))}
         </ul>
       </div>
@@ -35,8 +36,7 @@ export function Ergebnis({ eintrag, einstellungen }: { eintrag: Eintrag; einstel
   const { stufe } = eintrag
   const text = regelwerk.stufen[stufe]
   const regel = regelwerk.regeln.find((r) => r.id === eintrag.regel)
-  const bloecke = hinweiseFuer(stufe, eintrag.beschwerden)
-  const { erste, weitere } = hinweiseAufteilen(bloecke)
+  const { erste, weitere } = hinweiseAufteilen(hinweiseFuer(stufe, eintrag.beschwerden))
   const ohneBeschwerden = Object.keys(eintrag.beschwerden).length === 0
 
   const warum = regel && (
@@ -74,17 +74,6 @@ export function Ergebnis({ eintrag, einstellungen }: { eintrag: Eintrag; einstel
           )}
           {text.zusatz && <p>{text.zusatz}</p>}
           <p className="neben">{regelwerk.texte.kennzeichnung}.</p>
-          <div className="klein">
-            <Aufklappen titel="Quellen">
-              <ul className="neben">
-                {bloecke.map((b) => (
-                  <li key={b.id}>
-                    {hinweisName(b.id)}: {b.quelle}
-                  </li>
-                ))}
-              </ul>
-            </Aufklappen>
-          </div>
         </section>
       )}
 

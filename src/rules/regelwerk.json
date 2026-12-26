@@ -185,50 +185,98 @@
   },
   "hinweise": {
     "allgemein": {
-      "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2; Saha et al., 2025",
       "texte": [
-        "Iss langsam.",
-        "Iss kleinere Portionen, dafür öfter.",
-        "Hör auf zu essen, wenn du satt bist.",
-        "Leg dich nach dem Essen nicht hin. Iss nicht kurz vor dem Schlafen.",
-        "Wähle leicht verdauliche, fettarme Speisen.",
-        "Trink in kleinen Schlucken.",
-        "Meide sehr fettreiche oder zuckerreiche Speisen."
+        {
+          "text": "Iss langsam.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2; Saha et al., 2025"
+        },
+        {
+          "text": "Iss kleinere Portionen, dafür öfter.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2; Saha et al., 2025"
+        },
+        {
+          "text": "Hör auf zu essen, wenn du satt bist.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2; Saha et al., 2025"
+        },
+        {
+          "text": "Leg dich nach dem Essen nicht hin. Iss nicht kurz vor dem Schlafen.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2; Saha et al., 2025"
+        },
+        {
+          "text": "Wähle leicht verdauliche, fettarme Speisen.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2; Saha et al., 2025"
+        },
+        {
+          "text": "Trink in kleinen Schlucken.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2; Saha et al., 2025"
+        },
+        {
+          "text": "Meide sehr fettreiche oder zuckerreiche Speisen.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2; Saha et al., 2025"
+        }
       ]
     },
     "uebelkeit": {
-      "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2",
       "texte": [
-        "Meide starke Gerüche.",
-        "Probiere zum Beispiel Cracker, Apfel, Minze oder Ingwer."
+        {
+          "text": "Meide starke Gerüche.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
+        },
+        {
+          "text": "Probiere zum Beispiel Cracker, Apfel, Minze oder Ingwer.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
+        }
       ]
     },
     "erbrechen": {
-      "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2",
       "texte": [
-        "Achte besonders darauf, genug zu trinken.",
-        "Iss kleinere Mengen, dafür öfter."
+        {
+          "text": "Achte besonders darauf, genug zu trinken.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
+        },
+        {
+          "text": "Iss kleinere Mengen, dafür öfter.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
+        }
       ]
     },
     "durchfall": {
-      "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2",
       "texte": [
-        "Trink reichlich.",
-        "Meide Milchprodukte, Koffein, Alkohol, Softdrinks und Zuckeraustauschstoffe, die auf „-ol“ enden.",
-        "Iss vorübergehend weniger Ballaststoffe.",
-        "Geeignet sind zum Beispiel Brühe, Reis und Karotten."
+        {
+          "text": "Trink reichlich.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
+        },
+        {
+          "text": "Meide Milchprodukte, Koffein, Alkohol, Softdrinks und Zuckeraustauschstoffe, die auf „-ol“ enden.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
+        },
+        {
+          "text": "Iss vorübergehend weniger Ballaststoffe.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
+        },
+        {
+          "text": "Geeignet sind zum Beispiel Brühe, Reis und Karotten.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
+        }
       ]
     },
     "verstopfung": {
-      "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2",
       "texte": [
-        "Iss ausreichend Ballaststoffe.",
-        "Beweg dich mehr.",
-        "Trink viel zuckerfreie Flüssigkeit."
+        {
+          "text": "Iss ausreichend Ballaststoffe.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
+        },
+        {
+          "text": "Beweg dich mehr.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
+        },
+        {
+          "text": "Trink viel zuckerfreie Flüssigkeit.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 2"
+        }
       ]
     },
     "bauchschmerzen": {
-      "quelle": "Nur allgemeine Hinweise",
       "texte": []
     }
   },

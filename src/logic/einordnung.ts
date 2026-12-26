@@ -1,4 +1,4 @@
-import { regelwerk, skalenwert, type Bedingung, type Hinweisgruppe, type Regel } from './regelwerk'
+import { regelwerk, skalenwert, type Bedingung, type Hinweisgruppe, type Regel, type TextMitQuelle } from './regelwerk'
 import type { BeschwerdeId, Beschwerden, Stufe, Warnzeichen } from './typen'
 
 export interface Eingabe {
@@ -54,9 +54,8 @@ export function hinweiseFuer(stufe: Stufe, beschwerden: Beschwerden): HinweisBlo
   return [...ids, 'allgemein' as const].map((id) => ({ id, ...regelwerk.hinweise[id] }))
 }
 
-export interface EinzelHinweis {
+export interface EinzelHinweis extends TextMitQuelle {
   id: HinweisBlock['id']
-  text: string
 }
 
 /**
@@ -64,7 +63,7 @@ export interface EinzelHinweis {
  * damit keine untergeht. Allgemeine Hinweise kommen zuletzt.
  */
 export function hinweiseAufteilen(bloecke: HinweisBlock[], anzahl = 3) {
-  const einzeln = (b: HinweisBlock) => b.texte.map((text): EinzelHinweis => ({ id: b.id, text }))
+  const einzeln = (b: HinweisBlock) => b.texte.map((t): EinzelHinweis => ({ id: b.id, ...t }))
   const eigene = bloecke.filter((b) => b.id !== 'allgemein').map(einzeln)
   const reihum: EinzelHinweis[] = []
   for (let i = 0; eigene.some((l) => i < l.length); i++) for (const l of eigene) if (l[i]) reihum.push(l[i])
