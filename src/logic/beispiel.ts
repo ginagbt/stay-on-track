@@ -66,7 +66,7 @@ const EREIGNISSE: Record<WirkstoffId, Ereignis[]> = {
     { vorTagen: 45, mg: 1 },
     { vorTagen: 38, beschwerden: { uebelkeit: leicht } },
     { vorTagen: 31, beschwerden: {} },
-    { vorTagen: 24, beschwerden: { uebelkeit: leicht } },
+    { vorTagen: 24, beschwerden: { uebelkeit: leicht, sodbrennen: leicht } },
     { vorTagen: 17, beschwerden: {} },
     { vorTagen: 10, beschwerden: {} },
     { vorTagen: 3, beschwerden: { verstopfung: maessig }, fall: 'F2' },

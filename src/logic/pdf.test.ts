@@ -58,6 +58,10 @@ describe('Bericht als PDF', () => {
     expect(erzeuge(lang).getNumberOfPages()).toBeGreaterThan(1)
     for (const e of viele) expect(text).toContain(`Tag ${e.tageSeitErhoehung} nach Erhöhung`)
   })
+  it('enthält auch Sodbrennen oder Aufstoßen', () => {
+    const mit = { ...eintrag, beschwerden: { sodbrennen: { haeufigkeit: 1, schwere: 1, beeintraechtigung: 1 } } }
+    expect(textAus({ ...daten, eintraege: [mit] })).toContain('Sodbrennen oder Aufstoßen: Häufigkeit selten, Schwere leicht')
+  })
   it('funktioniert auch ohne Einträge', () => {
     expect(textAus({ ...daten, eintraege: [] })).toContain('Noch keine Einträge.')
   })

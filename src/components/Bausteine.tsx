@@ -1,4 +1,4 @@
-import { Check, ChevronDown, CircleAlert, Contrast, Droplets, Hourglass, Info, Leaf, Toilet, Waves, Zap, type LucideIcon } from 'lucide-react'
+import { Check, ChevronDown, CircleAlert, Contrast, Droplets, Flame, Hourglass, Info, Leaf, Toilet, Waves, Zap, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { regelwerk } from '../logic/regelwerk'
 import type { BeschwerdeId, Stufe } from '../logic/typen'
@@ -8,6 +8,7 @@ export const BESCHWERDE_ICONS: Record<BeschwerdeId | 'allgemein', LucideIcon> = 
   erbrechen: Droplets,
   durchfall: Toilet,
   verstopfung: Hourglass,
+  sodbrennen: Flame,
   bauchschmerzen: Zap,
   allgemein: Leaf,
 }

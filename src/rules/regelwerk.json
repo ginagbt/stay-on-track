@@ -66,6 +66,10 @@
       "name": "Verstopfung"
     },
     {
+      "id": "sodbrennen",
+      "name": "Sodbrennen oder Aufstoßen"
+    },
+    {
       "id": "bauchschmerzen",
       "name": "Bauchschmerzen"
     }
@@ -305,6 +309,30 @@
         {
           "text": "Iss vorübergehend weniger sehr eiweißreiche oder fettreiche Speisen.",
           "quelle": "Mozaffarian et al., 2025, Management of GI side effects"
+        }
+      ]
+    },
+    "sodbrennen": {
+      "texte": [
+        {
+          "text": "Iss kleinere Portionen.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 4, Szenario 2"
+        },
+        {
+          "text": "Meide fettiges Essen.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 4, Szenario 2"
+        },
+        {
+          "text": "Verzichte auf Alkohol und kohlensäurehaltige Getränke.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 4, Szenario 2; Mozaffarian et al., 2025"
+        },
+        {
+          "text": "Meide anregende Getränke, zum Beispiel Kaffee.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 4, Szenario 2"
+        },
+        {
+          "text": "Leg dich nach dem Essen nicht hin.",
+          "quelle": "Gorgojo-Martínez et al., 2022, Tabelle 4, Szenario 2"
         }
       ]
     },

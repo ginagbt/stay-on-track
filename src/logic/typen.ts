@@ -1,5 +1,5 @@
 export type WirkstoffId = 'tirzepatid' | 'semaglutid'
-export type BeschwerdeId = 'uebelkeit' | 'erbrechen' | 'durchfall' | 'verstopfung' | 'bauchschmerzen'
+export type BeschwerdeId = 'uebelkeit' | 'erbrechen' | 'durchfall' | 'verstopfung' | 'sodbrennen' | 'bauchschmerzen'
 export type WarnzeichenId = 'W1' | 'W2'
 export type Stufe = 1 | 2 | 3
 

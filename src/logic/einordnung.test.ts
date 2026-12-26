@@ -63,6 +63,14 @@ describe('Regeln im Einzelnen', () => {
     expect(mit('ziemlich')).toEqual([2, 'B4'])
     expect(mit('sehr')).toEqual([2, 'B4'])
   })
+  it('Sodbrennen läuft über dieselben Regeln wie die anderen Beschwerden', () => {
+    const mit = (schwere: string, mehr = {}) => ergebnis({ beschwerden: { sodbrennen: bewertung(schwere) }, ...mehr })
+    expect(mit('mäßig')).toEqual([1, null])
+    expect(mit('schwer')).toEqual([2, 'B1'])
+    expect(mit('mäßig', { vorherige: { sodbrennen: bewertung('leicht') } })).toEqual([2, 'B2'])
+    expect(mit('mäßig', { tageSeitErhoehung: 29 })).toEqual([2, 'B3'])
+    expect(regelwerk.beschwerden.map((b) => b.id).slice(-3)).toEqual(['verstopfung', 'sodbrennen', 'bauchschmerzen'])
+  })
   it('Regeln stehen in der Reihenfolge Stufe 3 vor Stufe 2', () => {
     expect(regelwerk.regeln.map((r) => r.id)).toEqual(['W1', 'W2', 'B1', 'B2', 'B3', 'B4'])
   })
@@ -92,7 +100,7 @@ describe('Ausgabe', () => {
   })
   it('hat je Gruppe die festgelegte Zahl an Hinweisen, keinen doppelt', () => {
     const anzahl = Object.fromEntries(Object.entries(regelwerk.hinweise).map(([id, h]) => [id, new Set(h.texte.map((t) => t.text)).size]))
-    expect(anzahl).toEqual({ allgemein: 9, uebelkeit: 4, erbrechen: 3, durchfall: 5, verstopfung: 5, bauchschmerzen: 0 })
+    expect(anzahl).toEqual({ allgemein: 9, uebelkeit: 4, erbrechen: 3, durchfall: 5, verstopfung: 5, sodbrennen: 5, bauchschmerzen: 0 })
   })
   it('Tirzepatid steht vor Semaglutid', () => {
     expect(regelwerk.wirkstoffe.map((w) => w.id)).toEqual(['tirzepatid', 'semaglutid'])
