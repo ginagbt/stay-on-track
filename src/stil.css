@@ -261,7 +261,8 @@ legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
 .ergebnis.rand-1 { background: var(--gruen-zart); }
 .ergebnis.rand-2 { background: var(--bernstein-zart); }
 .ergebnis.rand-3 { background: var(--rot-zart); }
-.ergebnis .neben { color: var(--text); }
+.ergebnis .neben, .ergebnis .quelle { color: var(--text); }
+.ergebnis-zusatz { margin-top: 8px; }
 .aussage { font-size: 1.1176rem; font-weight: 600; line-height: 1.4; }
 .ergebnis .aussage { margin-top: 12px; }
 .karte.schmal { padding: 4px 16px; }

@@ -23,6 +23,8 @@ export type Kontakt = 'praxis' | 'terminportal' | 'videosprechstunde' | 'bericht
 export interface StufenText {
   name: string
   text: string
+  /** Steht zusätzlich unter dem Text, wenn Beschwerden eingetragen sind */
+  zusatzMitBeschwerden?: TextMitQuelle
   textOhneBeschwerden?: string
   hinweiseZeigen: boolean
   zusatz: string | null

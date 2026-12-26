@@ -23,14 +23,14 @@ const zeige = (wirkstoff: WirkstoffId, warnzeichen: Warnzeichen, beschwerden: Be
 it('W2 = ja zeigt die Packungsbeilage zum Wirkstoff', () => {
   const tirzepatid = zeige('tirzepatid', { W1: false, W2: true })
   const semaglutid = zeige('semaglutid', { W1: false, W2: true })
-  expect(tirzepatid).toContain('Packungsbeilage Mounjaro')
+  expect(tirzepatid).toContain('Packungsbeilage Mounjaro; Wharton et al., 2022b, Abschnitt 2.3.2')
   expect(tirzepatid).not.toContain('Wegovy')
-  expect(semaglutid).toContain('Packungsbeilage Wegovy')
+  expect(semaglutid).toContain('Packungsbeilage Wegovy; Wharton et al., 2022b, Abschnitt 2.3.2')
   expect(semaglutid).not.toContain('Mounjaro')
 })
 it('W1 = ja zeigt die Fachinformation zum Wirkstoff', () => {
-  expect(zeige('tirzepatid', { W1: true, W2: false })).toContain('Gorgojo-Martínez et al., 2022; Eli Lilly Nederland B.V., 2026<')
-  expect(zeige('semaglutid', { W1: true, W2: false })).toContain('Gorgojo-Martínez et al., 2022; Novo Nordisk A/S, 2026b<')
+  expect(zeige('tirzepatid', { W1: true, W2: false })).toContain('Gorgojo-Martínez et al., 2022; Eli Lilly Nederland B.V., 2026; Wharton et al., 2022b, Abschnitt 2.3.2<')
+  expect(zeige('semaglutid', { W1: true, W2: false })).toContain('Gorgojo-Martínez et al., 2022; Novo Nordisk A/S, 2026b; Wharton et al., 2022b, Abschnitt 2.3.2<')
 })
 it('Jede Regel hat für jeden Wirkstoff eine Quelle', () => {
   for (const r of regelwerk.regeln) for (const w of regelwerk.wirkstoffe) expect(regelQuelle(r.id, w.id)).toBeTruthy()
@@ -51,4 +51,12 @@ describe('Bauchschmerzen', () => {
     expect(zeige('tirzepatid', { W1: false, W2: true }, { bauchschmerzen: schwer })).not.toContain(HINWEIS)
     expect(zeige('tirzepatid', KEINE, { uebelkeit: leicht })).not.toContain(HINWEIS)
   })
+})
+
+it('Der beruhigende Zusatz steht nur bei Stufe 1 mit Beschwerden', () => {
+  const ZUSATZ = 'Leichte bis mäßige Beschwerden heißen nicht, dass mit deiner Therapie etwas schiefläuft.'
+  expect(zeige('tirzepatid', KEINE, { uebelkeit: leicht })).toContain(ZUSATZ)
+  expect(zeige('tirzepatid', KEINE)).not.toContain(ZUSATZ)
+  expect(zeige('tirzepatid', KEINE, { uebelkeit: schwer })).not.toContain(ZUSATZ)
+  expect(zeige('tirzepatid', { W1: true, W2: false }, { uebelkeit: leicht })).not.toContain(ZUSATZ)
 })

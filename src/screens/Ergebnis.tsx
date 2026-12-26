@@ -59,6 +59,12 @@ export function Ergebnis({ eintrag, einstellungen }: { eintrag: Eintrag; einstel
         <Titel>{text.name}</Titel>
         <p className="neben">Stufe {stufe} von 3</p>
         <p className="aussage">{(ohneBeschwerden && stufe === 1 && text.textOhneBeschwerden) || text.text}</p>
+        {!ohneBeschwerden && text.zusatzMitBeschwerden && (
+          <div className="ergebnis-zusatz">
+            {text.zusatzMitBeschwerden.text}
+            <small className="quelle">Quelle: {text.zusatzMitBeschwerden.quelle}</small>
+          </div>
+        )}
       </section>
 
       {/* Bei Stufe 3 kommen die Anrufknöpfe zuerst, die Begründung steht darunter */}

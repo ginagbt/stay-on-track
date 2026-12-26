@@ -21,6 +21,7 @@ const gesammelt = (quellen: string[]) => [...new Set(quellen.flatMap((q) => q.sp
 /** Quellen wörtlich aus dem Regelwerk, geordnet nach der Stelle, an der sie gelten, passend zum Wirkstoff */
 const quellenFuer = (wirkstoff: WirkstoffId) => [
   ...regelwerk.regeln.map((r) => ({ wofuer: `Regel ${r.id}`, quelle: regelQuelle(r.id, wirkstoff) })),
+  { wofuer: 'Text zu Stufe 1', quelle: regelwerk.stufen[1].zusatzMitBeschwerden?.quelle ?? '' },
   ...Object.entries(regelwerk.hinweise).map(([id, h]) => ({
     wofuer: id === 'allgemein' ? 'Allgemeine Hinweise' : `Hinweise bei ${beschwerdeName(id as BeschwerdeId)}`,
     quelle: gesammelt([...h.texte, ...(h.stattTipps ? [h.stattTipps] : [])].map((t) => t.quelle)),
