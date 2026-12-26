@@ -104,8 +104,9 @@ export function App() {
       case 'eintrag':
         return <EintragScreen daten={daten} sichern={sichern} />
       case 'ergebnis': {
-        const eintrag = daten.eintraege.find((e) => e.id === id)
-        return eintrag ? <Ergebnis eintrag={eintrag} einstellungen={daten.einstellungen} /> : <Heute daten={daten} sichern={sichern} />
+        const i = daten.eintraege.findIndex((e) => e.id === id)
+        const eintrag = daten.eintraege[i]
+        return eintrag ? <Ergebnis eintrag={eintrag} vorheriger={daten.eintraege[i - 1]} einstellungen={daten.einstellungen} /> : <Heute daten={daten} sichern={sichern} />
       }
       case 'dosis':
         return <DosisErhoeht daten={daten} sichern={sichern} />

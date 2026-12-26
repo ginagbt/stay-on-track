@@ -9,7 +9,7 @@ const KEINE = { W1: false, W2: false }
 const leicht = { haeufigkeit: 1, schwere: 1, beeintraechtigung: 1 }
 const schwer = { ...leicht, schwere: 3 }
 
-const zeige = (wirkstoff: WirkstoffId, warnzeichen: Warnzeichen, beschwerden: Beschwerden = {}) => {
+const zeige = (wirkstoff: WirkstoffId, warnzeichen: Warnzeichen, beschwerden: Beschwerden = {}, vorher?: Beschwerden) => {
   const daten: AppDaten = {
     schema: 1,
     einstellungen: { praxisTelefon: '', terminportal: '', videosprechstunde: '', erinnerungTag: 0, erinnerungZeit: '18:00' },
@@ -17,7 +17,7 @@ const zeige = (wirkstoff: WirkstoffId, warnzeichen: Warnzeichen, beschwerden: Be
     eintraege: [],
   }
   const eintrag = neuerEintrag(daten, beschwerden, warnzeichen, new Date(2026, 11, 10))
-  return renderToStaticMarkup(<Ergebnis eintrag={eintrag} einstellungen={daten.einstellungen} />)
+  return renderToStaticMarkup(<Ergebnis eintrag={eintrag} vorheriger={vorher && { ...eintrag, id: 'vorher', beschwerden: vorher }} einstellungen={daten.einstellungen} />)
 }
 
 it('W2 = ja zeigt die Packungsbeilage zum Wirkstoff', () => {
@@ -59,4 +59,13 @@ it('Der beruhigende Zusatz steht nur bei Stufe 1 mit Beschwerden', () => {
   expect(zeige('tirzepatid', KEINE)).not.toContain(ZUSATZ)
   expect(zeige('tirzepatid', KEINE, { uebelkeit: schwer })).not.toContain(ZUSATZ)
   expect(zeige('tirzepatid', { W1: true, W2: false }, { uebelkeit: leicht })).not.toContain(ZUSATZ)
+})
+
+it('Die Vergleichskarte steht bei Stufe 1 und 2, nicht bei Stufe 3 und nicht beim ersten Eintrag', () => {
+  const KARTE = 'Im Vergleich zu deinem letzten Eintrag'
+  const vorher = { uebelkeit: schwer }
+  expect(zeige('tirzepatid', KEINE, { uebelkeit: leicht }, vorher)).toContain(KARTE)
+  expect(zeige('tirzepatid', KEINE, { uebelkeit: schwer }, vorher)).toContain('Übelkeit: gleich wie beim letzten Mal')
+  expect(zeige('tirzepatid', { W1: true, W2: false }, { uebelkeit: schwer }, vorher)).not.toContain(KARTE)
+  expect(zeige('tirzepatid', KEINE, { uebelkeit: leicht })).not.toContain(KARTE)
 })

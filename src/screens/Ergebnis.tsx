@@ -1,3 +1,4 @@
+import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUp, ArrowUpFromLine, type LucideIcon } from 'lucide-react'
 import { AnbieterHinweis } from '../components/Anbieter'
 import { Aufklappen, BESCHWERDE_ICONS, StufenSymbol, Titel } from '../components/Bausteine'
 import { KontaktWeg } from '../components/KontaktWeg'
@@ -5,6 +6,15 @@ import { formatDatum } from '../logic/datum'
 import { hinweiseAufteilen, hinweiseFuer, type EinzelHinweis } from '../logic/einordnung'
 import { beschwerdeName, regelQuelle, regelwerk } from '../logic/regelwerk'
 import type { Einstellungen, Eintrag } from '../logic/typen'
+import { vergleiche, type Richtung } from '../logic/vergleich'
+
+const PFEILE: Record<Richtung, LucideIcon> = {
+  leichter: ArrowDown,
+  gleich: ArrowRight,
+  staerker: ArrowUp,
+  neu: ArrowUpFromLine,
+  weg: ArrowDownToLine,
+}
 
 /** Gruppiert nach Beschwerde, allgemeine Hinweise stehen getrennt am Ende */
 function HinweisGruppen({ hinweise }: { hinweise: EinzelHinweis[] }) {
@@ -32,12 +42,14 @@ function HinweisGruppen({ hinweise }: { hinweise: EinzelHinweis[] }) {
   })
 }
 
-export function Ergebnis({ eintrag, einstellungen }: { eintrag: Eintrag; einstellungen: Einstellungen }) {
+export function Ergebnis({ eintrag, vorheriger, einstellungen }: { eintrag: Eintrag; vorheriger?: Eintrag; einstellungen: Einstellungen }) {
   const { stufe } = eintrag
   const text = regelwerk.stufen[stufe]
   const regel = regelwerk.regeln.find((r) => r.id === eintrag.regel)
   const bloecke = hinweiseFuer(stufe, eintrag.beschwerden)
   const { erste, weitere } = hinweiseAufteilen(bloecke)
+  // Nach Stufe 3 zählt nur die Abklärung, dort kein Vergleich
+  const vergleich = stufe === 3 ? [] : vergleiche(eintrag.beschwerden, vorheriger?.beschwerden)
   const ohneBeschwerden = Object.keys(eintrag.beschwerden).length === 0
 
   const warum = regel && (
@@ -69,6 +81,23 @@ export function Ergebnis({ eintrag, einstellungen }: { eintrag: Eintrag; einstel
 
       {/* Bei Stufe 3 kommen die Anrufknöpfe zuerst, die Begründung steht darunter */}
       {stufe !== 3 && warum}
+
+      {vergleich.length > 0 && (
+        <section className="karte">
+          <h2>Im Vergleich zu deinem letzten Eintrag</h2>
+          <ul className="vergleich">
+            {vergleich.map(({ id, richtung, text }) => {
+              const Pfeil = PFEILE[richtung]
+              return (
+                <li key={id}>
+                  <Pfeil aria-hidden="true" />
+                  {text}
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      )}
 
       {bloecke.map(({ id, stattTipps }) => {
         const Icon = BESCHWERDE_ICONS[id]

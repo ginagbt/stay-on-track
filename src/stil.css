@@ -273,6 +273,10 @@ legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
 .hinweise h3 { display: flex; align-items: center; gap: 8px; margin: 16px 0 4px; }
 .hinweise h3 svg { color: var(--primaer); }
 .hinweise ul { margin: 0; padding-left: 30px; }
+/* Bewusst ohne Ampelfarben: Pfeil und Wort zeigen die Richtung */
+.vergleich { list-style: none; margin: 0; padding: 0; }
+.vergleich li { display: flex; gap: 12px; padding: 6px 0; }
+.vergleich svg { color: var(--neben); }
 .hinweise li { padding: 4px 0; }
 .quelle { display: block; margin-top: 2px; font-size: 0.7647rem; line-height: 1.35; color: var(--neben); }
 
