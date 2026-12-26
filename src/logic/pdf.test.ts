@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { berichtDateiname, berichtInhalt } from './bericht'
-import { berichtPdf } from './pdf'
+import { mitSonstiges } from './eintrag'
+import { berichtPdf, fuerPdf } from './pdf'
 import type { AppDaten, Eintrag } from './typen'
 
 const dosis = { wirkstoff: 'tirzepatid', mg: 5, datum: '2026-12-01' } as const
@@ -61,6 +62,11 @@ describe('Bericht als PDF', () => {
   it('enthält auch Sodbrennen oder Aufstoßen', () => {
     const mit = { ...eintrag, beschwerden: { sodbrennen: { haeufigkeit: 1, schwere: 1, beeintraechtigung: 1 } } }
     expect(textAus({ ...daten, eintraege: [mit] })).toContain('Sodbrennen oder Aufstoßen: Häufigkeit selten, Schwere leicht')
+  })
+  it('enthält die Notiz „Sonstiges“, auch mit fremden Zeichen', () => {
+    expect(textAus({ ...daten, eintraege: [mitSonstiges(eintrag, 'Kopfschmerzen am Abend')] })).toContain('Sonstiges: Kopfschmerzen am Abend')
+    expect(textAus(daten)).not.toContain('Sonstiges')
+    expect(fuerPdf('Müde – „ş“ Łódź 😀')).toBe('Müde – „s“ ?ódz ?')
   })
   it('funktioniert auch ohne Einträge', () => {
     expect(textAus({ ...daten, eintraege: [] })).toContain('Noch keine Einträge.')

@@ -34,6 +34,8 @@ export interface Eintrag {
   regel: string | null
   /** Nur nach Stufe 3: Tag, an dem die Person die ärztliche Abklärung bestätigt hat. Die Stufe bleibt gleich. */
   abgeklaertAm?: Datum
+  /** Freie Notiz für Verlauf und Bericht. Fließt nie in die Einordnung ein. */
+  sonstiges?: string
 }
 
 /** Beispielanbieter, eigener Link oder gar kein Knopf */

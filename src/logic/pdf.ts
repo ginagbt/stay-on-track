@@ -10,6 +10,12 @@ const TEXT = '#14212b'
 const NEBEN = '#5b6b78'
 const TUERKIS = '#0b8a8f'
 
+const ZUSATZZEICHEN = '€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ'
+const druckbar = (z: string) => (z >= ' ' && z <= '~') || (z >= '\u00a0' && z <= '\u00ff') || ZUSATZZEICHEN.includes(z)
+/** Die Schrift der PDF kennt nur westeuropäische Zeichen. Andere Buchstaben verlieren ihr Beizeichen, der Rest wird zu „?“. */
+export const fuerPdf = (text: string) =>
+  [...text.normalize('NFC')].map((z) => (druckbar(z) ? z : ([...z.normalize('NFD')].find(druckbar) ?? '?'))).join('')
+
 /** Erzeugt den Bericht vollständig auf dem Gerät, ohne Netz */
 export function berichtPdf(inhalt: BerichtInhalt): jsPDF {
   const pdf = new jsPDF({ unit: 'mm', format: 'a4' })
@@ -71,7 +77,7 @@ export function berichtPdf(inhalt: BerichtInhalt): jsPDF {
     const breite = RAND + BREITE - SPALTE
     const kopf = umbrechen(e.stufe, breite)
     schrift(11)
-    const rest = [...(e.abgeklaert ? [e.abgeklaert] : []), ...e.zeilen].flatMap((z) => umbrechen(z, breite))
+    const rest = [...(e.abgeklaert ? [e.abgeklaert] : []), ...e.zeilen].flatMap((z) => umbrechen(fuerPdf(z), breite))
     const h = zeilenhoehe()
     // Ein Eintrag wird nicht über zwei Seiten geteilt
     platz(6 + (kopf.length + rest.length) * h)

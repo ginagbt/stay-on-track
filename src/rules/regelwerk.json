@@ -361,7 +361,12 @@
     "allesGut": "Schön, dass es dir gut geht!",
     "extern": "Öffnet eine externe Seite. Dort gilt der Datenschutz des Anbieters. Deine Einträge gibt die App nicht weiter.",
     "beispielanbieter": "Doctolib und TeleClinic sind Beispielanbieter. Es besteht keine Kooperation.",
-    "anbieterWahl": "Beispiel-Anbieter, du kannst stattdessen den Link deiner Praxis eintragen."
+    "anbieterWahl": "Beispiel-Anbieter, du kannst stattdessen den Link deiner Praxis eintragen.",
+    "sonstiges": {
+      "titel": "Sonstiges (nur für deinen Bericht)",
+      "hinweis": "Diese Angabe ordnet die App nicht ein. Bei starken oder ungewöhnlichen Beschwerden lass dich ärztlich beraten.",
+      "maxZeichen": 200
+    }
   },
   "anbieter": {
     "terminportal": {

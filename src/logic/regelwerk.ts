@@ -65,7 +65,7 @@ export interface Regelwerk {
   texte: Record<
     'dosisSatz' | 'kennzeichnung' | 'keineBeratung' | 'prototyp' | 'aufKurs' | 'allesGut' | 'extern' | 'beispielanbieter' | 'anbieterWahl',
     string
-  > & { dosiserhoehung: TextMitQuelle }
+  > & { dosiserhoehung: TextMitQuelle; sonstiges: { titel: string; hinweis: string; maxZeichen: number } }
 }
 
 export const regelwerk = json as unknown as Regelwerk

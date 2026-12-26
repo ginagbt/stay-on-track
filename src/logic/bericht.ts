@@ -23,6 +23,7 @@ export function berichtInhalt(daten: AppDaten, stichtag: Datum = heute()) {
         }),
         ...(Object.keys(e.beschwerden).length === 0 ? ['Keine Beschwerden'] : []),
         ...regelwerk.warnzeichen.filter((w) => e.warnzeichen[w.id]).map((w) => `Mit Ja beantwortet: ${w.frage}`),
+        ...(e.sonstiges ? [`Sonstiges: ${e.sonstiges}`] : []),
       ],
     })),
     hinweis: 'Die Stufen beruhen auf eigenen Angaben. Sie sind keine Diagnose und keine Empfehlung zur Dosis.',

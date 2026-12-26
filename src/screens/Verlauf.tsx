@@ -101,6 +101,7 @@ export function Verlauf({ daten, sichern }: { daten: AppDaten; sichern: (d: AppD
                   )
                 })}
                 {Object.keys(eintrag!.beschwerden).length === 0 && <span>Keine Beschwerden</span>}
+                {eintrag!.sonstiges && <span>Sonstiges: {eintrag!.sonstiges}</span>}
                 <span className="nur-vorlesen">Ergebnis ansehen</span>
               </a>
               <button type="button" className="icon-knopf" aria-haspopup="dialog" aria-label={`Menü zum Eintrag vom ${formatDatum(datum)}`} onClick={() => setMenue(eintrag!)}>

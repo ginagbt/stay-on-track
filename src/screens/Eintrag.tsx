@@ -1,10 +1,10 @@
-import { Check } from 'lucide-react'
+import { Check, Info } from 'lucide-react'
 import { useState } from 'react'
 import { gehe } from '../App'
 import { Ablauf, Antworten, useSchritte } from '../components/Ablauf'
 import { Aufklappen, BESCHWERDE_ICONS, Titel } from '../components/Bausteine'
 import { Rueckfrage } from '../components/Rueckfrage'
-import { neuerEintrag } from '../logic/eintrag'
+import { mitSonstiges, neuerEintrag } from '../logic/eintrag'
 import { beschwerdeName, regelQuelle, regelwerk } from '../logic/regelwerk'
 import type { AppDaten, BeschwerdeId, Beschwerden, Bewertung, Warnzeichen, WarnzeichenId } from '../logic/typen'
 
@@ -13,18 +13,20 @@ const FRAGEN: { feld: keyof Bewertung; frage: (name: string) => string }[] = [
   { feld: 'schwere', frage: () => 'Wie stark war es im schlimmsten Moment?' },
   { feld: 'beeintraechtigung', frage: () => 'Wie sehr hat dich das im Alltag beeinträchtigt?' },
 ]
+const SONSTIGES = regelwerk.texte.sonstiges
 const JA_NEIN = [
   { wert: true, text: 'Ja' },
   { wert: false, text: 'Nein' },
 ]
 
-type Schritt = { art: 'auswahl' } | { art: 'skala'; id: BeschwerdeId; frage: (typeof FRAGEN)[number] } | { art: 'warnzeichen'; id: WarnzeichenId; frage: string }
+type Schritt = { art: 'auswahl' } | { art: 'sonstiges' } | { art: 'skala'; id: BeschwerdeId; frage: (typeof FRAGEN)[number] } | { art: 'warnzeichen'; id: WarnzeichenId; frage: string }
 
 export function EintragScreen({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDaten) => boolean }) {
   const { nummer, rueckwaerts, weiter, zurueck, antworte } = useSchritte()
   const [gewaehlt, setGewaehlt] = useState<BeschwerdeId[]>([])
   const [werte, setWerte] = useState<Partial<Record<BeschwerdeId, Partial<Bewertung>>>>({})
   const [warn, setWarn] = useState<Partial<Warnzeichen>>({})
+  const [notiz, setNotiz] = useState('')
   const [verwerfen, setVerwerfen] = useState(false)
 
   // Feste Reihenfolge wie im Regelwerk, egal in welcher Reihenfolge angetippt wurde
@@ -32,6 +34,7 @@ export function EintragScreen({ daten, sichern }: { daten: AppDaten; sichern: (d
   const schritte: Schritt[] = [
     { art: 'auswahl' },
     ...ids.flatMap((id) => FRAGEN.map((frage) => ({ art: 'skala' as const, id, frage }))),
+    { art: 'sonstiges' },
     ...regelwerk.warnzeichen.map((w) => ({ art: 'warnzeichen' as const, ...w })),
   ]
   const schritt = schritte[nummer]
@@ -41,7 +44,7 @@ export function EintragScreen({ daten, sichern }: { daten: AppDaten; sichern: (d
 
   const speichern = () => {
     const beschwerden = Object.fromEntries(ids.map((id) => [id, werte[id]])) as Beschwerden
-    const eintrag = neuerEintrag(daten, beschwerden, warn as Warnzeichen)
+    const eintrag = mitSonstiges(neuerEintrag(daten, beschwerden, warn as Warnzeichen), notiz)
     if (sichern({ ...daten, eintraege: [...daten.eintraege, eintrag] })) gehe(`ergebnis/${eintrag.id}`, true)
   }
 
@@ -99,6 +102,34 @@ export function EintragScreen({ daten, sichern }: { daten: AppDaten; sichern: (d
               wert={werte[schritt.id]?.[schritt.frage.feld]}
               waehle={(wert) => antworte(() => setWerte({ ...werte, [schritt.id]: { ...werte[schritt.id], [schritt.frage.feld]: wert } }))}
             />
+          </>
+        )}
+
+        {schritt.art === 'sonstiges' && (
+          <>
+            <Titel>{SONSTIGES.titel}</Titel>
+            <p className="neben" id="sonstiges-laenge">
+              Freiwillig, höchstens {SONSTIGES.maxZeichen} Zeichen
+            </p>
+            <div className="feld">
+              <textarea
+                rows={4}
+                maxLength={SONSTIGES.maxZeichen}
+                aria-label={SONSTIGES.titel}
+                aria-describedby="sonstiges-laenge sonstiges-hinweis"
+                value={notiz}
+                onChange={(e) => setNotiz(e.target.value)}
+              />
+            </div>
+            <p className="hinweis" id="sonstiges-hinweis">
+              <Info aria-hidden="true" />
+              {SONSTIGES.hinweis}
+            </p>
+            <div className="fuss">
+              <button type="button" className="haupt" onClick={weiter}>
+                Weiter
+              </button>
+            </div>
           </>
         )}
 

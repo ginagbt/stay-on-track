@@ -1,5 +1,6 @@
 import { heute, tageZwischen } from './datum'
 import { einordnen } from './einordnung'
+import { regelwerk } from './regelwerk'
 import type { AppDaten, Beschwerden, Eintrag, Warnzeichen } from './typen'
 
 /** Baut aus den Antworten einen fertigen Eintrag mit Stufe */
@@ -10,6 +11,12 @@ export function neuerEintrag(daten: AppDaten, beschwerden: Beschwerden, warnzeic
   const vorherige = daten.eintraege.at(-1)?.beschwerden
   const { stufe, regel } = einordnen({ beschwerden, warnzeichen, tageSeitErhoehung, vorherige })
   return { id: String(jetzt.getTime()), datum, beschwerden, warnzeichen, dosis, tageSeitErhoehung, stufe, regel: regel?.id ?? null }
+}
+
+/** Hängt die freie Notiz an den fertigen Eintrag. Die Stufe steht da schon fest. */
+export function mitSonstiges(eintrag: Eintrag, notiz: string): Eintrag {
+  const sonstiges = notiz.replace(/\s+/g, ' ').trim().slice(0, regelwerk.texte.sonstiges.maxZeichen)
+  return sonstiges ? { ...eintrag, sonstiges } : eintrag
 }
 
 /** Merkt sich am Eintrag, dass die Beschwerden ärztlich abgeklärt sind. Stufe und Regel bleiben unverändert. */
