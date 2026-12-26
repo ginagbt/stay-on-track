@@ -1,3 +1,8 @@
+import { regelwerk } from './regelwerk'
+import type { Buchungswahl, Einstellungen } from './typen'
+
+export type Buchungsart = 'terminportal' | 'videosprechstunde'
+
 /** Ergänzt https:// und lässt nur echte Web-Adressen zu. null = ungültig */
 export function pruefeLink(eingabe: string): string | null {
   const text = eingabe.trim()
@@ -28,3 +33,13 @@ export function pruefeTelefon(eingabe: string): string | null {
 }
 
 export const telLink = (nummer: string) => `tel:${nummer.replace('(0)', '').replace(/[^\d+]/g, '')}`
+
+/** Ältere Daten kennen die Auswahl noch nicht: Ein hinterlegter Link gilt dann als eigener Link */
+export const buchungswahl = (e: Einstellungen, art: Buchungsart): Buchungswahl => e[`${art}Wahl`] ?? (e[art] ? 'eigen' : 'anbieter')
+
+/** Wohin der Buchungsknopf führt. null = kein Knopf */
+export function buchungsweg(e: Einstellungen, art: Buchungsart): { url: string; eigen: boolean } | null {
+  const wahl = buchungswahl(e, art)
+  if (wahl === 'aus' || (wahl === 'eigen' && !e[art])) return null
+  return wahl === 'eigen' ? { url: e[art], eigen: true } : { url: regelwerk.anbieter[art].url, eigen: false }
+}

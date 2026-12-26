@@ -1,14 +1,14 @@
 import { CalendarPlus, Info, Trash2 } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { gehe } from '../App'
 import { AppSymbol, Auswahl, Titel } from '../components/Bausteine'
-import { heute, tageZwischen, WOCHENTAGE } from '../logic/datum'
+import { heute, WOCHENTAGE } from '../logic/datum'
 import { dateiSpeichern } from '../logic/datei'
 import { kalenderdatei } from '../logic/kalender'
-import { pruefeLink, pruefeTelefon } from '../logic/kontakt'
+import { buchungswahl, pruefeLink, pruefeTelefon, type Buchungsart } from '../logic/kontakt'
 import { formatMg, regelwerk, wirkstoffVon } from '../logic/regelwerk'
 import { gibtUnlesbareDaten } from '../logic/speicher'
-import type { AppDaten, Darstellung, WirkstoffId } from '../logic/typen'
+import type { AppDaten, Buchungswahl, Darstellung, WirkstoffId } from '../logic/typen'
 
 const DARSTELLUNGEN: { wert: Darstellung; text: string }[] = [
   { wert: 'auto', text: 'Wie Handy' },
@@ -20,9 +20,37 @@ interface Props {
   daten: AppDaten | null
   sichern: (daten: AppDaten) => boolean
   loeschen?: () => void
+  /** Springt direkt zum Feld für die Praxisnummer */
+  zumTelefon?: boolean
 }
 
-export function Einrichtung({ daten, sichern, loeschen }: Props) {
+function Buchung(props: { art: Buchungsart; frage: string; wahl: Buchungswahl; setWahl: (w: Buchungswahl) => void; link: string; setLink: (l: string) => void }) {
+  const { art, wahl } = props
+  return (
+    <>
+      <Auswahl
+        frage={props.frage}
+        name={art}
+        optionen={[
+          { wert: 'anbieter', text: regelwerk.anbieter[art].name },
+          { wert: 'eigen', text: 'Eigenen Link eingeben' },
+          { wert: 'aus', text: 'Nicht anzeigen' },
+        ]}
+        wert={wahl}
+        onChange={props.setWahl}
+      />
+      {wahl === 'anbieter' && <p className="neben">{regelwerk.texte.anbieterWahl}</p>}
+      {wahl === 'eigen' && (
+        <label className="feld">
+          Link deiner Praxis ({props.frage})
+          <input type="url" value={props.link} onChange={(x) => props.setLink(x.target.value)} />
+        </label>
+      )}
+    </>
+  )
+}
+
+export function Einrichtung({ daten, sichern, loeschen, zumTelefon }: Props) {
   const dosis = daten?.dosen.at(-1)
   const vorigeDosis = daten?.dosen.at(-2)
   const e = daten?.einstellungen
@@ -33,27 +61,34 @@ export function Einrichtung({ daten, sichern, loeschen }: Props) {
   const [telefon, setTelefon] = useState(e?.praxisTelefon ?? '')
   const [portal, setPortal] = useState(e?.terminportal ?? '')
   const [video, setVideo] = useState(e?.videosprechstunde ?? '')
+  const [portalWahl, setPortalWahl] = useState<Buchungswahl>(e ? buchungswahl(e, 'terminportal') : 'anbieter')
+  const [videoWahl, setVideoWahl] = useState<Buchungswahl>(e ? buchungswahl(e, 'videosprechstunde') : 'anbieter')
   const [tag, setTag] = useState(e?.erinnerungTag ?? 0)
   const [zeit, setZeit] = useState(e?.erinnerungZeit ?? '18:00')
   const [kalender, setKalender] = useState(false)
   const [meldung, setMeldung] = useState<{ fehler: boolean; text: string } | null>(null)
 
-  const tage = datum ? tageZwischen(datum, heute()) : -1
-  const kurzNachErhoehung = !daten && tage >= 0 && tage <= 28
+  const telefonFeld = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    if (!zumTelefon) return
+    telefonFeld.current?.scrollIntoView({ block: 'center' })
+    telefonFeld.current?.focus({ preventScroll: true })
+  }, [zumTelefon])
 
   const absenden = (ereignis: FormEvent) => {
     ereignis.preventDefault()
     const fehler = (text: string) => setMeldung({ fehler: true, text })
     const praxisTelefon = pruefeTelefon(telefon)
-    const terminportal = pruefeLink(portal)
-    const videosprechstunde = pruefeLink(video)
+    // Ein Link zählt nur, wenn er auch ausgewählt ist
+    const terminportal = portalWahl === 'eigen' ? pruefeLink(portal) || null : (pruefeLink(portal) ?? '')
+    const videosprechstunde = videoWahl === 'eigen' ? pruefeLink(video) || null : (pruefeLink(video) ?? '')
     if (!wirkstoff) return fehler('Bitte wähle deinen Wirkstoff aus.')
     if (mg === undefined) return fehler('Bitte wähle deine Dosisstufe aus.')
     if (!datum) return fehler('Bitte gib das Datum deiner letzten Dosiserhöhung an.')
     if (datum > heute()) return fehler('Bitte gib ein Datum an, das nicht in der Zukunft liegt.')
     if (vorigeDosis && datum <= vorigeDosis.datum) return fehler('Das Datum muss nach der vorherigen Dosiserhöhung liegen.')
     if (praxisTelefon === null) return fehler('Bitte schau noch einmal auf die Telefonnummer.')
-    if (terminportal === null) return fehler('Bitte schau noch einmal auf den Link zum Terminportal.')
+    if (terminportal === null) return fehler('Bitte schau noch einmal auf den Link zur Terminbuchung.')
     if (videosprechstunde === null) return fehler('Bitte schau noch einmal auf den Link zur Videosprechstunde.')
     const gespeichert = sichern({
       schema: 1,
@@ -63,6 +98,8 @@ export function Einrichtung({ daten, sichern, loeschen }: Props) {
         praxisTelefon,
         terminportal,
         videosprechstunde,
+        terminportalWahl: portalWahl,
+        videosprechstundeWahl: videoWahl,
         erinnerungTag: tag,
         erinnerungZeit: zeit || '18:00',
       },
@@ -129,24 +166,17 @@ export function Einrichtung({ daten, sichern, loeschen }: Props) {
             <span className="neben">Noch keine Erhöhung? Dann der Beginn deiner Therapie.</span>
             <input type="date" value={datum} max={heute()} onChange={(x) => setDatum(x.target.value)} />
           </label>
-          {kurzNachErhoehung && <p className="hinweis">{regelwerk.texte.dosiserhoehung}</p>}
+          {!daten && datum && <p className="hinweis">{regelwerk.texte.dosiserhoehung}</p>}
         </section>
 
         <section className="karte">
           <h2>Deine Praxis (freiwillig)</h2>
           <label className="feld">
             Telefonnummer
-            <input type="tel" value={telefon} onChange={(x) => setTelefon(x.target.value)} />
+            <input ref={telefonFeld} type="tel" value={telefon} onChange={(x) => setTelefon(x.target.value)} />
           </label>
-          <label className="feld">
-            Link zum Terminportal
-            <span className="neben">Zum Beispiel Doctolib: Such dort deine Praxis, kopier die Adresse der Seite und füg sie hier ein.</span>
-            <input type="url" value={portal} onChange={(x) => setPortal(x.target.value)} />
-          </label>
-          <label className="feld">
-            Link zur Videosprechstunde
-            <input type="url" value={video} onChange={(x) => setVideo(x.target.value)} />
-          </label>
+          <Buchung art="terminportal" frage="Terminbuchung" wahl={portalWahl} setWahl={setPortalWahl} link={portal} setLink={setPortal} />
+          <Buchung art="videosprechstunde" frage="Videosprechstunde" wahl={videoWahl} setWahl={setVideoWahl} link={video} setLink={setVideo} />
         </section>
 
         <section className="karte">

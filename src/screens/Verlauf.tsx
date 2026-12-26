@@ -2,7 +2,7 @@ import { StufenAbzeichen, Titel } from '../components/Bausteine'
 import { dosisAm, Strecke } from '../components/Strecke'
 import { Verlaufsbild } from '../components/Verlaufsbild'
 import { formatDatum, tageZwischen } from '../logic/datum'
-import { beschwerdeName, formatMg, regelwerk, wirkstoffVon } from '../logic/regelwerk'
+import { formatMg, regelwerk, wirkstoffVon } from '../logic/regelwerk'
 import type { AppDaten, Dosis, Eintrag } from '../logic/typen'
 
 export function Verlauf({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDaten) => boolean }) {
@@ -76,12 +76,17 @@ export function Verlauf({ daten, sichern }: { daten: AppDaten; sichern: (d: AppD
                 {woche(datum) > 0 && `, Therapiewoche ${woche(datum)}`}
               </p>
               <StufenAbzeichen stufe={eintrag!.stufe} />
-              <p>
-                {regelwerk.beschwerden
-                  .filter((b) => eintrag!.beschwerden[b.id])
-                  .map((b) => `${beschwerdeName(b.id)}: ${regelwerk.skalen.schwere[eintrag!.beschwerden[b.id]!.schwere]}`)
-                  .join(', ') || 'Keine Beschwerden'}
-              </p>
+              {regelwerk.beschwerden.map((b) => {
+                const w = eintrag!.beschwerden[b.id]
+                return (
+                  w && (
+                    <p key={b.id}>
+                      {b.name}: Schwere {regelwerk.skalen.schwere[w.schwere]}, Häufigkeit {regelwerk.skalen.haeufigkeit[w.haeufigkeit]}
+                    </p>
+                  )
+                )
+              })}
+              {Object.keys(eintrag!.beschwerden).length === 0 && <p>Keine Beschwerden</p>}
               <div className="aktionen">
                 <a href={`#/ergebnis/${eintrag!.id}`}>Ergebnis ansehen</a>
                 <button type="button" className="textknopf" onClick={() => loesche(eintrag!)}>

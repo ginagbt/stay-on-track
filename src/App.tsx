@@ -95,7 +95,7 @@ export function App() {
       case 'bericht':
         return <Bericht daten={daten} />
       case 'einstellungen':
-        return <Einrichtung daten={daten} sichern={sichern} loeschen={loeschen} />
+        return <Einrichtung daten={daten} sichern={sichern} loeschen={loeschen} zumTelefon={id === 'telefon'} />
       default:
         return <Heute daten={daten} sichern={sichern} />
     }

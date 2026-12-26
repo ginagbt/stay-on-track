@@ -1,12 +1,11 @@
-import { CalendarDays, Check, ChevronRight, ClipboardList, ClipboardPlus, Lightbulb, Phone, Smile, TrendingUp, Undo2 } from 'lucide-react'
+import { CalendarDays, Check, ChevronRight, ClipboardList, ClipboardPlus, Lightbulb, Smile, TrendingUp, Undo2 } from 'lucide-react'
 import { useState } from 'react'
-import { AnbieterHinweis, AnbieterKnopf } from '../components/Anbieter'
+import { AnbieterHinweis } from '../components/Anbieter'
 import { AppSymbol, Aufklappen, StufenAbzeichen, Titel } from '../components/Bausteine'
 import { KontaktWeg } from '../components/KontaktWeg'
 import { Strecke } from '../components/Strecke'
 import { formatTag, heute, naechsteEingabe, tageZwischen, wochennummer } from '../logic/datum'
 import { neuerEintrag } from '../logic/eintrag'
-import { telLink } from '../logic/kontakt'
 import { formatMg, regelwerk, wirkstoffVon } from '../logic/regelwerk'
 import type { AppDaten } from '../logic/typen'
 
@@ -20,7 +19,6 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
   const faellig = naechste <= stichtag
   // Bei Stufe 2 und 3 wäre "Du bist auf Kurs" irreführend
   const aufKurs = !letzter || letzter.stufe === 1
-  // Bei Stufe 3 zählt nur die sofortige Abklärung, also weder Tipps noch Online-Buchung
   const warnzeichen = letzter?.stufe === 3
   const tipps = regelwerk.hinweise.allgemein
   const tipp = tipps.texte[wochennummer(stichtag) % tipps.texte.length]
@@ -111,23 +109,20 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
         Beschwerden eintragen
       </a>
 
-      {warnzeichen && (
-        <section className="termine">
-          <h2>{regelwerk.stufen[3].text}</h2>
-          <p>In deinem letzten Eintrag hast du ein Warnzeichen angegeben. Ruf bitte direkt an, statt online einen Termin zu suchen.</p>
-          {regelwerk.stufen[3].kontakte.map((k) => (
-            <KontaktWeg key={k} art={k} e={einstellungen} stufe={3} />
-          ))}
-        </section>
-      )}
-      {!warnzeichen && (
-        <section className="termine">
-          <h2>Mit einer Ärztin oder einem Arzt sprechen</h2>
-          <AnbieterKnopf art="terminportal" eigenerLink={einstellungen.terminportal} />
-          <AnbieterKnopf art="videosprechstunde" eigenerLink={einstellungen.videosprechstunde} />
-          <AnbieterHinweis />
-        </section>
-      )}
+      {/* Bei Stufe 3 zählt nur die sofortige Abklärung, deshalb dann ohne Online-Buchung */}
+      <section className="karte termine">
+        <h2>{warnzeichen ? regelwerk.stufen[3].text : 'Meine Praxis'}</h2>
+        {warnzeichen ? (
+          regelwerk.stufen[3].kontakte.map((k) => <KontaktWeg key={k} art={k} e={einstellungen} stufe={3} />)
+        ) : (
+          <>
+            <KontaktWeg art="praxis" e={einstellungen} stufe={1} />
+            <KontaktWeg art="terminportal" e={einstellungen} stufe={1} />
+            <KontaktWeg art="videosprechstunde" e={einstellungen} stufe={1} />
+            <AnbieterHinweis e={einstellungen} />
+          </>
+        )}
+      </section>
 
       {!warnzeichen && (
         <section className="karte tipp">
@@ -144,16 +139,11 @@ export function Heute({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
         </section>
       )}
 
-      <div className="kacheln">
-        <a className="karte" href={einstellungen.praxisTelefon ? telLink(einstellungen.praxisTelefon) : '#/einstellungen'}>
-          <Phone aria-hidden="true" />
-          Meine Praxis
-        </a>
-        <a className="karte" href={letzter ? `#/ergebnis/${letzter.id}` : '#/verlauf'}>
-          <ClipboardList aria-hidden="true" />
-          Letzter Eintrag
-        </a>
-      </div>
+      <a className="karte zeile letzter" href={letzter ? `#/ergebnis/${letzter.id}` : '#/verlauf'}>
+        <ClipboardList aria-hidden="true" />
+        <span>Letzter Eintrag</span>
+        <ChevronRight className="pfeil" aria-hidden="true" />
+      </a>
     </>
   )
 }

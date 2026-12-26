@@ -34,6 +34,9 @@ export interface Eintrag {
   regel: string | null
 }
 
+/** Beispielanbieter, eigener Link oder gar kein Knopf */
+export type Buchungswahl = 'anbieter' | 'eigen' | 'aus'
+
 export type Darstellung = 'auto' | 'hell' | 'dunkel'
 
 export interface Einstellungen {
@@ -42,6 +45,9 @@ export interface Einstellungen {
   praxisTelefon: string
   terminportal: string
   videosprechstunde: string
+  /** Fehlt bei älteren Daten, siehe buchungswahl() */
+  terminportalWahl?: Buchungswahl
+  videosprechstundeWahl?: Buchungswahl
   /** 0 = Sonntag ... 6 = Samstag */
   erinnerungTag: number
   erinnerungZeit: string

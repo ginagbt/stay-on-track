@@ -16,13 +16,14 @@ export function KontaktWeg({ art, e, stufe }: { art: Kontakt; e: Einstellungen; 
           </span>
         </a>
       ) : (
-        <p>
-          Ruf deine eigene Praxis an. <a href="#/einstellungen">Telefonnummer hinterlegen</a>
-        </p>
+        <a className="knopf" href="#/einstellungen/telefon">
+          <Phone aria-hidden="true" />
+          Praxisnummer hinterlegen
+        </a>
       )
     case 'terminportal':
     case 'videosprechstunde':
-      return <AnbieterKnopf art={art} eigenerLink={e[art]} />
+      return <AnbieterKnopf art={art} e={e} />
     case 'bericht':
       return (
         <a className="knopf" href="#/bericht">

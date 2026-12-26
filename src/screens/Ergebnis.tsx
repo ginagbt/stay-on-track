@@ -8,25 +8,27 @@ import type { Einstellungen, Eintrag } from '../logic/typen'
 
 const hinweisName = (id: EinzelHinweis['id']) => (id === 'allgemein' ? 'Allgemein' : beschwerdeName(id))
 
-function HinweisListe({ hinweise }: { hinweise: EinzelHinweis[] }) {
-  return (
-    <ul className="hinweise">
-      {hinweise.map((h) => {
-        const Icon = BESCHWERDE_ICONS[h.id]
-        return (
-          <li key={h.id + h.text}>
-            <span className="icon-kreis">
-              <Icon aria-hidden="true" />
-            </span>
-            <p>
-              <span className="neben">{hinweisName(h.id)}</span>
-              {h.text}
-            </p>
-          </li>
-        )
-      })}
-    </ul>
-  )
+/** Gruppiert nach Beschwerde, allgemeine Hinweise stehen getrennt am Ende */
+function HinweisGruppen({ hinweise }: { hinweise: EinzelHinweis[] }) {
+  const reihenfolge = [...regelwerk.beschwerden.map((b) => b.id), 'allgemein' as const]
+  return reihenfolge.filter((id) => hinweise.some((h) => h.id === id)).map((id) => {
+    const Icon = BESCHWERDE_ICONS[id]
+    return (
+      <div key={id} className="hinweise">
+        <h3>
+          <Icon aria-hidden="true" />
+          {id === 'allgemein' ? 'Allgemein' : `Bei ${beschwerdeName(id)}`}
+        </h3>
+        <ul>
+          {hinweise
+            .filter((h) => h.id === id)
+            .map((h) => (
+              <li key={h.text}>{h.text}</li>
+            ))}
+        </ul>
+      </div>
+    )
+  })
 }
 
 export function Ergebnis({ eintrag, einstellungen }: { eintrag: Eintrag; einstellungen: Einstellungen }) {
@@ -52,10 +54,10 @@ export function Ergebnis({ eintrag, einstellungen }: { eintrag: Eintrag; einstel
       {erste.length > 0 && (
         <section className="karte">
           <h2>Das kannst du selbst tun</h2>
-          <HinweisListe hinweise={erste} />
+          <HinweisGruppen hinweise={erste} />
           {weitere.length > 0 && (
             <Aufklappen titel="Weitere Hinweise">
-              <HinweisListe hinweise={weitere} />
+              <HinweisGruppen hinweise={weitere} />
             </Aufklappen>
           )}
           <p className="neben">{regelwerk.texte.kennzeichnung}.</p>
@@ -76,7 +78,7 @@ export function Ergebnis({ eintrag, einstellungen }: { eintrag: Eintrag; einstel
         {text.kontakte.map((k) => (
           <KontaktWeg key={k} art={k} e={einstellungen} stufe={stufe} />
         ))}
-        {text.kontakte.includes('terminportal') && <AnbieterHinweis />}
+        {text.kontakte.includes('terminportal') && <AnbieterHinweis e={einstellungen} />}
       </section>
 
       <p className="hinweis">{regelwerk.texte.dosisSatz}</p>

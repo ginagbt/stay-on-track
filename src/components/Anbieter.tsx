@@ -1,25 +1,29 @@
 import { CalendarDays, ExternalLink, Video } from 'lucide-react'
-import { gehoertZu } from '../logic/kontakt'
+import { buchungsweg, gehoertZu, type Buchungsart } from '../logic/kontakt'
 import { regelwerk } from '../logic/regelwerk'
+import type { Einstellungen } from '../logic/typen'
 
-/** Der eigene Link der Praxis hat Vorrang. Ohne ihn führt der Knopf zum Beispielanbieter. */
-export function AnbieterKnopf({ art, eigenerLink }: { art: 'terminportal' | 'videosprechstunde'; eigenerLink: string }) {
+const ICONS = { terminportal: CalendarDays, videosprechstunde: Video }
+
+/** Nur ein Link: Erst beim Antippen öffnet sich die fremde Seite im Browser. */
+export function AnbieterKnopf({ art, e }: { art: Buchungsart; e: Einstellungen }) {
+  const weg = buchungsweg(e, art)
+  if (!weg) return null
   const anbieter = regelwerk.anbieter[art]
-  const extern = { href: eigenerLink || anbieter.url, target: '_blank', rel: 'noopener noreferrer' }
-  if (eigenerLink && !gehoertZu(eigenerLink, anbieter.domain)) {
-    const Icon = art === 'terminportal' ? CalendarDays : Video
+  const extern = { href: weg.url, target: '_blank', rel: 'noopener noreferrer' }
+  const Icon = ICONS[art]
+  if (weg.eigen && !gehoertZu(weg.url, anbieter.domain))
     return (
       <a className="knopf" {...extern}>
         <Icon aria-hidden="true" />
         {art === 'terminportal' ? 'Terminportal öffnen' : 'Videosprechstunde öffnen'}
       </a>
     )
-  }
   return (
     <a className="knopf anbieter" {...extern}>
-      {art === 'terminportal' ? <CalendarDays aria-hidden="true" /> : <Video aria-hidden="true" />}
+      <Icon aria-hidden="true" />
       <span>
-        {eigenerLink ? anbieter.textEigen : anbieter.textSuche}
+        {weg.eigen ? anbieter.textEigen : anbieter.textSuche}
         <small>{anbieter.name}</small>
       </span>
       <ExternalLink className="extern" aria-hidden="true" />
@@ -27,10 +31,12 @@ export function AnbieterKnopf({ art, eigenerLink }: { art: 'terminportal' | 'vid
   )
 }
 
-export function AnbieterHinweis() {
+export function AnbieterHinweis({ e }: { e: Einstellungen }) {
+  const wege = [buchungsweg(e, 'terminportal'), buchungsweg(e, 'videosprechstunde')].filter((w) => w !== null)
+  if (wege.length === 0) return null
   return (
     <p className="neben">
-      {regelwerk.texte.extern} {regelwerk.texte.beispielanbieter}
+      {regelwerk.texte.extern} {wege.some((w) => !w.eigen) && regelwerk.texte.beispielanbieter}
     </p>
   )
 }

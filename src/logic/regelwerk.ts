@@ -52,7 +52,7 @@ export interface Regelwerk {
   hinweise: Record<'allgemein' | BeschwerdeId, Hinweisgruppe>
   anbieter: Record<'terminportal' | 'videosprechstunde', Anbieter>
   texte: Record<
-    'dosisSatz' | 'dosiserhoehung' | 'kennzeichnung' | 'keineBeratung' | 'prototyp' | 'aufKurs' | 'allesGut' | 'extern' | 'beispielanbieter',
+    'dosisSatz' | 'dosiserhoehung' | 'kennzeichnung' | 'keineBeratung' | 'prototyp' | 'aufKurs' | 'allesGut' | 'extern' | 'beispielanbieter' | 'anbieterWahl',
     string
   >
 }
