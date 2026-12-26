@@ -10,7 +10,7 @@ const w = (haeufigkeit: string, schwere: string, beeintraechtigung: string): Bew
 })
 
 type Ereignis = { vorTagen: number; stunde?: number; abgeklaert?: boolean; fall?: string } & (
-  | { dosis: [WirkstoffId, number] }
+  | { mg: number }
   | { beschwerden: Beschwerden; warn?: Partial<Warnzeichen> }
 )
 
@@ -18,33 +18,49 @@ const leicht = w('selten', 'leicht', 'ein wenig')
 const maessig = w('gelegentlich', 'mäßig', 'ein wenig')
 const schwer = w('häufig', 'schwer', 'ein wenig')
 
-/** Frei erfunden, nur zum Vorführen. Die Einträge mit "fall" entsprechen den Fallbeispielen aus den Tests. */
-const EREIGNISSE: Ereignis[] = [
-  { vorTagen: 185, dosis: ['tirzepatid', 2.5] },
-  { vorTagen: 178, beschwerden: { uebelkeit: leicht } },
-  { vorTagen: 164, beschwerden: {} },
-  { vorTagen: 157, dosis: ['tirzepatid', 5] },
-  { vorTagen: 152, beschwerden: { uebelkeit: maessig }, fall: 'F1' },
-  { vorTagen: 138, beschwerden: { uebelkeit: leicht } },
-  { vorTagen: 129, dosis: ['tirzepatid', 7.5] },
-  { vorTagen: 119, beschwerden: { bauchschmerzen: schwer }, warn: { W2: true }, abgeklaert: true, fall: 'F4' },
-  { vorTagen: 108, beschwerden: { durchfall: leicht } },
-  { vorTagen: 101, dosis: ['semaglutid', 0.25] },
-  { vorTagen: 94, beschwerden: { uebelkeit: leicht } },
-  { vorTagen: 80, beschwerden: {} },
-  { vorTagen: 73, dosis: ['semaglutid', 0.5] },
-  { vorTagen: 63, beschwerden: { erbrechen: schwer }, fall: 'F3a' },
-  { vorTagen: 63, stunde: 20, beschwerden: { erbrechen: schwer }, warn: { W1: true }, abgeklaert: true, fall: 'F3b' },
-  { vorTagen: 52, beschwerden: { erbrechen: leicht } },
-  { vorTagen: 45, dosis: ['semaglutid', 1] },
-  { vorTagen: 38, beschwerden: {} },
-  { vorTagen: 24, beschwerden: { uebelkeit: leicht } },
-  { vorTagen: 10, beschwerden: {} },
-  { vorTagen: 3, beschwerden: { verstopfung: maessig }, fall: 'F2' },
-]
+/**
+ * Frei erfunden, nur zum Vorführen. Je Wirkstoff ein eigener Verlauf mit einer Stufe mehr alle 28 Tage.
+ * Die Einträge mit "fall" entsprechen den Fallbeispielen aus den Tests.
+ */
+const EREIGNISSE: Record<WirkstoffId, Ereignis[]> = {
+  tirzepatid: [
+    { vorTagen: 84, mg: 2.5 },
+    { vorTagen: 77, beschwerden: { uebelkeit: leicht } },
+    { vorTagen: 70, beschwerden: { uebelkeit: leicht } },
+    { vorTagen: 63, beschwerden: {} },
+    { vorTagen: 56, mg: 5 },
+    { vorTagen: 51, beschwerden: { uebelkeit: maessig }, fall: 'F1' },
+    { vorTagen: 44, beschwerden: { uebelkeit: leicht } },
+    { vorTagen: 37, beschwerden: {} },
+    { vorTagen: 30, beschwerden: {} },
+    { vorTagen: 28, mg: 7.5 },
+    { vorTagen: 23, beschwerden: { uebelkeit: leicht } },
+    { vorTagen: 18, beschwerden: { bauchschmerzen: schwer }, warn: { W2: true }, abgeklaert: true, fall: 'F4' },
+    { vorTagen: 11, beschwerden: { bauchschmerzen: leicht } },
+    { vorTagen: 4, beschwerden: {} },
+  ],
+  semaglutid: [
+    { vorTagen: 101, mg: 0.25 },
+    { vorTagen: 94, beschwerden: { uebelkeit: leicht } },
+    { vorTagen: 87, beschwerden: { uebelkeit: leicht } },
+    { vorTagen: 80, beschwerden: {} },
+    { vorTagen: 73, mg: 0.5 },
+    { vorTagen: 63, beschwerden: { erbrechen: schwer }, fall: 'F3a' },
+    { vorTagen: 63, stunde: 20, beschwerden: { erbrechen: schwer }, warn: { W1: true }, abgeklaert: true, fall: 'F3b' },
+    { vorTagen: 56, beschwerden: { erbrechen: leicht } },
+    { vorTagen: 49, beschwerden: {} },
+    { vorTagen: 45, mg: 1 },
+    { vorTagen: 38, beschwerden: { uebelkeit: leicht } },
+    { vorTagen: 31, beschwerden: {} },
+    { vorTagen: 24, beschwerden: { uebelkeit: leicht } },
+    { vorTagen: 17, beschwerden: {} },
+    { vorTagen: 10, beschwerden: {} },
+    { vorTagen: 3, beschwerden: { verstopfung: maessig }, fall: 'F2' },
+  ],
+}
 
 /** Spielt die Ereignisse der Reihe nach durch. Die Stufen vergibt dabei das Regelwerk, sie sind nicht vorgegeben. */
-export function beispieldaten(jetzt = new Date()): { daten: AppDaten; faelle: Record<string, string> } {
+export function beispieldaten(wirkstoff: WirkstoffId, jetzt = new Date()): { daten: AppDaten; faelle: Record<string, string> } {
   const am = (vorTagen: number, stunde: number) => new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate() - vorTagen, stunde)
   const faelle: Record<string, string> = {}
   let daten: AppDaten = {
@@ -52,8 +68,7 @@ export function beispieldaten(jetzt = new Date()): { daten: AppDaten; faelle: Re
     beispiel: true,
     einstellungen: {
       vorname: 'Alex',
-      // Rufnummer aus dem Bereich, der für Filme und Beispiele frei gehalten wird
-      praxisTelefon: '069 90009 000',
+      praxisTelefon: '',
       terminportal: '',
       videosprechstunde: '',
       erinnerungTag: jetzt.getDay(),
@@ -62,10 +77,10 @@ export function beispieldaten(jetzt = new Date()): { daten: AppDaten; faelle: Re
     dosen: [],
     eintraege: [],
   }
-  for (const e of EREIGNISSE) {
+  for (const e of EREIGNISSE[wirkstoff]) {
     const zeit = am(e.vorTagen, e.stunde ?? 18)
-    if ('dosis' in e) {
-      daten = { ...daten, dosen: [...daten.dosen, { wirkstoff: e.dosis[0], mg: e.dosis[1], datum: heute(zeit) }] }
+    if ('mg' in e) {
+      daten = { ...daten, dosen: [...daten.dosen, { wirkstoff, mg: e.mg, datum: heute(zeit) }] }
       continue
     }
     const eintrag = neuerEintrag(daten, e.beschwerden, { W1: false, W2: false, ...e.warn }, zeit)

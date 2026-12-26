@@ -29,7 +29,7 @@ interface Props {
   daten: AppDaten
   sichern: (daten: AppDaten) => boolean
   loeschen: () => void
-  beispielLaden: () => void
+  beispielLaden: (wirkstoff: WirkstoffId) => void
   beispielEntfernen: () => void
   /** Springt direkt zum Feld für die Praxisnummer */
   zumTelefon?: boolean
@@ -78,7 +78,8 @@ export function Einstellungen({ daten, sichern, loeschen, beispielLaden, beispie
   const [zeit, setZeit] = useState(e.erinnerungZeit)
   const [meldung, setMeldung] = useState<{ fehler: boolean; text: string } | null>(null)
   const [neuerWirkstoff, setNeuerWirkstoff] = useState<WirkstoffId | null>(null)
-  const [frage, setFrage] = useState<'laden' | 'entfernen' | 'loeschen' | null>(null)
+  const [frage, setFrage] = useState<'entfernen' | 'loeschen' | null>(null)
+  const [beispiel, setBeispiel] = useState<WirkstoffId | null>(null)
 
   const telefonFeld = useRef<HTMLInputElement>(null)
   useEffect(() => {
@@ -189,22 +190,18 @@ export function Einstellungen({ daten, sichern, loeschen, beispielLaden, beispie
 
       <section className="karte">
         <h2>Vorführung</h2>
-        {daten.beispiel ? (
-          <>
-            <p>Du siehst gerade Beispieldaten. Sie sind frei erfunden.</p>
-            <button type="button" onClick={() => setFrage('entfernen')}>
-              <Trash2 aria-hidden="true" />
-              Beispieldaten entfernen
-            </button>
-          </>
-        ) : (
-          <>
-            <p>Zeigt die App mit einem erfundenen Verlauf über mehrere Wochen.</p>
-            <button type="button" onClick={() => setFrage('laden')}>
-              <FlaskConical aria-hidden="true" />
-              Beispieldaten laden
-            </button>
-          </>
+        <p>{daten.beispiel ? 'Du siehst gerade Beispieldaten. Sie sind frei erfunden.' : 'Zeigt die App mit einem erfundenen Verlauf über mehrere Wochen.'}</p>
+        {regelwerk.wirkstoffe.map((w) => (
+          <button key={w.id} type="button" onClick={() => setBeispiel(w.id)}>
+            <FlaskConical aria-hidden="true" />
+            Beispiel {w.name}
+          </button>
+        ))}
+        {daten.beispiel && (
+          <button type="button" onClick={() => setFrage('entfernen')}>
+            <Trash2 aria-hidden="true" />
+            Beispieldaten entfernen
+          </button>
         )}
       </section>
 
@@ -253,8 +250,8 @@ export function Einstellungen({ daten, sichern, loeschen, beispielLaden, beispie
           <p>Damit berichtigst du deine aktuelle Angabe. Wähle danach deine Dosis neu aus und tippe auf „Speichern“.</p>
         </Rueckfrage>
       )}
-      {frage === 'laden' && (
-        <Rueckfrage frage="Beispieldaten laden?" ja="Laden" bestaetigt={beispielLaden} schliessen={() => setFrage(null)}>
+      {beispiel && (
+        <Rueckfrage frage={`Beispiel ${wirkstoffVon(beispiel).name} laden?`} ja="Laden" bestaetigt={() => beispielLaden(beispiel)} schliessen={() => setBeispiel(null)}>
           <p>Die App zeigt dann erfundene Daten statt deiner eigenen. Deine Daten kommen zurück, wenn du die Beispieldaten entfernst.</p>
         </Rueckfrage>
       )}

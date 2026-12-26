@@ -5,7 +5,7 @@ import { setzeDarstellung } from './logic/darstellung'
 import { regelwerk } from './logic/regelwerk'
 import { beispieldaten } from './logic/beispiel'
 import { allesLoeschen, eigeneBeiseitelegen, eigeneZurueckholen, laden, rohdaten, speichern } from './logic/speicher'
-import type { AppDaten } from './logic/typen'
+import type { AppDaten, WirkstoffId } from './logic/typen'
 import { Bericht } from './screens/Bericht'
 import { DosisErhoeht } from './screens/DosisErhoeht'
 import { Einrichtung } from './screens/Einrichtung'
@@ -81,13 +81,14 @@ export function App() {
     gehe('heute', true)
   }
 
-  const beispielLaden = () => {
+  const beispielLaden = (wirkstoff: WirkstoffId) => {
     try {
-      eigeneBeiseitelegen(daten!)
+      // Beim Wechsel zwischen den Beispielen liegen die eigenen Daten schon bereit
+      if (!daten!.beispiel) eigeneBeiseitelegen(daten!)
     } catch {
       return alert('Das klappt gerade nicht. Bitte prüfe den freien Speicher.')
     }
-    if (sichern(beispieldaten().daten)) gehe('heute')
+    if (sichern(beispieldaten(wirkstoff).daten)) gehe('heute')
   }
   const beispielEntfernen = () => {
     const eigene = eigeneZurueckholen()

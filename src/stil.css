@@ -295,9 +295,14 @@ legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
 .datenpunkt { fill: var(--primaer); stroke: var(--flaeche); stroke-width: 2; }
 /* Bei sehr großer Schrift stehen die Spalten untereinander */
 .bericht { container-type: inline-size; }
-.bericht table { width: 100%; border-collapse: collapse; font-size: 0.8824rem; }
+.bericht table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.8824rem; }
 .bericht th, .bericht td { text-align: left; vertical-align: top; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--linie); }
-@container (max-width: 15rem) { .bericht thead { display: none; } .bericht tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--linie); } .bericht td { display: block; padding: 0; border: 0; } }
+/* Schmale erste Spalte: Das Datum bleibt in einer Zeile, der Rest gehört den Beschwerden */
+.bericht th:first-child, .bericht td:first-child { width: 6rem; }
+.bericht td { hyphens: manual; }
+.bericht .datum { white-space: nowrap; }
+.bericht td small { display: block; font-size: 0.7647rem; color: var(--neben); }
+@container (max-width: 13rem) { .bericht thead { display: none; } .bericht tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--linie); } .bericht td, .bericht td:first-child { display: block; width: auto; padding: 0; border: 0; } }
 
 nav { position: fixed; inset: auto 0 0; display: flex; justify-content: center; background: var(--flaeche); border-top: 1px solid var(--linie); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 nav a { flex: 1 1 0; max-width: 140px; min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: min(0.7059rem, 3.4vw, 20px); text-decoration: none; color: var(--neben); }

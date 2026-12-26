@@ -7,7 +7,7 @@ import type { AppDaten } from '../logic/typen'
 
 const DATEI_STIL =
   'body{font:16px/1.5 system-ui,sans-serif;max-width:800px;margin:24px auto;padding:0 16px;color:#1c2826}' +
-  'table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid #bcc7c3}'
+  'table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid #bcc7c3}.datum{white-space:nowrap}small{display:block}'
 
 const ladePdf = () => import('../logic/pdf')
 
@@ -99,9 +99,8 @@ export function Bericht({ daten }: { daten: AppDaten }) {
               {inhalt.eintraege.map((e) => (
                 <tr key={e.id}>
                   <td>
-                    {e.datum}
-                    <br />
-                    {e.tag}
+                    <span className="datum">{e.datum}</span>
+                    <small>{e.tag}</small>
                   </td>
                   <td>
                     <strong>{e.stufe}</strong>
