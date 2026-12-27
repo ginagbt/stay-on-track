@@ -13,7 +13,7 @@ import type { AppDaten } from './typen'
 
 const vorher: AppDaten = {
   schema: 1,
-  einstellungen: { vorname: '', praxisTelefon: '', terminportal: '', videosprechstunde: '', erinnerungTag: 0, erinnerungZeit: '18:00' },
+  einstellungen: { vorname: '', praxisName: '', praxisTelefon: '', begleiter: true, terminportal: '', videosprechstunde: '', erinnerungTag: 0, erinnerungZeit: '18:00' },
   dosen: [{ wirkstoff: 'semaglutid', mg: 2.4, datum: '2026-09-01' }],
   eintraege: [],
 }

@@ -25,3 +25,9 @@ it('App und Regelwerk tragen dieselbe Version', () => {
   expect(regelwerk.version).toBe(version)
   expect(html).toContain(`App-Version ${version}, Regelwerk ${version}`)
 })
+it('zeigt Logo, Schalter für den Begleiter (an) und den Praxisnamen über der Nummer', () => {
+  expect(html).toContain('aria-label="Stay on Track"')
+  expect(html).toMatch(/Begleiter anzeigen<\/span><input type="checkbox" role="switch" checked=""/)
+  expect(html.indexOf('Name der Praxis')).toBeGreaterThan(0)
+  expect(html.indexOf('Name der Praxis')).toBeLessThan(html.indexOf('Praxisnummer'))
+})

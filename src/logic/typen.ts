@@ -46,6 +46,8 @@ export type Darstellung = 'auto' | 'hell' | 'dunkel'
 export interface Einstellungen {
   /** Freiwillig */
   vorname?: string
+  /** Freiwillig, fehlt bei älteren Daten */
+  praxisName?: string
   praxisTelefon: string
   terminportal: string
   videosprechstunde: string
@@ -57,6 +59,8 @@ export interface Einstellungen {
   erinnerungZeit: string
   /** Fehlt bei älteren Daten, dann gilt die Einstellung des Handys */
   darstellung?: Darstellung
+  /** Begleitfigur auf dem Startbildschirm. Fehlt bei älteren Daten, dann an */
+  begleiter?: boolean
 }
 
 export interface AppDaten {

@@ -59,6 +59,11 @@ export function berichtPdf(inhalt: BerichtInhalt): jsPDF {
   y += 4
   schrift(10, false, NEBEN)
   absatz(inhalt.erstellt)
+  y += 6
+  schrift(11)
+  absatz(fuerPdf(inhalt.anrede))
+  y += 2
+  absatz(inhalt.einleitung)
 
   ueberschrift('Wirkstoff und Dosisstufen')
   schrift(11)
@@ -99,6 +104,11 @@ export function berichtPdf(inhalt: BerichtInhalt): jsPDF {
   schrift(10)
   platz(umbrechen(inhalt.hinweis, BREITE).length * zeilenhoehe())
   absatz(inhalt.hinweis)
+
+  y += 6
+  schrift(11)
+  platz(inhalt.gruss.length * zeilenhoehe()) // Gruß und Name bleiben zusammen
+  inhalt.gruss.forEach((zeile) => absatz(fuerPdf(zeile)))
 
   const seiten = pdf.getNumberOfPages()
   schrift(9, false, NEBEN)

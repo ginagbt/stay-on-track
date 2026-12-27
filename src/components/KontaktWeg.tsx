@@ -11,7 +11,7 @@ export function KontaktWeg({ art, e, stufe }: { art: Kontakt; e: Einstellungen; 
         <a className={stufe === 1 ? 'knopf' : 'knopf haupt'} href={telLink(e.praxisTelefon)}>
           <Phone aria-hidden="true" />
           <span>
-            Eigene Praxis anrufen
+            {e.praxisName || 'Eigene Praxis'} anrufen
             <small>{e.praxisTelefon}</small>
           </span>
         </a>

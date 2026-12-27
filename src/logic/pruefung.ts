@@ -70,11 +70,13 @@ function pruefeEinstellungen(x: Unbekannt): { einstellungen: Einstellungen; besc
   const wahl = (w: unknown) => ['anbieter', 'eigen', 'aus'].includes(w as string)
   const einstellungen: Einstellungen = {
     vorname: wert('vorname', text, ''),
+    praxisName: wert('praxisName', text, ''),
     praxisTelefon: wert('praxisTelefon', (w) => text(w) && pruefeTelefon(w as string) !== null, ''),
     terminportal: wert('terminportal', (w) => text(w) && pruefeLink(w as string) !== null, ''),
     videosprechstunde: wert('videosprechstunde', (w) => text(w) && pruefeLink(w as string) !== null, ''),
     erinnerungTag: wert('erinnerungTag', (w) => Number.isInteger(w) && (w as number) >= 0 && (w as number) <= 6, 0),
     erinnerungZeit: wert('erinnerungZeit', (w) => text(w) && /^([01]\d|2[0-3]):[0-5]\d$/.test(w as string), '18:00'),
+    begleiter: wert('begleiter', (w) => typeof w === 'boolean', true),
   }
   for (const feld of ['terminportalWahl', 'videosprechstundeWahl'] as const) {
     const w = wert(feld, wahl, undefined)

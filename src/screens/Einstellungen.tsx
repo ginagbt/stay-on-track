@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { version } from '../../package.json'
 import { Aufklappen, Auswahl, Titel } from '../components/Bausteine'
 import { ErinnerungFelder } from '../components/Erinnerung'
+import { LogoMitSchriftzug } from '../components/Logo'
 import { Rueckfrage } from '../components/Rueckfrage'
 import { heute } from '../logic/datum'
 import { buchungswahl, pruefeLink, pruefeTelefon, type Buchungsart } from '../logic/kontakt'
@@ -76,6 +77,7 @@ export function Einstellungen({ daten, sichern, loeschen, beispielLaden, beispie
   const [wirkstoff, setWirkstoff] = useState<WirkstoffId>(dosis.wirkstoff)
   const [mg, setMg] = useState<number | undefined>(dosis.mg)
   const [datum, setDatum] = useState(dosis.datum)
+  const [praxisName, setPraxisName] = useState(e.praxisName ?? '')
   const [telefon, setTelefon] = useState(e.praxisTelefon)
   const [portal, setPortal] = useState(e.terminportal)
   const [video, setVideo] = useState(e.videosprechstunde)
@@ -114,6 +116,7 @@ export function Einstellungen({ daten, sichern, loeschen, beispielLaden, beispie
       einstellungen: {
         ...e,
         vorname: vorname.trim(),
+        praxisName: praxisName.trim(),
         praxisTelefon,
         terminportal,
         videosprechstunde,
@@ -164,6 +167,10 @@ export function Einstellungen({ daten, sichern, loeschen, beispielLaden, beispie
             <input value={vorname} maxLength={30} autoComplete="given-name" onChange={(x) => setVorname(x.target.value)} />
           </label>
           <label className="feld">
+            Name der Praxis
+            <input value={praxisName} maxLength={60} autoComplete="off" onChange={(x) => setPraxisName(x.target.value)} />
+          </label>
+          <label className="feld">
             Praxisnummer
             <input ref={telefonFeld} type="tel" value={telefon} onChange={(x) => setTelefon(x.target.value)} />
           </label>
@@ -193,6 +200,15 @@ export function Einstellungen({ daten, sichern, loeschen, beispielLaden, beispie
           wert={e.darstellung ?? 'auto'}
           onChange={(darstellung) => sichern({ ...daten, einstellungen: { ...e, darstellung } })}
         />
+        <label className="option schalter">
+          <span>Begleiter anzeigen</span>
+          <input
+            type="checkbox"
+            role="switch"
+            checked={e.begleiter !== false}
+            onChange={(x) => sichern({ ...daten, einstellungen: { ...e, begleiter: x.target.checked } })}
+          />
+        </label>
       </section>
 
       <section className="karte">
@@ -214,6 +230,7 @@ export function Einstellungen({ daten, sichern, loeschen, beispielLaden, beispie
 
       <section className="karte">
         <h2>Über diese App</h2>
+        <LogoMitSchriftzug />
         <p>Forschungsprototyp im Rahmen einer Masterarbeit an der Hochschule Mainz.</p>
         <p>{regelwerk.texte.keineBeratung}</p>
         <p className="neben">

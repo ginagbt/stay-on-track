@@ -11,7 +11,7 @@ const NEIN = { W1: false, W2: false }
 const w = (schwere: number) => ({ haeufigkeit: 1, schwere, beeintraechtigung: 1 })
 const leer: AppDaten = {
   schema: 1,
-  einstellungen: { vorname: '', praxisTelefon: '', terminportal: '', videosprechstunde: '', erinnerungTag: 0, erinnerungZeit: '18:00' },
+  einstellungen: { vorname: '', praxisName: '', praxisTelefon: '', begleiter: true, terminportal: '', videosprechstunde: '', erinnerungTag: 0, erinnerungZeit: '18:00' },
   dosen: [{ wirkstoff: 'tirzepatid', mg: 5, datum: '2026-12-01' }],
   eintraege: [],
 }
@@ -54,6 +54,16 @@ describe('Prüfung gespeicherter Daten', () => {
     expect([p.daten.einstellungen.erinnerungTag, p.daten.einstellungen.terminportal, p.befund.angaben]).toEqual([0, '', true])
     const { vorname: _, ...alt } = leer.einstellungen
     expect(pruefeDaten({ ...leer, einstellungen: alt })!.befund).toEqual(OK)
+  })
+  it('lädt alte Daten ohne Praxisname und Begleiter fehlerfrei: Name leer, Begleiter an', () => {
+    const { praxisName: _, begleiter: __, ...alt } = leer.einstellungen
+    expect(pruefeDaten({ ...mit(ruhig), einstellungen: alt })).toEqual({ daten: mit(ruhig), befund: OK })
+  })
+  it('behält Praxisname und ausgeschalteten Begleiter, ersetzt beschädigte Werte', () => {
+    const neu = { ...leer, einstellungen: { ...leer.einstellungen, praxisName: 'Praxis Muster', begleiter: false } }
+    expect(pruefeDaten(neu)).toEqual({ daten: neu, befund: OK })
+    const p = pruefeDaten({ ...leer, einstellungen: { ...leer.einstellungen, praxisName: 5, begleiter: 'ja' } })!
+    expect([p.daten, p.befund.angaben]).toEqual([leer, true])
   })
 })
 

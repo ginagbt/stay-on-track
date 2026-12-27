@@ -111,13 +111,3 @@ export function StufenAbzeichen({ stufe }: { stufe: Stufe }) {
     </span>
   )
 }
-
-export function AppSymbol() {
-  return (
-    <svg className="app-symbol" viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="24" r="24" className="app-symbol-grund" />
-      <path d="M12 24h24" className="app-symbol-linie" />
-      <circle cx="28" cy="24" r="6" className="app-symbol-punkt" />
-    </svg>
-  )
-}

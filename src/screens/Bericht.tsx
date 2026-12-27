@@ -78,6 +78,8 @@ export function Bericht({ daten }: { daten: AppDaten }) {
       <div ref={ref} className="karte bericht">
         <h2>{inhalt.titel}</h2>
         <p>{inhalt.erstellt}</p>
+        <p>{inhalt.anrede}</p>
+        <p>{inhalt.einleitung}</p>
         <h3>Wirkstoff und Dosisstufen</h3>
         <ul>
           {inhalt.dosen.map((d) => (
@@ -115,6 +117,13 @@ export function Bericht({ daten }: { daten: AppDaten }) {
           </table>
         )}
         <p>{inhalt.hinweis}</p>
+        <p>
+          {inhalt.gruss.map((zeile) => (
+            <span key={zeile} className="grusszeile">
+              {zeile}
+            </span>
+          ))}
+        </p>
       </div>
     </>
   )

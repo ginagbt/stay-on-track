@@ -8,6 +8,8 @@ export function berichtInhalt(daten: AppDaten, stichtag: Datum = heute()) {
   return {
     titel: 'Stay on Track – Bericht',
     erstellt: `Erstellt am ${formatDatum(stichtag)} (Forschungsprototyp)${daten.beispiel ? '. Beispieldaten, frei erfunden' : ''}`,
+    anrede: daten.einstellungen.praxisName ? `Liebes Team der ${daten.einstellungen.praxisName},` : 'Liebes Praxisteam,',
+    einleitung: 'anbei der Verlauf meiner Magen-Darm-Beschwerden seit der Dosiserhöhung, den ich in der App Stay on Track selbst erfasst habe.',
     dosen: daten.dosen.map((d) => `${wirkstoffVon(d.wirkstoff).name} ${formatMg(d.mg)}, seit ${formatDatum(d.datum)}`),
     eintraege: daten.eintraege.map((e) => ({
       id: e.id,
@@ -27,6 +29,7 @@ export function berichtInhalt(daten: AppDaten, stichtag: Datum = heute()) {
       ],
     })),
     hinweis: 'Die Stufen beruhen auf eigenen Angaben. Sie sind keine Diagnose und keine Empfehlung zur Dosis.',
+    gruss: ['Viele Grüße', ...(daten.einstellungen.vorname ? [daten.einstellungen.vorname] : [])],
   }
 }
 

@@ -2,8 +2,9 @@ import { Info } from 'lucide-react'
 import { useState } from 'react'
 import { gehe } from '../App'
 import { Ablauf, Antworten, useSchritte } from '../components/Ablauf'
-import { AppSymbol, DosisHinweis, Titel } from '../components/Bausteine'
+import { DosisHinweis, Titel } from '../components/Bausteine'
 import { ErinnerungFelder } from '../components/Erinnerung'
+import { Bildzeichen } from '../components/Logo'
 import { heute } from '../logic/datum'
 import { pruefeTelefon } from '../logic/kontakt'
 import { formatMg, regelwerk, wirkstoffVon } from '../logic/regelwerk'
@@ -58,7 +59,7 @@ export function Einrichtung({ sichern }: { sichern: (daten: AppDaten) => boolean
 
   const schritte = [
     <>
-      <AppSymbol />
+      <Bildzeichen />
       <Titel>Willkommen bei Stay on Track</Titel>
       <p>Schön, dass du da bist. Hier hältst du Magen-Darm-Beschwerden während deiner Therapie fest. Ein paar Angaben, dann geht es los.</p>
       {gibtUnlesbareDaten() && (

@@ -4,6 +4,7 @@ import { gehe } from '../App'
 import { Ablauf, Antworten, useSchritte } from '../components/Ablauf'
 import { Aufklappen, BESCHWERDE_ICONS, Titel } from '../components/Bausteine'
 import { Rueckfrage } from '../components/Rueckfrage'
+import { meldeEintrag } from '../logic/begleiter'
 import { ladeEntwurf, loescheEntwurf, merkeEntwurf } from '../logic/entwurf'
 import { mitSonstiges, neuerEintrag } from '../logic/eintrag'
 import { beschwerdeName, regelQuelle, regelwerk } from '../logic/regelwerk'
@@ -59,6 +60,7 @@ export function EintragScreen({ daten, sichern }: { daten: AppDaten; sichern: (d
     const eintrag = mitSonstiges(neuerEintrag(daten, beschwerden, warn as Warnzeichen), notiz)
     if (sichern({ ...daten, eintraege: [...daten.eintraege, eintrag] })) {
       loescheEntwurf()
+      meldeEintrag()
       gehe(`ergebnis/${eintrag.id}`, true)
     }
   }

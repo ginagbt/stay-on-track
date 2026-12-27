@@ -26,7 +26,7 @@ npm run preview
 npm test
 ```
 
-Prüft die Fallbeispiele F1 bis F4, die Regeln B1 bis B4, die Berechnung der Tage, die Ausgabe je Stufe, den Vergleich mit dem letzten Eintrag, den Tipp für dich, die bisherigen Dosisstufen, die Warnkarte mit Bestätigung, den PDF-Bericht und die Beispieldaten.
+Prüft die Fallbeispiele F1 bis F4, die Regeln B1 bis B4, die Berechnung der Tage, die Ausgabe je Stufe, den Vergleich mit dem letzten Eintrag, den Tipp für dich, die bisherigen Dosisstufen, die Warnkarte mit Bestätigung, den PDF-Bericht, die Begleitfigur, das Laden älterer Daten und die Beispieldaten.
 
 ## Vorführen
 
@@ -57,6 +57,8 @@ Alle Eingaben liegen nur im Browserspeicher des Geräts (localStorage). Es gibt 
 - **Stufe 3 bleibt nüchtern:** Aussage und Anrufknöpfe zuerst, keine Tipps, keine Online-Buchung.
 - **Eine höhere Dosis ist kein Ziel:** Die App zeigt nur die bisherigen Dosisstufen und die aktuelle, keine kommenden Stufen und keinen Fortschritt. Im Verlauf hat jede Dosisstufe eine Zeile mit einem Farbkreis je Eintrag.
 - **Rückmeldung ohne Belohnung:** Der Vergleich mit dem letzten Eintrag ist sachlich, mit Pfeil und Wort. Es gibt kein Lob, keine Punkte und keine Serien.
+- **Logo und Begleitfigur** sind als SVG nach eigenen Vorlagen nachgezeichnet. Die Vorlagen gehören nicht zur App. Bildzeichen ist die Figur in neutraler Pose, als App-Symbol weiß auf Türkis.
+- **Begleitfigur:** reine Dekoration, nur auf „Start“. Beim Öffnen winkt sie, danach hält sie den Kalender. Nach jedem Eintrag zeigt sie einmal kurz den Kalender mit Häkchen, unabhängig von Stufe und Beschwerden. Bei reduzierter Bewegung steht sie still in neutraler Pose. In den Einstellungen lässt sie sich ausblenden.
 - **Rückfragen** erscheinen als Feld von unten, vor allem vor dem Verwerfen, Löschen und Wechseln des Wirkstoffs.
 - **Ein Akzent:** Türkis, dazu Weißraum, Karten mit 16 px Radius, heller und dunkler Modus.
 - **Barrierefreiheit:** Tippflächen ab 48 px, Kontraste nach WCAG AA, Beschriftungen für Vorleseprogramme, Schrift wächst mit der Systemschrift (iPhone sowie Chrome auf Android in neueren Fassungen), reduzierte Bewegung wird beachtet.
@@ -70,6 +72,7 @@ Alle Eingaben liegen nur im Browserspeicher des Geräts (localStorage). Es gibt 
 - **Nach Stufe 3:** „Start“ zeigt ganz oben die Warnkarte, bis ein neuer Eintrag eine andere Stufe ergibt oder die Person bestätigt, dass sie die Beschwerden ärztlich abklären ließ. Wochenstatus, „Mir geht’s gut“ und „Tipp für dich“ entfallen so lange.
 - **Abklärung bestätigt:** Das Datum wird am Eintrag gespeichert (`abgeklaertAm`) und steht im Bericht. Die Stufe 3 bleibt unverändert. „Start“ zeigt statt der Warnkarte eine schmale Zeile bis zum nächsten Eintrag. Die Angabe stammt von der Person selbst, die App prüft sie nicht.
 - **Bericht:** Die App erzeugt die PDF auf dem Gerät (jsPDF, fest eingebaut, ohne Netz) und öffnet das Teilen-Menü. Geht Teilen nicht, wird die Datei heruntergeladen. Schlägt die PDF fehl, entsteht als Notlösung eine HTML-Datei. „Drucken“ fehlt in der installierten App auf iPhone und iPad, weil print() dort gesperrt ist.
+- **Anrede im Bericht:** Mit hinterlegtem Praxisnamen „Liebes Team der …“, sonst „Liebes Praxisteam“. Am Ende steht der Vorname, falls hinterlegt. PDF, Anzeige und Ausdruck sind gleich.
 - **Erinnerung:** Die App erzeugt aus Wochentag und Uhrzeit einen wöchentlichen Termin (.ics) für den Handykalender. Sie sendet selbst keine Benachrichtigungen. Nach einer Änderung den Termin neu übernehmen und den alten im Kalender löschen.
 - **„Mir geht’s gut diese Woche“:** speichert einen Eintrag ohne Beschwerden mit einem Tipp. Die Warnzeichen W1 und W2 werden dabei nicht abgefragt und gelten als „Nein“.
 - **Doctolib und TeleClinic:** sind Beispielanbieter ohne Kooperation und nur verlinkt. Erst beim Antippen öffnet sich ihre Seite. In den Einstellungen lassen sie sich durch einen eigenen Link ersetzen oder ausblenden. Die Knöpfe stehen auf „Start“ in der Kachel „Arzttermin vereinbaren“ und im Ergebnis bei Stufe 2. Solange die Warnkarte steht, heißt die Kachel „Praxis anrufen“ und zeigt nur den Anruf.

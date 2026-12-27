@@ -1,11 +1,13 @@
 import { CalendarDays, Check, ChevronRight, ClipboardList, ClipboardPlus, Lightbulb, Smile, Stethoscope, Undo2 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnbieterHinweis } from '../components/Anbieter'
-import { AppSymbol, Quelle, StufenAbzeichen, StufenSymbol, Titel } from '../components/Bausteine'
+import { Quelle, StufenAbzeichen, StufenSymbol, Titel } from '../components/Bausteine'
 import { AuswahlFeld } from '../components/AuswahlFeld'
+import { Begleiter, type Auftritt } from '../components/Begleiter'
 import { KontaktWeg } from '../components/KontaktWeg'
 import { Rueckfrage } from '../components/Rueckfrage'
 import { Strecke } from '../components/Strecke'
+import { auftrittGezeigt, naechsterAuftritt } from '../logic/begleiter'
 import { formatDatum, formatTag, heute, tageZwischen, wocheneintrag, wochennummer } from '../logic/datum'
 import { tippFuerDich } from '../logic/einordnung'
 import { bestaetigeAbklaerung, neuerEintrag } from '../logic/eintrag'
@@ -16,6 +18,8 @@ export function Start({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
   const [geradeGespeichert, setGeradeGespeichert] = useState<string | null>(null)
   const [praxisOffen, setPraxisOffen] = useState(false)
   const [rueckfrageOffen, setRueckfrageOffen] = useState(false)
+  const [auftritt, setAuftritt] = useState<{ art: Auftritt; nummer: number }>(() => ({ art: naechsterAuftritt(), nummer: 0 }))
+  useEffect(auftrittGezeigt, [])
   const { einstellungen, eintraege } = daten
   const stichtag = heute()
   const dosis = daten.dosen.at(-1)!
@@ -30,13 +34,19 @@ export function Start({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
 
   const allesGut = () => {
     const eintrag = neuerEintrag(daten, {}, { W1: false, W2: false })
-    if (sichern({ ...daten, eintraege: [...eintraege, eintrag] })) setGeradeGespeichert(eintrag.id)
+    if (sichern({ ...daten, eintraege: [...eintraege, eintrag] })) {
+      setGeradeGespeichert(eintrag.id)
+      setAuftritt({ art: 'eintrag', nummer: auftritt.nummer + 1 })
+    }
   }
   const bestaetigen = () => {
     if (sichern(bestaetigeAbklaerung(daten, letzter!.id))) setRueckfrageOffen(false)
   }
   const rueckgaengig = () => {
-    if (sichern({ ...daten, eintraege: eintraege.filter((e) => e.id !== geradeGespeichert) })) setGeradeGespeichert(null)
+    if (sichern({ ...daten, eintraege: eintraege.filter((e) => e.id !== geradeGespeichert) })) {
+      setGeradeGespeichert(null)
+      setAuftritt({ art: null, nummer: auftritt.nummer + 1 })
+    }
   }
 
   return (
@@ -46,7 +56,8 @@ export function Start({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
           <p className="neben">{formatTag(stichtag)}</p>
           <Titel>{einstellungen.vorname ? `Hallo ${einstellungen.vorname}` : 'Hallo'}</Titel>
         </div>
-        <AppSymbol />
+        {/* Neue Nummer = neuer Auftritt. Hängt nie von Stufe oder Beschwerden ab. */}
+        {einstellungen.begleiter !== false && <Begleiter key={auftritt.nummer} auftritt={auftritt.art} />}
       </header>
 
       <section className="karte strecken-karte">

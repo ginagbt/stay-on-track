@@ -82,11 +82,13 @@ export function beispieldaten(wirkstoff: WirkstoffId, jetzt = new Date()): { dat
     beispiel: true,
     einstellungen: {
       vorname: 'Alex',
+      praxisName: '',
       praxisTelefon: '',
       terminportal: '',
       videosprechstunde: '',
       erinnerungTag: jetzt.getDay(),
       erinnerungZeit: '18:00',
+      begleiter: true,
     },
     dosen: [],
     eintraege: [],

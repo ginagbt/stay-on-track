@@ -50,7 +50,21 @@ describe('Bericht als PDF', () => {
       'Die Stufen beruhen auf eigenen Angaben. Sie sind keine Diagnose und keine Empfehlung zur Dosis.',
     ])
       expect(text).toContain(teil)
-    expect(text).not.toContain('Alex')
+  })
+  /** Zeilenumbrüche der PDF sind für den Vergleich egal */
+  const mitPraxis = (praxisName: string, vorname: string) => textAus({ ...daten, einstellungen: { ...daten.einstellungen, praxisName, vorname } })
+  const EINLEITUNG = 'anbei der Verlauf meiner Magen-Darm-Beschwerden seit der Dosiserhöhung, den ich in der App Stay on Track selbst erfasst habe.'
+  it('spricht die Praxis mit Namen an und endet mit Gruß und Vorname', () => {
+    const text = mitPraxis('Praxis Muster', 'Alex')
+    expect(text).toContain(`Liebes Team der Praxis Muster, ${EINLEITUNG} Wirkstoff und Dosisstufen`)
+    expect(text).toContain('keine Empfehlung zur Dosis. Viele Grüße Alex Seite 1')
+    expect(text).not.toContain('Liebes Praxisteam')
+  })
+  it('nutzt ohne Praxisname die allgemeine Anrede, ohne Vorname nur den Gruß', () => {
+    const text = mitPraxis('', '')
+    expect(text).toContain(`Liebes Praxisteam, ${EINLEITUNG}`)
+    expect(text).toContain('Viele Grüße Seite 1')
+    expect(textAus(daten)).toContain('Liebes Praxisteam,')
   })
   it('verteilt viele Einträge auf mehrere Seiten, keiner fehlt', () => {
     const viele = Array.from({ length: 40 }, (_, i) => ({ ...eintrag, id: String(i), tageSeitErhoehung: 100 + i }))
