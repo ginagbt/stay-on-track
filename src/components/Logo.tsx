@@ -1,20 +1,15 @@
-import { NEUTRAL } from './Begleiter'
-import logo from './logo.json'
+import schriftzug from './logo.json'
 
-/** Die Figur in neutraler Pose, ohne Bewegung */
-export function Bildzeichen() {
-  return (
-    <svg className="bildzeichen" viewBox="-5 5 188 230" aria-hidden="true">
-      {NEUTRAL}
-    </svg>
-  )
-}
+/** Dasselbe Bild wie App-Symbol und Startbild: public/logo.svg */
+export const Bildzeichen = () => <img className="bildzeichen" src="./logo.svg" alt="" width="80" height="80" />
 
 export function LogoMitSchriftzug() {
   return (
-    <svg className="logo" viewBox="0 0 770 340" role="img" aria-label="Stay on Track">
-      <g transform="translate(6 -4) scale(1.45)">{NEUTRAL}</g>
-      <path className="logo-schrift" transform="translate(296 48) scale(.25)" fillRule="evenodd" d={logo.schrift} />
-    </svg>
+    <div className="logo" role="img" aria-label="Stay on Track">
+      <Bildzeichen />
+      <svg viewBox="0 0 470 255" aria-hidden="true">
+        <path className="logo-schrift" transform="scale(.25)" fillRule="evenodd" d={schriftzug.schrift} />
+      </svg>
+    </div>
   )
 }

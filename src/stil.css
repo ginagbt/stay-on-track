@@ -134,6 +134,10 @@ button.dezent { margin: 0 auto; font-size: 0.8824rem; font-weight: 400; color: v
 .abzeichen { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8824rem; font-weight: 600; color: var(--text); }
 .legende { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; }
 
+/* Startbild beim Öffnen: Türkis mit dem Bildzeichen, danach gibt es die App frei. Gleiches Türkis wie in logo.svg. */
+.startbild { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: #0b8a8f; pointer-events: none; animation: startbild-weg 0.3s ease-in 1.1s both; }
+@keyframes startbild-weg { to { opacity: 0; visibility: hidden; } }
+
 /* Start */
 .kopf { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 8px; }
 .kopf p, .kopf h1 { margin: 0; }
@@ -160,7 +164,8 @@ button.dezent { margin: 0 auto; font-size: 0.8824rem; font-weight: 400; color: v
 .f-feld { fill: #cbeae5; }
 .f-haken { fill: #08959c; }
 .s-haken { stroke: #fff; }
-.logo { display: block; width: 100%; max-width: 220px; height: auto; margin: 12px 0 16px; }
+.logo { display: flex; align-items: center; gap: 12px; margin: 12px 0 16px; }
+.logo svg { width: 128px; height: auto; }
 .logo-schrift { fill: var(--logo-schrift); }
 .strecken-karte { background: var(--streckenkarte); border-color: transparent; color: #fff; padding: 16px; --s-punkt: #fff; --s-linie: rgb(255 255 255 / 38%); --s-ring: #064f52; --s-luecke: #064f52; --s-text: #fff; }
 .aktuelle-dosis { margin: 0; font-size: 0.8824rem; }
@@ -255,7 +260,8 @@ button.beschwerde[aria-pressed='true'] { border-color: var(--primaer); }
 .haken svg.lucide { width: 16px; height: 16px; stroke-width: 3; color: var(--auf-primaer); }
 
 button.mittig { margin: 4px auto 0; }
-.bildzeichen { flex: none; width: 70px; height: 80px; margin: 16px 0; }
+.bildzeichen { display: block; flex: none; width: 80px; height: 80px; }
+.schritt > .bildzeichen { margin: 16px 0; }
 button.neue-version { min-height: 48px; margin: 0 0 16px; padding: 4px 12px; border-width: 1px; font-size: 0.8235rem; }
 .neue-version svg.lucide { width: 18px; height: 18px; }
 .beispiel-hinweis { margin: 0 0 16px; padding: 4px 12px; border: 1px dashed var(--feldrand); border-radius: 16px; font-size: 0.7647rem; font-weight: 600; text-align: center; color: var(--neben); }
@@ -368,6 +374,8 @@ nav a[aria-current] { color: var(--primaer-kraeftig); font-weight: 700; }
   .mit-auftritt .grundpose { animation: erst-danach 2.8s step-end; }
   .begleiter.gruss { animation: hereingleiten 0.7s ease-out; }
   .winkarm { transform-box: fill-box; transform-origin: 16% 81%; animation: winken 0.7s ease-in-out 0.7s 2; }
+  .nach-startbild.gruss, .nach-startbild .pose-auftritt, .nach-startbild .grundpose { animation-delay: 1.3s; animation-fill-mode: backwards; }
+  .nach-startbild .winkarm { animation-delay: 2s; }
 }
 @keyframes atmen { 50% { transform: scale(1.025); } }
 @keyframes augen-auf { 0%, 100% { opacity: 1; } 97% { opacity: 0; } }

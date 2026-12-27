@@ -24,7 +24,7 @@ export default defineConfig({
       // Neue Fassungen übernimmt die App erst nach Antippen, siehe neueVersion.ts
       registerType: 'prompt',
       injectRegister: null,
-      includeAssets: ['icon-180.png', 'favicon.svg'],
+      includeAssets: ['logo-180.png', 'logo.svg'],
       manifest: {
         name: 'Stay on Track',
         short_name: 'Stay on Track',
@@ -33,13 +33,13 @@ export default defineConfig({
         start_url: './',
         scope: './',
         display: 'standalone',
-        background_color: '#F5F8FA',
+        background_color: '#0B8A8F',
         theme_color: '#0B8A8F',
         icons: [
-          { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'icon-maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
-          { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'logo-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'logo-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'logo-maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+          { src: 'logo-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
     }),

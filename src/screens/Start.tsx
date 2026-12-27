@@ -7,7 +7,7 @@ import { Begleiter, type Auftritt } from '../components/Begleiter'
 import { KontaktWeg } from '../components/KontaktWeg'
 import { Rueckfrage } from '../components/Rueckfrage'
 import { Strecke } from '../components/Strecke'
-import { auftrittGezeigt, naechsterAuftritt } from '../logic/begleiter'
+import { auftrittGezeigt, naechsterAuftritt, startbildLaeuft } from '../logic/begleiter'
 import { formatDatum, formatTag, heute, tageZwischen, wocheneintrag, wochennummer } from '../logic/datum'
 import { tippFuerDich } from '../logic/einordnung'
 import { bestaetigeAbklaerung, neuerEintrag } from '../logic/eintrag'
@@ -19,6 +19,7 @@ export function Start({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
   const [praxisOffen, setPraxisOffen] = useState(false)
   const [rueckfrageOffen, setRueckfrageOffen] = useState(false)
   const [auftritt, setAuftritt] = useState<{ art: Auftritt; nummer: number }>(() => ({ art: naechsterAuftritt(), nummer: 0 }))
+  const [nachStartbild] = useState(startbildLaeuft)
   useEffect(auftrittGezeigt, [])
   const { einstellungen, eintraege } = daten
   const stichtag = heute()
@@ -57,7 +58,7 @@ export function Start({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
           <Titel>{einstellungen.vorname ? `Hallo ${einstellungen.vorname}` : 'Hallo'}</Titel>
         </div>
         {/* Neue Nummer = neuer Auftritt. Hängt nie von Stufe oder Beschwerden ab. */}
-        {einstellungen.begleiter !== false && <Begleiter key={auftritt.nummer} auftritt={auftritt.art} />}
+        {einstellungen.begleiter !== false && <Begleiter key={auftritt.nummer} auftritt={auftritt.art} nachStartbild={nachStartbild && auftritt.nummer === 0} />}
       </header>
 
       <section className="karte strecken-karte">

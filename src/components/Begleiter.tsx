@@ -3,8 +3,7 @@ import type { ReactNode } from 'react'
 // Die Figur ist nach design/vorlage-1.png und vorlage-2.png gezeichnet. Farben und Bewegung stehen in stil.css.
 // Alle Posen liegen übereinander: gleiche Kopfbreite, gleiche Standhöhe. Die geschlossenen Augen stammen aus vorlage-1.png.
 
-/** Auch Bildzeichen im Logo */
-export const NEUTRAL = (
+const NEUTRAL = (
   <g transform="translate(-12.5 -7.5) scale(0.2500)">
     <ellipse className="f-boden" cx="372" cy="922" rx="337" ry="46"/>
     <path className="f-koerper" d="M232 460C165 530 128 640 128 738C128 860 165 915 222 915C295 915 308 838 345 838C385 838 400 918 476 918C525 918 552 875 571 838C600 806 614 765 614 715C614 610 545 520 440 466Z"/>
@@ -81,10 +80,11 @@ export type Auftritt = 'gruss' | 'eintrag' | null
 /**
  * Reine Dekoration, nur auf dem Startbildschirm. In Ruhe hält sie den Kalender. Sie kennt weder Stufe noch Beschwerden und reagiert deshalb immer gleich.
  * Ohne Bewegung (prefers-reduced-motion) zeigt stil.css nur die neutrale Pose.
+ * nachStartbild: wartet mit dem Gruß, bis das türkise Startbild verschwunden ist.
  */
-export function Begleiter({ auftritt }: { auftritt: Auftritt }) {
+export function Begleiter({ auftritt, nachStartbild }: { auftritt: Auftritt; nachStartbild?: boolean }) {
   return (
-    <span className={`begleiter${auftritt ? ` mit-auftritt ${auftritt}` : ''}`} aria-hidden="true">
+    <span className={`begleiter${nachStartbild ? ' nach-startbild' : ''}${auftritt ? ` mit-auftritt ${auftritt}` : ''}`} aria-hidden="true">
       <svg viewBox="-27 -4 222 240">
         <g className="grundpose">
           <g className="pose-neutral">{NEUTRAL}</g>
