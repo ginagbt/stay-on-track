@@ -44,7 +44,7 @@ Regeln, Schwellen, Hinweise und Quellen stehen in [`src/rules/regelwerk.json`](s
 
 Die Seite ist dann öffentlich erreichbar. Eingaben bleiben trotzdem auf dem jeweiligen Gerät.
 
-Nach jedem Hochladen meldet die App beim nächsten Öffnen „Neue Version verfügbar – tippen zum Aktualisieren“. Die Versionsnummer steht in `package.json`.
+Nach jedem Hochladen übernimmt die App die neue Fassung beim nächsten Öffnen oder Neuladen von selbst. Ist die App schon länger offen, erscheint „Neue Version verfügbar – tippen zum Aktualisieren“. Während eines Eintrags passiert nichts davon. Die Einträge bleiben erhalten. Die Versionsnummer steht in `package.json`.
 
 ## Daten
 

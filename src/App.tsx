@@ -150,7 +150,7 @@ export function App() {
   return (
     <>
       <main key={daten ? `${seite}/${id ?? ''}` : 'einrichtung'} className={vollbild ? 'vollbild' : undefined}>
-        {aktualisieren && !vollbild && (
+        {aktualisieren && (!daten || seite !== 'eintrag') && (
           <button type="button" className="neue-version nicht-drucken" onClick={aktualisieren}>
             <RefreshCw aria-hidden="true" />
             Neue Version verfügbar – tippen zum Aktualisieren

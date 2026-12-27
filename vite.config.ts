@@ -21,7 +21,7 @@ export default defineConfig({
       ],
     },
     VitePWA({
-      // Neue Fassungen übernimmt die App erst nach Antippen, siehe neueVersion.ts
+      // Wann die App neue Fassungen übernimmt, steht in aktualisierung.ts
       registerType: 'prompt',
       injectRegister: null,
       includeAssets: ['logo-180.png', 'logo.svg', 'startbild.svg'],
