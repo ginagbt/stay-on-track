@@ -16,7 +16,7 @@ export function Verlauf({ daten, sichern }: { daten: AppDaten; sichern: (d: AppD
   const vorgekommen = regelwerk.beschwerden.filter((b) => eintraege.some((e) => e.beschwerden[b.id]))
   const woche = (datum: string) => Math.floor(tageZwischen(dosen[0].datum, datum) / 7) + 1
 
-  // Dosiserhöhungen und Einträge gemeinsam, das Neueste zuerst. Am selben Tag steht die Dosis unter dem Eintrag.
+  // Dosisänderungen und Einträge gemeinsam, das Neueste zuerst. Am selben Tag steht die Dosis unter dem Eintrag.
   const liste: { datum: string; eintrag?: Eintrag; dosis?: Dosis }[] = [
     ...dosen.map((dosis) => ({ datum: dosis.datum, dosis })),
     ...eintraege.map((eintrag) => ({ datum: eintrag.datum, eintrag })),

@@ -39,7 +39,7 @@ interface Props {
   loeschen: () => void
   beispielLaden: (wirkstoff: WirkstoffId) => void
   beispielEntfernen: () => void
-  /** Springt direkt zum Feld für die Praxisnummer */
+  /** Springt direkt zum Feld für die Telefonnummer der Praxis */
   zumTelefon?: boolean
 }
 
@@ -97,6 +97,8 @@ export function Einstellungen({ daten, sichern, loeschen, beispielLaden, beispie
     telefonFeld.current?.focus({ preventScroll: true })
   }, [zumTelefon])
 
+  const gesenkt = vorigeDosis?.wirkstoff === wirkstoff && mg !== undefined && mg <= vorigeDosis.mg
+
   const absenden = (ereignis: FormEvent) => {
     ereignis.preventDefault()
     const fehler = (text: string) => setMeldung({ fehler: true, text })
@@ -105,9 +107,9 @@ export function Einstellungen({ daten, sichern, loeschen, beispielLaden, beispie
     const terminportal = portalWahl === 'eigen' ? pruefeLink(portal) || null : (pruefeLink(portal) ?? '')
     const videosprechstunde = videoWahl === 'eigen' ? pruefeLink(video) || null : (pruefeLink(video) ?? '')
     if (mg === undefined) return fehler('Bitte wähle deine Dosisstufe aus.')
-    if (!datum) return fehler('Bitte gib das Datum deiner letzten Dosiserhöhung an.')
+    if (!datum) return fehler('Bitte gib das Datum deiner letzten Dosisänderung an.')
     if (datum > heute()) return fehler('Bitte gib ein Datum an, das nicht in der Zukunft liegt.')
-    if (vorigeDosis && datum <= vorigeDosis.datum) return fehler('Das Datum muss nach der vorherigen Dosiserhöhung liegen.')
+    if (vorigeDosis && datum <= vorigeDosis.datum) return fehler('Das Datum muss nach der vorherigen Dosisänderung liegen.')
     if (praxisTelefon === null) return fehler('Bitte schau noch einmal auf die Telefonnummer.')
     if (terminportal === null) return fehler('Bitte schau noch einmal auf den Link zur Terminbuchung.')
     if (videosprechstunde === null) return fehler('Bitte schau noch einmal auf den Link zur Videosprechstunde.')
@@ -136,7 +138,7 @@ export function Einstellungen({ daten, sichern, loeschen, beispielLaden, beispie
       <form onSubmit={absenden} onChange={() => setMeldung(null)} noValidate>
         <section className="karte">
           <h2>Deine Therapie</h2>
-          <p className="neben">Hier berichtigst du deine aktuelle Angabe. Eine neue Erhöhung trägst du unter „Start“ ein.</p>
+          <p className="neben">Hier berichtigst du deine aktuelle Angabe. Eine neue Dosis trägst du unter „Start“ ein.</p>
           <Auswahl
             frage="Wirkstoff"
             name="wirkstoff"
@@ -153,8 +155,8 @@ export function Einstellungen({ daten, sichern, loeschen, beispielLaden, beispie
             onChange={setMg}
           />
           <label className="feld">
-            Datum der letzten Erhöhung
-            <span className="neben">Noch keine Erhöhung? Dann der Beginn deiner Therapie.</span>
+            {gesenkt ? 'Datum der letzten Änderung' : 'Datum der letzten Erhöhung'}
+            {!gesenkt && <span className="neben">Noch keine Erhöhung? Dann der Beginn deiner Therapie.</span>}
             <input type="date" value={datum} max={heute()} onChange={(x) => setDatum(x.target.value)} />
           </label>
         </section>
@@ -171,7 +173,7 @@ export function Einstellungen({ daten, sichern, loeschen, beispielLaden, beispie
             <input value={praxisName} maxLength={60} autoComplete="off" onChange={(x) => setPraxisName(x.target.value)} />
           </label>
           <label className="feld">
-            Praxisnummer
+            Telefonnummer der Praxis
             <input ref={telefonFeld} type="tel" value={telefon} onChange={(x) => setTelefon(x.target.value)} />
           </label>
           <Buchung art="terminportal" frage="Terminbuchung" wahl={portalWahl} setWahl={setPortalWahl} link={portal} setLink={setPortal} />

@@ -131,7 +131,8 @@ export function Ergebnis({ eintrag, vorheriger, einstellungen }: { eintrag: Eint
               <HinweisGruppen hinweise={weitere} mitQuellen={mitQuellen} />
             </Aufklappen>
           )}
-          {text.zusatz && <p>{text.zusatz}</p>}
+          {/* Bei Stufe 2 steht dieselbe Aufforderung schon oben im Ergebnis */}
+          {stufe !== 2 && text.zusatz && <p>{text.zusatz}</p>}
           <p className="neben">{regelwerk.texte.kennzeichnung}.</p>
         </section>
       )}

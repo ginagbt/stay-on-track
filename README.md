@@ -88,4 +88,4 @@ Alle Eingaben liegen nur im Browserspeicher des Geräts (localStorage). Es gibt 
 - **Angefangener Eintrag:** wird auf dem Gerät gemerkt und am selben Tag fortgesetzt. Danach verfällt er, weil sich die Fragen auf die letzten sieben Tage beziehen.
 - **Speicher des Browsers:** Löscht das Handy den Browserspeicher, sind die Einträge trotzdem weg.
 - **Eintrag:** Ohne ausgewählte Beschwerde geht es nicht weiter. Eine Woche ohne Beschwerden hält „Mir geht’s gut diese Woche“ fest, sobald der Wocheneintrag fällig ist.
-- **Dosis:** Senkung der Dosis und Wechsel des Wirkstoffs werden nicht als eigenes Ereignis erfasst.
+- **Dosis:** Erhöhung und Senkung lassen sich eintragen. Nach einer Senkung zählen die Tage weiter ab der letzten Erhöhung. Ein Wechsel des Wirkstoffs wird nicht als eigenes Ereignis erfasst.

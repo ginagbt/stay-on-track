@@ -29,5 +29,6 @@ it('zeigt Logo, Schalter für den Begleiter (an) und den Praxisnamen über der N
   expect(html).toContain('aria-label="Stay on Track"')
   expect(html).toMatch(/Begleiter anzeigen<\/span><input type="checkbox" role="switch" checked=""/)
   expect(html.indexOf('Name der Praxis')).toBeGreaterThan(0)
-  expect(html.indexOf('Name der Praxis')).toBeLessThan(html.indexOf('Praxisnummer'))
+  expect(html.indexOf('Name der Praxis')).toBeLessThan(html.indexOf('Telefonnummer der Praxis'))
+  expect(html).not.toContain('Praxisnummer')
 })

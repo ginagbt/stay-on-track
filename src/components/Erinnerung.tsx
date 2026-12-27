@@ -8,7 +8,7 @@ import { kalenderdatei } from '../logic/kalender'
 export function ErinnerungFelder(props: { tag: number; setTag: (t: number) => void; zeit: string; setZeit: (z: string) => void }) {
   const [kalender, setKalender] = useState(false)
   const inKalender = () => {
-    dateiSpeichern(new File([kalenderdatei(props.tag, props.zeit || '18:00')], 'wocheneingabe.ics', { type: 'text/calendar' }))
+    dateiSpeichern(new File([kalenderdatei(props.tag, props.zeit || '18:00')], 'wocheneintrag.ics', { type: 'text/calendar' }))
     setKalender(true)
   }
   return (
@@ -36,7 +36,7 @@ export function ErinnerungFelder(props: { tag: number; setTag: (t: number) => vo
       <p className="neben" role="status">
         {kalender
           ? 'Öffne die Datei und bestätige den Termin. Falls schon ein älterer Termin im Kalender steht, kannst du ihn dort löschen.'
-          : 'Dein Handykalender erinnert dich dann jede Woche. Der Termin heißt neutral „Wocheneingabe“.'}
+          : 'Dein Handykalender erinnert dich dann jede Woche. Der Termin heißt neutral „Wocheneintrag“.'}
       </p>
     </>
   )

@@ -1,13 +1,20 @@
 import { heute, tageZwischen } from './datum'
 import { einordnen } from './einordnung'
 import { regelwerk } from './regelwerk'
-import type { AppDaten, Beschwerden, Eintrag, Warnzeichen } from './typen'
+import type { AppDaten, Beschwerden, Dosis, Eintrag, Warnzeichen } from './typen'
+
+/** Die letzte Erhöhung oder der Beginn mit diesem Wirkstoff. Eine Senkung zählt nicht: Die Tage laufen dann weiter. */
+export const letzteErhoehung = (dosen: Dosis[]): Dosis =>
+  dosen.filter((d, i) => {
+    const davor = dosen[i - 1]
+    return !davor || davor.wirkstoff !== d.wirkstoff || d.mg > davor.mg
+  }).at(-1)!
 
 /** Baut aus den Antworten einen fertigen Eintrag mit Stufe */
 export function neuerEintrag(daten: AppDaten, beschwerden: Beschwerden, warnzeichen: Warnzeichen, jetzt = new Date()): Eintrag {
   const datum = heute(jetzt)
   const dosis = daten.dosen.at(-1)!
-  const tageSeitErhoehung = tageZwischen(dosis.datum, datum)
+  const tageSeitErhoehung = tageZwischen(letzteErhoehung(daten.dosen).datum, datum)
   const vorherige = daten.eintraege.at(-1)?.beschwerden
   const { stufe, regel } = einordnen({ beschwerden, warnzeichen, tageSeitErhoehung, vorherige })
   return { id: String(jetzt.getTime()), datum, beschwerden, warnzeichen, dosis, tageSeitErhoehung, stufe, regel: regel?.id ?? null }

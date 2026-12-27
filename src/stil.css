@@ -144,8 +144,10 @@ button.dezent { margin: 0 auto; font-size: 0.8824rem; font-weight: 400; color: v
 .kopf p, .kopf h1 { margin: 0; }
 .kopf > div { min-width: 0; }
 .kopf h1 { font-size: 1.6471rem; }
-.begleiter { flex: none; margin: -6px 0; }
-.begleiter svg { display: block; width: 58px; height: 62px; overflow: visible; }
+/* Ragt oben und unten in den freien Abstand, damit die Kopfzeile gleich hoch bleibt */
+.begleiter { flex: none; margin: -8px 0; }
+.begleiter svg { display: block; width: 67px; height: 72px; overflow: visible; }
+@media (max-width: 359.98px) { .begleiter { margin: 0; } .begleiter svg { width: 52px; height: 56px; } }
 .augen-zu, .pose-kalender, .pose-auftritt { display: none; }
 [class^='s-'] { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .f-boden { fill: var(--boden); }

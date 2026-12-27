@@ -9,7 +9,7 @@ import { loescheEntwurf } from './logic/entwurf'
 import { allesLoeschen, befundGelesen, eigeneBeiseitelegen, eigeneZurueckholen, ladeBefund, laden, rohdaten, speichern } from './logic/speicher'
 import type { AppDaten, WirkstoffId } from './logic/typen'
 import { Bericht } from './screens/Bericht'
-import { DosisErhoeht } from './screens/DosisErhoeht'
+import { DosisAendern } from './screens/DosisAendern'
 import { Einrichtung } from './screens/Einrichtung'
 import { Einstellungen } from './screens/Einstellungen'
 import { EintragScreen } from './screens/Eintrag'
@@ -124,7 +124,7 @@ export function App() {
         return eintrag ? <Ergebnis eintrag={eintrag} vorheriger={daten.eintraege[i - 1]} einstellungen={daten.einstellungen} /> : <Start daten={daten} sichern={sichern} />
       }
       case 'dosis':
-        return <DosisErhoeht daten={daten} sichern={sichern} />
+        return <DosisAendern daten={daten} sichern={sichern} />
       case 'verlauf':
         return <Verlauf daten={daten} sichern={sichern} />
       case 'bericht':

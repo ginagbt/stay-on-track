@@ -6,19 +6,20 @@ import { formatDatum, heute, plusTage } from '../logic/datum'
 import { formatMg, wirkstoffVon } from '../logic/regelwerk'
 import type { AppDaten } from '../logic/typen'
 
-export function DosisErhoeht({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDaten) => boolean }) {
+export function DosisAendern({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDaten) => boolean }) {
   const [aktuell] = useState(daten.dosen.at(-1)!)
   const [mg, setMg] = useState<number>()
   const [datum, setDatum] = useState(heute())
   const [fehler, setFehler] = useState('')
   const [fertig, setFertig] = useState(false)
   const wirkstoff = wirkstoffVon(aktuell.wirkstoff)
-  const hoehere = wirkstoff.dosisstufenMg.filter((m) => m > aktuell.mg)
+  // Höher oder niedriger: Beides kann ärztlich festgelegt werden
+  const andere = wirkstoff.dosisstufenMg.filter((m) => m !== aktuell.mg)
 
   if (fertig)
     return (
       <>
-        <Titel key="fertig">Neue Stufe gespeichert</Titel>
+        <Titel key="fertig">Neue Dosis gespeichert</Titel>
         <section className="karte">
           <h2>Deine bisherigen Dosisstufen</h2>
           <p>
@@ -26,7 +27,8 @@ export function DosisErhoeht({ daten, sichern }: { daten: AppDaten; sichern: (d:
           </p>
           <Strecke dosen={daten.dosen} wirkstoff={wirkstoff.id} />
         </section>
-        <DosisHinweis />
+        {/* Der Hinweis beschreibt nur die Zeit nach einer Erhöhung */}
+        {mg! > aktuell.mg && <DosisHinweis />}
         <a className="knopf haupt" href="#/start">
           Alles klar
         </a>
@@ -43,40 +45,34 @@ export function DosisErhoeht({ daten, sichern }: { daten: AppDaten; sichern: (d:
 
   return (
     <form onSubmit={absenden} onChange={() => setFehler('')} noValidate>
-      <Titel key="eingabe">Dosiserhöhung eintragen</Titel>
+      <Titel key="eingabe">Neue Dosis eintragen</Titel>
       <p className="neben">
         Bisher: {wirkstoff.name} {formatMg(aktuell.mg)}, seit {formatDatum(aktuell.datum)}
       </p>
       <p className="hinweis">
         <Info aria-hidden="true" />
-        Trag hier nur eine Erhöhung ein, die deine Ärztin oder dein Arzt festgelegt hat.
+        Trag hier nur eine Dosis ein, die deine Ärztin oder dein Arzt festgelegt hat.
       </p>
-      {hoehere.length === 0 ? (
-        <p>In dieser App gibt es für {wirkstoff.name} keine höhere Dosisstufe.</p>
-      ) : (
-        <>
-          <section className="karte">
-            <Auswahl
-              kompakt
-              frage="Neue Dosisstufe"
-              name="dosis"
-              optionen={hoehere.map((m) => ({ wert: m, text: formatMg(m) }))}
-              wert={mg}
-              onChange={setMg}
-            />
-            <label className="feld">
-              Datum der Erhöhung
-              <input type="date" value={datum} min={plusTage(aktuell.datum, 1)} max={heute()} onChange={(e) => setDatum(e.target.value)} />
-            </label>
-          </section>
-          {fehler && (
-            <p className="fehler" role="alert">
-              {fehler}
-            </p>
-          )}
-          <button className="haupt">Speichern</button>
-        </>
+      <section className="karte">
+        <Auswahl
+          kompakt
+          frage="Neue Dosisstufe"
+          name="dosis"
+          optionen={andere.map((m) => ({ wert: m, text: formatMg(m) }))}
+          wert={mg}
+          onChange={setMg}
+        />
+        <label className="feld">
+          Datum der Änderung
+          <input type="date" value={datum} min={plusTage(aktuell.datum, 1)} max={heute()} onChange={(e) => setDatum(e.target.value)} />
+        </label>
+      </section>
+      {fehler && (
+        <p className="fehler" role="alert">
+          {fehler}
+        </p>
       )}
+      <button className="haupt">Speichern</button>
       <a className="knopf" href="#/start">
         Abbrechen
       </a>

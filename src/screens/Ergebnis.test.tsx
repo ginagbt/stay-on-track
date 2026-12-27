@@ -64,6 +64,16 @@ it('Der beruhigende Zusatz steht nur bei Stufe 1 mit Beschwerden', () => {
   expect(zeige('tirzepatid', { W1: true, W2: false }, { uebelkeit: leicht })).not.toContain(ZUSATZ)
 })
 
+it('Bei Stufe 2 steht die Aufforderung zum Praxisgespräch nur einmal, oben im Ergebnis', () => {
+  const { text, zusatz } = regelwerk.stufen[2]
+  expect(zusatz).toBe('Wenn die Beschwerden trotz dieser Maßnahmen anhalten, sprich zeitnah mit deiner Praxis.')
+  const html = zeige('tirzepatid', KEINE, { uebelkeit: schwer })
+  expect(html).toContain('Stufe 2 von 3')
+  expect(html).toContain(text)
+  expect(html).toContain('Weitere Hinweise')
+  expect(html).not.toContain(zusatz)
+})
+
 it('Die Vergleichskarte steht bei Stufe 1 und 2, nicht bei Stufe 3 und nicht beim ersten Eintrag', () => {
   const KARTE = 'Im Vergleich zu deinem letzten Eintrag'
   const vorher = { uebelkeit: schwer }

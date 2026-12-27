@@ -1,11 +1,11 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { bisherigeStufen } from '../components/Strecke'
-import { DosisErhoeht } from '../screens/DosisErhoeht'
+import { DosisAendern } from '../screens/DosisAendern'
 import { Start } from '../screens/Start'
 import { Verlauf } from '../screens/Verlauf'
 import { berichtInhalt } from './bericht'
-import { neuerEintrag } from './eintrag'
+import { letzteErhoehung, neuerEintrag } from './eintrag'
 import { berichtPdf } from './pdf'
 import { pruefeDaten } from './pruefung'
 import { formatMg, wirkstoffVon } from './regelwerk'
@@ -26,10 +26,8 @@ describe('Semaglutid 7,2 mg', () => {
     expect(formatMg(7.2)).toBe('7,2 mg')
   })
   it('lässt sich nach 2,4 mg als Erhöhung eintragen', () => {
-    const html = renderToStaticMarkup(<DosisErhoeht daten={vorher} sichern={() => true} />)
+    const html = renderToStaticMarkup(<DosisAendern daten={vorher} sichern={() => true} />)
     expect(html).toContain('7,2 mg')
-    expect(html).not.toContain('keine höhere Dosisstufe')
-    expect(renderToStaticMarkup(<DosisErhoeht daten={nachher} sichern={() => true} />)).toContain('keine höhere Dosisstufe')
   })
   it('zählt die Tage ab dem Datum dieser Erhöhung', () => {
     const tag = new Date(2026, 11, 11)
@@ -46,5 +44,43 @@ describe('Semaglutid 7,2 mg', () => {
   })
   it('alte Daten mit 2,4 mg und neue mit 7,2 mg laden unverändert', () => {
     for (const daten of [vorher, nachher]) expect(pruefeDaten(daten)).toEqual({ daten, befund: { entfernt: 0, korrigiert: 0, angaben: false } })
+  })
+})
+
+describe('Dosis senken', () => {
+  const dosen: AppDaten['dosen'] = [
+    { wirkstoff: 'tirzepatid', mg: 5, datum: '2026-10-01' },
+    { wirkstoff: 'tirzepatid', mg: 7.5, datum: '2026-11-01' },
+  ]
+  const gesenkt: AppDaten = { ...vorher, dosen: [...dosen, { wirkstoff: 'tirzepatid', mg: 5, datum: '2026-12-01' }] }
+
+  it('bietet höhere und niedrigere Stufen an, nur nicht die aktuelle', () => {
+    const html = renderToStaticMarkup(<DosisAendern daten={{ ...vorher, dosen }} sichern={() => true} />)
+    const stufen = [...html.matchAll(/type="radio"/g)].length
+    expect(stufen).toBe(wirkstoffVon('tirzepatid').dosisstufenMg.length - 1)
+    expect(html).toContain('>5 mg<')
+    expect(html).toContain('>10 mg<')
+    expect(html).toContain('die deine Ärztin oder dein Arzt festgelegt hat')
+  })
+  it('zählt die Tage weiter ab der letzten Erhöhung', () => {
+    expect(letzteErhoehung(gesenkt.dosen).datum).toBe('2026-11-01')
+    const eintrag = neuerEintrag(gesenkt, {}, NEIN, new Date(2026, 11, 11))
+    expect([eintrag.tageSeitErhoehung, eintrag.dosis.mg]).toEqual([40, 5])
+  })
+  it('zählt nach einer erneuten Erhöhung ab dieser', () => {
+    expect(letzteErhoehung([...gesenkt.dosen, { wirkstoff: 'tirzepatid', mg: 7.5, datum: '2026-12-20' }]).datum).toBe('2026-12-20')
+  })
+  it('gilt ohne Erhöhung der Beginn, auch nach einem Wechsel des Wirkstoffs', () => {
+    expect(letzteErhoehung([dosen[1], { wirkstoff: 'tirzepatid', mg: 5, datum: '2026-12-01' }])).toBe(dosen[1])
+    expect(letzteErhoehung([...dosen, { wirkstoff: 'semaglutid', mg: 0.25, datum: '2026-12-01' }]).datum).toBe('2026-12-01')
+  })
+  it('zeigt die gesenkte Stufe als aktuelle in Start, Verlauf und Bericht', () => {
+    const start = renderToStaticMarkup(<Start daten={gesenkt} sichern={() => true} />)
+    expect(start).toContain('5 mg, aktuelle Stufe')
+    expect(start).toContain('7,5 mg, frühere Stufe')
+    expect(start).toContain('Diese Dosis nimmst du seit 01.12.2026')
+    expect(renderToStaticMarkup(<Verlauf daten={gesenkt} sichern={() => true} />)).toContain('seit 01.12.2026')
+    expect(berichtInhalt(gesenkt).dosen.at(-1)).toBe('Tirzepatid 5 mg, seit 01.12.2026')
+    expect(pruefeDaten(gesenkt)?.daten).toEqual(gesenkt)
   })
 })

@@ -10,7 +10,7 @@ import { Strecke } from '../components/Strecke'
 import { auftrittGezeigt, naechsterAuftritt, startbildLaeuft } from '../logic/begleiter'
 import { formatDatum, formatTag, heute, tageZwischen, wocheneintrag, wochennummer } from '../logic/datum'
 import { tippFuerDich } from '../logic/einordnung'
-import { bestaetigeAbklaerung, neuerEintrag } from '../logic/eintrag'
+import { bestaetigeAbklaerung, letzteErhoehung, neuerEintrag } from '../logic/eintrag'
 import { beschwerdeName, formatMg, regelwerk, wirkstoffVon } from '../logic/regelwerk'
 import type { AppDaten } from '../logic/typen'
 
@@ -24,6 +24,7 @@ export function Start({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
   const { einstellungen, eintraege } = daten
   const stichtag = heute()
   const dosis = daten.dosen.at(-1)!
+  const erhoehung = letzteErhoehung(daten.dosen)
   const letzter = eintraege.at(-1)
   const { faellig, naechster } = wocheneintrag(letzter?.datum ?? null, einstellungen.erinnerungTag, stichtag)
   // Die Warnkarte bleibt bis zum nächsten Eintrag oder bis zur Bestätigung der Abklärung
@@ -68,9 +69,10 @@ export function Start({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
           <strong>{formatMg(dosis.mg)}</strong>
         </p>
         <Strecke dosen={daten.dosen} wirkstoff={dosis.wirkstoff} />
-        <p>Tag {tageZwischen(dosis.datum, stichtag)} seit deiner letzten Erhöhung</p>
+        {erhoehung !== dosis && <p>Diese Dosis nimmst du seit {formatDatum(dosis.datum)}</p>}
+        <p>Tag {tageZwischen(erhoehung.datum, stichtag)} seit deiner letzten Erhöhung</p>
         <a className="knopf" href="#/dosis">
-          Dosiserhöhung eintragen
+          Neue Dosis eintragen
         </a>
       </section>
 

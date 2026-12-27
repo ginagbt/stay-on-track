@@ -8,6 +8,8 @@ it('erstellt einen wöchentlichen Termin mit Erinnerung', () => {
   expect(ics).toContain('DTSTART:20261227T180000\r\n')
   expect(ics).toContain('RRULE:FREQ=WEEKLY;BYDAY=SU\r\n')
   expect(ics).toContain('BEGIN:VALARM')
+  expect(ics).toContain('SUMMARY:Wocheneintrag\r\n')
+  expect(ics).not.toContain('Wocheneingabe')
 })
 it('beginnt nie in der Vergangenheit', () => {
   expect(kalenderdatei(5, '18:00', freitagAbend)).toContain('DTSTART:20270101T180000')

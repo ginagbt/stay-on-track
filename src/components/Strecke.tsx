@@ -2,7 +2,7 @@ import { formatMg, regelwerk } from '../logic/regelwerk'
 import type { Dosis, Eintrag, WirkstoffId } from '../logic/typen'
 import { StufenSymbol } from './Bausteine'
 
-/** Nur die Stufen, die die Person mit diesem Wirkstoff schon hatte, in zeitlicher Reihenfolge. Die letzte ist die aktuelle. */
+/** Nur die Stufen, die die Person mit diesem Wirkstoff schon hatte, in der Reihenfolge, in der sie zuerst vorkamen. */
 export const bisherigeStufen = (dosen: Dosis[], wirkstoff: WirkstoffId) => [...new Set(dosen.filter((d) => d.wirkstoff === wirkstoff).map((d) => d.mg))]
 
 /** Die bisherigen Dosisstufen. Bewusst ohne kommende Stufen und ohne Fortschritt: Eine höhere Dosis ist kein Ziel. */

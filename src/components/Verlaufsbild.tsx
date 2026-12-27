@@ -9,7 +9,7 @@ const OBEN = 30
 const ABSTAND = 30
 const UNTEN = OBEN + 4 * ABSTAND
 
-/** Ein kleines Bild je Beschwerde: Schwere über die Therapiewochen, senkrechte Linien = Dosiserhöhungen */
+/** Ein kleines Bild je Beschwerde: Schwere über die Therapiewochen, senkrechte Linien = Dosisänderungen */
 export function Verlaufsbild({ daten, beschwerde }: { daten: AppDaten; beschwerde: BeschwerdeId }) {
   const { dosen, eintraege } = daten
   const start = dosen[0].datum
