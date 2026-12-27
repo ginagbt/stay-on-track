@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it } from 'vitest'
 import { version } from '../../package.json'
 import { beispieldaten } from '../logic/beispiel'
-import { regelwerk } from '../logic/regelwerk'
+import { regelQuelle, regelwerk } from '../logic/regelwerk'
 import { Einstellungen } from './Einstellungen'
 
 const nichts = () => {}
@@ -15,6 +15,11 @@ it('Die Quellenübersicht nennt jede Quelle aus dem Regelwerk', () => {
   expect(html).toContain('Wharton et al., 2022b')
   for (const h of Object.values(regelwerk.hinweise))
     for (const t of [...h.texte, ...(h.stattTipps ? [h.stattTipps] : [])]) for (const q of t.quelle.split('; ')) expect(html).toContain(q)
+})
+it('Die Quellenübersicht zeigt W1 und W2 passend zum Wirkstoff', () => {
+  for (const id of ['W1', 'W2']) expect(html).toContain(`Regel ${id}: ${regelQuelle(id, 'tirzepatid')}<`)
+  expect(html).toContain('Fachinformation und Packungsbeilage Mounjaro (Eli Lilly Nederland B.V., 2026)')
+  expect(html).not.toContain('Wegovy')
 })
 it('App und Regelwerk tragen dieselbe Version', () => {
   expect(regelwerk.version).toBe(version)

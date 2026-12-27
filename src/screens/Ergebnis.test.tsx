@@ -20,17 +20,21 @@ const zeige = (wirkstoff: WirkstoffId, warnzeichen: Warnzeichen, beschwerden: Be
   return renderToStaticMarkup(<Ergebnis eintrag={eintrag} vorheriger={vorher && { ...eintrag, id: 'vorher', beschwerden: vorher }} einstellungen={daten.einstellungen} />)
 }
 
-it('W2 = ja zeigt die Packungsbeilage zum Wirkstoff', () => {
-  const tirzepatid = zeige('tirzepatid', { W1: false, W2: true })
-  const semaglutid = zeige('semaglutid', { W1: false, W2: true })
-  expect(tirzepatid).toContain('Packungsbeilage Mounjaro; Wharton et al., 2022b, Abschnitt 2.3.2')
-  expect(tirzepatid).not.toContain('Wegovy')
-  expect(semaglutid).toContain('Packungsbeilage Wegovy; Wharton et al., 2022b, Abschnitt 2.3.2')
-  expect(semaglutid).not.toContain('Mounjaro')
-})
-it('W1 = ja zeigt die Fachinformation zum Wirkstoff', () => {
-  expect(zeige('tirzepatid', { W1: true, W2: false })).toContain('Gorgojo-Martínez et al., 2022; Eli Lilly Nederland B.V., 2026; Wharton et al., 2022b, Abschnitt 2.3.2<')
-  expect(zeige('semaglutid', { W1: true, W2: false })).toContain('Gorgojo-Martínez et al., 2022; Novo Nordisk A/S, 2026b; Wharton et al., 2022b, Abschnitt 2.3.2<')
+describe('Quellen der Warnzeichen je Wirkstoff', () => {
+  const MOUNJARO = 'Fachinformation und Packungsbeilage Mounjaro (Eli Lilly Nederland B.V., 2026)'
+  const WEGOVY = 'Fachinformation und Packungsbeilage Wegovy (Novo Nordisk A/S, 2026)'
+  const GORGOJO = 'Gorgojo-Martínez et al., 2022'
+  const WHARTON = 'Wharton et al., 2022b, Abschnitt 2.3.2'
+  it.each([
+    ['W1', 'tirzepatid', [MOUNJARO, GORGOJO, WHARTON], 'Wegovy'],
+    ['W1', 'semaglutid', [WEGOVY, GORGOJO, WHARTON], 'Mounjaro'],
+    ['W2', 'tirzepatid', [MOUNJARO, WHARTON], 'Wegovy'],
+    ['W2', 'semaglutid', [WEGOVY, WHARTON], 'Mounjaro'],
+  ] as const)('%s bei %s', (id, wirkstoff, quellen, fremd) => {
+    const html = zeige(wirkstoff, { W1: id === 'W1', W2: id === 'W2' })
+    expect(html).toContain(`${quellen.join('; ')}<`)
+    expect(html).not.toContain(fremd)
+  })
 })
 it('Jede Regel hat für jeden Wirkstoff eine Quelle', () => {
   for (const r of regelwerk.regeln) for (const w of regelwerk.wirkstoffe) expect(regelQuelle(r.id, w.id)).toBeTruthy()
