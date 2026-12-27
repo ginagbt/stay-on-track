@@ -66,12 +66,28 @@ it('Der beruhigende Zusatz steht nur bei Stufe 1 mit Beschwerden', () => {
 
 it('Bei Stufe 2 steht die Aufforderung zum Praxisgespräch nur einmal, oben im Ergebnis', () => {
   const { text, zusatz } = regelwerk.stufen[2]
-  expect(zusatz).toBe('Wenn die Beschwerden trotz dieser Maßnahmen anhalten, sprich zeitnah mit deiner Praxis.')
+  expect(zusatz?.text).toBe('Wenn die Beschwerden trotz dieser Maßnahmen anhalten, sprich zeitnah mit deiner Praxis.')
   const html = zeige('tirzepatid', KEINE, { uebelkeit: schwer })
   expect(html).toContain('Stufe 2 von 3')
   expect(html).toContain(text)
   expect(html).toContain('Weitere Hinweise')
-  expect(html).not.toContain(zusatz)
+  expect(html).not.toContain(zusatz!.text)
+})
+
+it('Bei Stufe 1 mit Beschwerden steht der Satz unter „Weitere Hinweise“, mit Quelle im Regelwerk', () => {
+  const { zusatz } = regelwerk.stufen[1]
+  expect(zusatz).toEqual({
+    text: 'Wenn die Beschwerden trotz dieser Maßnahmen anhalten, sprich zeitnah mit deiner Praxis.',
+    quelle: 'Gorgojo-Martínez et al., 2022',
+  })
+  for (const beschwerden of [{ uebelkeit: leicht }, { bauchschmerzen: leicht }]) {
+    const html = zeige('tirzepatid', KEINE, beschwerden)
+    expect(html).toContain('Stufe 1 von 3')
+    const aufklapper = html.slice(html.indexOf('Weitere Hinweise'))
+    expect(aufklapper.slice(0, aufklapper.indexOf('</details>'))).toContain(zusatz!.text)
+  }
+  expect(zeige('tirzepatid', KEINE)).not.toContain(zusatz!.text)
+  expect(zeige('tirzepatid', { W1: true, W2: false }, { uebelkeit: leicht })).not.toContain(zusatz!.text)
 })
 
 it('Die Vergleichskarte steht bei Stufe 1 und 2, nicht bei Stufe 3 und nicht beim ersten Eintrag', () => {

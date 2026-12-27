@@ -53,6 +53,8 @@ export function Ergebnis({ eintrag, vorheriger, einstellungen }: { eintrag: Eint
   // Nach Stufe 3 zählt nur die Abklärung, dort kein Vergleich
   const vergleich = stufe === 3 ? [] : vergleiche(eintrag.beschwerden, vorheriger?.beschwerden)
   const ohneBeschwerden = Object.keys(eintrag.beschwerden).length === 0
+  // Bei Stufe 2 steht dieselbe Aufforderung schon oben im Ergebnis. Ohne Beschwerden gibt es nichts, was anhalten kann.
+  const zusatz = stufe === 2 || ohneBeschwerden ? null : text.zusatz
 
   const warum = regel && (
     <section className="karte schmal">
@@ -126,13 +128,17 @@ export function Ergebnis({ eintrag, vorheriger, einstellungen }: { eintrag: Eint
           </div>
           <p>{regelwerk.texte.tippsEinleitung}</p>
           <HinweisGruppen hinweise={erste} mitQuellen={mitQuellen} />
-          {weitere.length > 0 && (
+          {(weitere.length > 0 || zusatz) && (
             <Aufklappen titel="Weitere Hinweise">
               <HinweisGruppen hinweise={weitere} mitQuellen={mitQuellen} />
+              {zusatz && (
+                <p>
+                  {zusatz.text}
+                  {mitQuellen && <small className="quelle">Quelle: {zusatz.quelle}</small>}
+                </p>
+              )}
             </Aufklappen>
           )}
-          {/* Bei Stufe 2 steht dieselbe Aufforderung schon oben im Ergebnis */}
-          {stufe !== 2 && text.zusatz && <p>{text.zusatz}</p>}
           <p className="neben">{regelwerk.texte.kennzeichnung}.</p>
         </section>
       )}

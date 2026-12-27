@@ -1,5 +1,5 @@
 {
-  "version": "0.9.3",
+  "version": "0.9.4",
   "skalen": {
     "haeufigkeit": [
       "nie",
@@ -163,7 +163,10 @@
       },
       "textOhneBeschwerden": "Du hast für die letzten sieben Tage keine Beschwerden eingetragen.",
       "hinweiseZeigen": true,
-      "zusatz": null,
+      "zusatz": {
+        "text": "Wenn die Beschwerden trotz dieser Maßnahmen anhalten, sprich zeitnah mit deiner Praxis.",
+        "quelle": "Gorgojo-Martínez et al., 2022"
+      },
       "kontakte": [
         "praxis"
       ]
@@ -172,7 +175,10 @@
       "name": "Im Blick behalten",
       "text": "Behalte das bitte im Blick und sprich zeitnah mit deiner Praxis darüber.",
       "hinweiseZeigen": true,
-      "zusatz": "Wenn die Beschwerden trotz dieser Maßnahmen anhalten, sprich zeitnah mit deiner Praxis.",
+      "zusatz": {
+        "text": "Wenn die Beschwerden trotz dieser Maßnahmen anhalten, sprich zeitnah mit deiner Praxis.",
+        "quelle": "Gorgojo-Martínez et al., 2022"
+      },
       "kontakte": [
         "praxis",
         "terminportal",

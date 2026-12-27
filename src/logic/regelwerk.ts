@@ -27,7 +27,7 @@ export interface StufenText {
   zusatzMitBeschwerden?: TextMitQuelle
   textOhneBeschwerden?: string
   hinweiseZeigen: boolean
-  zusatz: string | null
+  zusatz: TextMitQuelle | null
   kontakte: Kontakt[]
 }
 

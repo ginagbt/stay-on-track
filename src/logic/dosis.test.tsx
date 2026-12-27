@@ -67,6 +67,16 @@ describe('Dosis senken', () => {
     const eintrag = neuerEintrag(gesenkt, {}, NEIN, new Date(2026, 11, 11))
     expect([eintrag.tageSeitErhoehung, eintrag.dosis.mg]).toEqual([40, 5])
   })
+  it('setzt Regel B3 nach einer Senkung nicht aus, fachlich bestätigt', () => {
+    // Senkung vor 10 Tagen, letzte Erhöhung vor 40 Tagen
+    const maessig = { uebelkeit: { haeufigkeit: 1, schwere: 2, beeintraechtigung: 1 } }
+    const tag = new Date(2026, 11, 11)
+    const eintrag = neuerEintrag(gesenkt, maessig, NEIN, tag)
+    expect([eintrag.stufe, eintrag.regel]).toEqual([2, 'B3'])
+    // Zum Vergleich: 10 Tage nach einer Erhöhung greift B3 noch nicht
+    const erhoeht: AppDaten = { ...gesenkt, dosen: [...dosen, { wirkstoff: 'tirzepatid', mg: 10, datum: '2026-12-01' }] }
+    expect(neuerEintrag(erhoeht, maessig, NEIN, tag).stufe).toBe(1)
+  })
   it('zählt nach einer erneuten Erhöhung ab dieser', () => {
     expect(letzteErhoehung([...gesenkt.dosen, { wirkstoff: 'tirzepatid', mg: 7.5, datum: '2026-12-20' }]).datum).toBe('2026-12-20')
   })

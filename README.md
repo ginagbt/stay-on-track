@@ -77,6 +77,7 @@ Alle Eingaben liegen nur im Browserspeicher des Geräts (localStorage). Es gibt 
 - **„Mir geht’s gut diese Woche“:** speichert einen Eintrag ohne Beschwerden mit einem Tipp. Die Warnzeichen W1 und W2 werden dabei nicht abgefragt und gelten als „Nein“.
 - **Doctolib und TeleClinic:** sind Beispielanbieter ohne Kooperation und nur verlinkt. Erst beim Antippen öffnet sich ihre Seite. In den Einstellungen lassen sie sich durch einen eigenen Link ersetzen oder ausblenden. Die Knöpfe stehen auf „Start“ in der Kachel „Arzttermin vereinbaren“ und im Ergebnis bei Stufe 2. Solange die Warnkarte steht, heißt die Kachel „Praxis anrufen“ und zeigt nur den Anruf.
 - **Vergleich:** Nach Stufe 1 und 2 vergleicht das Ergebnis die Schwere je Beschwerde mit dem direkt vorherigen Eintrag. Ohne vorherigen Eintrag, bei Stufe 3 und wenn beide Einträge keine Beschwerden haben, entfällt die Karte.
+- **Satz zum Praxisgespräch:** „Wenn die Beschwerden trotz dieser Maßnahmen anhalten, sprich zeitnah mit deiner Praxis.“ steht bei Stufe 1 mit Beschwerden unter „Weitere Hinweise“. Bei Stufe 2 ist er ausgeblendet, weil dieselbe Aufforderung schon oben im Ergebnis steht.
 - **Quellen:** stehen bei Tipps und Hinweisen erst nach dem Antippen von „Quelle“ oder „Quellen“ da.
 - **Tipp für dich:** kommt aus den Tipps zu den Beschwerden des letzten Eintrags und wechselt jede Woche. Ohne passende Beschwerde ist er allgemein.
 - **Bauchschmerzen:** haben keine eigenen Tipps, sondern einen eigenen Hinweis.
@@ -88,4 +89,4 @@ Alle Eingaben liegen nur im Browserspeicher des Geräts (localStorage). Es gibt 
 - **Angefangener Eintrag:** wird auf dem Gerät gemerkt und am selben Tag fortgesetzt. Danach verfällt er, weil sich die Fragen auf die letzten sieben Tage beziehen.
 - **Speicher des Browsers:** Löscht das Handy den Browserspeicher, sind die Einträge trotzdem weg.
 - **Eintrag:** Ohne ausgewählte Beschwerde geht es nicht weiter. Eine Woche ohne Beschwerden hält „Mir geht’s gut diese Woche“ fest, sobald der Wocheneintrag fällig ist.
-- **Dosis:** Erhöhung und Senkung lassen sich eintragen. Nach einer Senkung zählen die Tage weiter ab der letzten Erhöhung. Ein Wechsel des Wirkstoffs wird nicht als eigenes Ereignis erfasst.
+- **Dosis:** Erhöhung und Senkung lassen sich eintragen. Nach einer Senkung zählen die Tage weiter ab der letzten Erhöhung. Das ist bewusst so und fachlich bestätigt: Sonst wäre Regel B3 (Beschwerden mehr als 28 Tage nach der letzten Erhöhung) nach jeder Senkung für vier Wochen ausgesetzt. Ein Wechsel des Wirkstoffs wird nicht als eigenes Ereignis erfasst.
