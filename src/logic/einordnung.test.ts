@@ -51,6 +51,14 @@ describe('Regeln im Einzelnen', () => {
     expect(ergebnis({ beschwerden, vorherige: { uebelkeit: bewertung('leicht') } })).toEqual([1, null])
     expect(ergebnis({ beschwerden })).toEqual([1, null])
   })
+  it('B2 bleibt so: neu dazugekommen zählt nicht, eine Stufe stärker schon', () => {
+    const maessig = { uebelkeit: bewertung('mäßig') }
+    // Neue Beschwerde nach einem Eintrag ohne sie
+    expect(ergebnis({ beschwerden: maessig, vorherige: {} })).toEqual([1, null])
+    expect(ergebnis({ beschwerden: maessig, vorherige: { durchfall: bewertung('leicht') } })).toEqual([1, null])
+    // Dieselbe Beschwerde, eine Stufe stärker
+    expect(ergebnis({ beschwerden: maessig, vorherige: { uebelkeit: bewertung('leicht') } })).toEqual([2, 'B2'])
+  })
   it('B3 greift erst nach mehr als 28 Tagen und erst ab mäßig', () => {
     const maessig = { uebelkeit: bewertung('mäßig') }
     expect(ergebnis({ beschwerden: maessig, tageSeitErhoehung: 28 })).toEqual([1, null])
