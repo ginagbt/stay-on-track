@@ -22,7 +22,7 @@ const zeige = (wirkstoff: WirkstoffId, warnzeichen: Warnzeichen, beschwerden: Be
 
 describe('Quellen der Warnzeichen je Wirkstoff', () => {
   const MOUNJARO = 'Fachinformation und Packungsbeilage Mounjaro (Eli Lilly Nederland B.V., 2026)'
-  const WEGOVY = 'Fachinformation und Packungsbeilage Wegovy (Novo Nordisk A/S, 2026)'
+  const WEGOVY = 'Fachinformation und Packungsbeilage Wegovy (Novo Nordisk A/S, 2026b)'
   const GORGOJO = 'Gorgojo-Martínez et al., 2022'
   const WHARTON = 'Wharton et al., 2022b, Abschnitt 2.3.2'
   it.each([
