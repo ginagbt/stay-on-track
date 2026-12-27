@@ -24,7 +24,7 @@ export default defineConfig({
       // Neue Fassungen übernimmt die App erst nach Antippen, siehe neueVersion.ts
       registerType: 'prompt',
       injectRegister: null,
-      includeAssets: ['logo-180.png', 'logo.svg'],
+      includeAssets: ['logo-180.png', 'logo.svg', 'startbild.svg'],
       manifest: {
         name: 'Stay on Track',
         short_name: 'Stay on Track',

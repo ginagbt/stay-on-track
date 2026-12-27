@@ -65,7 +65,7 @@ body { margin: 0; background: var(--grund); color: var(--text); font: 1rem/1.5 s
 main {
   max-width: 560px; margin: 0 auto;
   /* Oben auf jedem Bildschirm gleich, damit die erste Zeile auch unter der Statusleiste gut lesbar ist */
-  padding: calc(20px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+  padding: calc(32px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
 }
 h1 { font-size: 1.5294rem; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 8px; text-wrap: balance; }
 h1:focus { outline: none; }
@@ -136,6 +136,7 @@ button.dezent { margin: 0 auto; font-size: 0.8824rem; font-weight: 400; color: v
 
 /* Startbild beim Öffnen: Türkis mit dem Bildzeichen, danach gibt es die App frei. Gleiches Türkis wie in logo.svg. */
 .startbild { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: #0b8a8f; pointer-events: none; animation: startbild-weg 0.3s ease-in 1.1s both; }
+.startbild img { width: min(80vw, 380px); height: auto; }
 @keyframes startbild-weg { to { opacity: 0; visibility: hidden; } }
 
 /* Start */
@@ -212,7 +213,7 @@ button.quelle-link { position: relative; display: block; width: auto; min-height
 /* Nur die beiden Hauptknöpfe auf Start rücken zusammen, nicht die Anrufknöpfe */
 main > button.haupt + a.knopf { margin-top: -8px; }
 main > .zeile { padding: 12px 16px; }
-.strecken-karte .strecke { margin: 12px 0 8px; }
+.strecken-karte .strecke { margin: 8px 0 4px; }
 
 /* Feld von unten */
 .feld-unten { width: 100%; max-width: 560px; max-height: 88dvh; margin: auto auto 0; padding: 0; overflow-y: auto; border: 0; border-radius: 16px 16px 0 0; background: var(--flaeche); color: var(--text); box-shadow: 0 -8px 32px rgb(20 33 43 / 16%); }

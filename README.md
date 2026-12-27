@@ -57,7 +57,7 @@ Alle Eingaben liegen nur im Browserspeicher des Geräts (localStorage). Es gibt 
 - **Stufe 3 bleibt nüchtern:** Aussage und Anrufknöpfe zuerst, keine Tipps, keine Online-Buchung.
 - **Eine höhere Dosis ist kein Ziel:** Die App zeigt nur die bisherigen Dosisstufen und die aktuelle, keine kommenden Stufen und keinen Fortschritt. Im Verlauf hat jede Dosisstufe eine Zeile mit einem Farbkreis je Eintrag.
 - **Rückmeldung ohne Belohnung:** Der Vergleich mit dem letzten Eintrag ist sachlich, mit Pfeil und Wort. Es gibt kein Lob, keine Punkte und keine Serien.
-- **Logo und Begleitfigur** sind als SVG nach eigenen Vorlagen nachgezeichnet. Die Vorlagen gehören nicht zur App. Bildzeichen ist die Figur mit Kalender in einem weißen Kreis auf Türkis (`public/logo.svg`). Es ist App-Symbol, Logo und Startbild beim Öffnen.
+- **Logo und Begleitfigur** sind als SVG nach eigenen Vorlagen nachgezeichnet. Die Vorlagen gehören nicht zur App. Bildzeichen ist die Figur mit Kalender in einem weißen Kreis auf Türkis (`public/logo.svg`). Es ist App-Symbol und Logo. Beim Öffnen erscheint es mit weißem Schriftzug auf Türkis (`public/startbild.svg`).
 - **Begleitfigur:** reine Dekoration, nur auf „Start“. Beim Öffnen winkt sie, danach hält sie den Kalender. Nach jedem Eintrag zeigt sie einmal kurz den Kalender mit Häkchen, unabhängig von Stufe und Beschwerden. Bei reduzierter Bewegung steht sie still in neutraler Pose. In den Einstellungen lässt sie sich ausblenden.
 - **Rückfragen** erscheinen als Feld von unten, vor allem vor dem Verwerfen, Löschen und Wechseln des Wirkstoffs.
 - **Ein Akzent:** Türkis, dazu Weißraum, Karten mit 16 px Radius, heller und dunkler Modus.
