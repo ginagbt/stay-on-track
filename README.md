@@ -63,7 +63,8 @@ Alle Eingaben liegen nur im Browserspeicher des Geräts (localStorage). Es gibt 
 
 ## Festlegungen und offene Punkte
 
-- **B2:** greift, wenn die Schwere höher ist als im direkt vorherigen Eintrag und die Beschwerde in beiden Einträgen vorkommt.
+- **B2:** greift, wenn die Schwere mindestens eine Stufe höher ist als im direkt vorherigen Eintrag und die Beschwerde in beiden Einträgen vorkommt. Eine neu dazugekommene Beschwerde löst B2 nicht aus. Ein eigener Test hält das fest.
+- **Dosisstufen:** Tirzepatid 2,5 bis 15 mg, Semaglutid 0,25 bis 2,4 mg und 7,2 mg. Sie stehen im Regelwerk.
 - **Häufigkeit:** wird erfasst, beeinflusst die Stufe aber nicht. Beispiel: „fast ständiges“ Erbrechen mit Schwere „mäßig“ ergibt in den ersten 28 Tagen Stufe 1, wenn keine andere Regel greift. Fachlich zu klären.
 - **Fälligkeit:** Der Wocheneintrag ist ab dem Wochentag fällig, der in der Erinnerung eingestellt ist. So passen Kalender und App zusammen. Er gilt als erledigt, sobald es seit dem letzten fälligen Tag (dieser eingeschlossen) einen Eintrag gibt. Zusätzliche Einträge verschieben den Rhythmus nicht. Der allererste Eintrag ist sofort fällig.
 - **Nach Stufe 3:** „Start“ zeigt ganz oben die Warnkarte, bis ein neuer Eintrag eine andere Stufe ergibt oder die Person bestätigt, dass sie die Beschwerden ärztlich abklären ließ. Wochenstatus, „Mir geht’s gut“ und „Tipp für dich“ entfallen so lange.
@@ -79,7 +80,7 @@ Alle Eingaben liegen nur im Browserspeicher des Geräts (localStorage). Es gibt 
 - **Sonstiges:** freiwillige Notiz im Eintrag, höchstens 200 Zeichen. Sie beeinflusst die Einordnung nicht und steht nur in Verlauf und Bericht. Zeichen, die die PDF-Schrift nicht kennt, werden dort vereinfacht oder zu „?“.
 - **Farben:** Türkis #0B8A8F ist der einzige kräftige Akzent. Flächen mit weißer Schrift nutzen #0A7F84, weil Weiß auf #0B8A8F nur einen Kontrast von 4,16:1 hat und WCAG AA 4,5:1 verlangt. Kleine türkise Schrift nutzt aus demselben Grund #086A6E.
 - **Mehrere Beschwerden:** Hinweise stehen nach Beschwerde gruppiert. Tipps, die sich widersprechen, erscheinen nie gemeinsam (`widersprueche` im Regelwerk). Der Tipp zur Beschwerde geht vor dem allgemeinen. Widersprechen sich zwei Beschwerden, etwa Durchfall und Verstopfung bei Ballaststoffen, entfallen beide Seiten.
-- **Quellen der Warnzeichen:** W1 und W2 haben je Wirkstoff eine eigene Quelle (`quelleJeWirkstoff`). Warnfragen und „Über diese App“ richten sich nach dem eingestellten Wirkstoff, das Ergebnis nach dem Wirkstoff zum Zeitpunkt des Eintrags.
+- **Quellen der Warnzeichen:** W1 und W2 haben je Wirkstoff eine eigene Quelle (`quelleJeWirkstoff`), jeweils mit Fachinformation und Packungsbeilage. Warnfragen und „Über diese App“ richten sich nach dem eingestellten Wirkstoff, das Ergebnis nach dem Wirkstoff zum Zeitpunkt des Eintrags.
 - **Datenverlust:** Die App bittet das Handy ab dem ersten Start, die Daten nicht von selbst zu löschen. Ob es zustimmt, entscheidet das Handy. Offene Fenster gleichen sich ab, unlesbare Daten bleiben als Kopie erhalten. Beim Laden prüft die App jeden Eintrag: Beschädigte Einträge lässt sie weg und sagt das auf dem Bildschirm. Ist eine gespeicherte Stufe unlesbar oder niedriger, als es die Antworten verlangen, bestimmt das Regelwerk sie neu. Das gilt auch für alte Einträge, wenn Regeln später strenger werden. Gegen eine gezielte Veränderung aller Angaben am Gerät schützt das nicht.
 - **Angefangener Eintrag:** wird auf dem Gerät gemerkt und am selben Tag fortgesetzt. Danach verfällt er, weil sich die Fragen auf die letzten sieben Tage beziehen.
 - **Speicher des Browsers:** Löscht das Handy den Browserspeicher, sind die Einträge trotzdem weg.
