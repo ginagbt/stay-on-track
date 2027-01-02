@@ -5,7 +5,7 @@ import { Aufklappen, BESCHWERDE_ICONS, Quelle, StufenSymbol, Titel } from '../co
 import { KontaktWeg } from '../components/KontaktWeg'
 import { formatDatum } from '../logic/datum'
 import { hinweiseAufteilen, hinweiseFuer, type EinzelHinweis } from '../logic/einordnung'
-import { beschwerdeName, regelQuelle, regelwerk } from '../logic/regelwerk'
+import { beschwerdeName, quellenzeile, regelwerk } from '../logic/regelwerk'
 import type { Einstellungen, Eintrag } from '../logic/typen'
 import { vergleiche, type Richtung } from '../logic/vergleich'
 
@@ -61,7 +61,9 @@ export function Ergebnis({ eintrag, vorheriger, einstellungen }: { eintrag: Eint
       <Aufklappen titel="Warum diese Einordnung?">
         <p>{regel.begruendung}</p>
         <p className="neben">
-          Regel {regel.id}. Quelle: {regelQuelle(regel.id, eintrag.dosis.wirkstoff)}
+          Regel {regel.id}
+          <br />
+          {quellenzeile(regel.id, eintrag.dosis.wirkstoff)}
         </p>
       </Aufklappen>
     </section>

@@ -7,7 +7,9 @@ let gewaehlt: Darstellung = 'auto'
 function anwenden() {
   const art = gewaehlt === 'auto' ? (system.matches ? 'dunkel' : 'hell') : gewaehlt
   document.documentElement.dataset.theme = art
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', HINTERGRUND[art])
+  // Zwei Angaben für hell und dunkel. Ist die Darstellung fest gewählt, gilt sie für beide.
+  for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]'))
+    meta.content = HINTERGRUND[gewaehlt === 'auto' ? (meta.media.includes('dark') ? 'dunkel' : 'hell') : gewaehlt]
 }
 
 system.addEventListener('change', anwenden)

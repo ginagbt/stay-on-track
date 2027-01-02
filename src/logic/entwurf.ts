@@ -6,6 +6,8 @@ import type { BeschwerdeId, Bewertung, Datum, Warnzeichen } from './typen'
 /** Angefangener Eintrag, damit nach einem Abbruch nichts verloren geht. Gilt nur am selben Tag. */
 export interface Entwurf {
   datum: Datum
+  /** Tag, für den der Eintrag gilt. Fehlt bei älteren Entwürfen, dann heute. */
+  tag?: Datum
   nummer: number
   gewaehlt: BeschwerdeId[]
   werte: Partial<Record<BeschwerdeId, Partial<Bewertung>>>
@@ -35,7 +37,7 @@ export function ladeEntwurf(): Entwurf | null {
     // Halb beantwortete Beschwerden sind erlaubt, falsche Werte nicht
     const ergaenzt = Object.fromEntries(Object.entries(e.werte).map(([id, w]) => [id, { haeufigkeit: 0, schwere: 0, beeintraechtigung: 0, ...w }]))
     if (!istBeschwerden(ergaenzt) || !Object.values(e.warn).every((w) => typeof w === 'boolean')) return null
-    return e
+    return typeof e.tag === 'string' ? e : { ...e, tag: undefined }
   } catch {
     return null
   }

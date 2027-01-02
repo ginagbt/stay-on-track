@@ -1,5 +1,5 @@
 import { heute } from './datum'
-import { bestaetigeAbklaerung, neuerEintrag } from './eintrag'
+import { bestaetigeAbklaerung, mitEintrag, neuerEintrag } from './eintrag'
 import { skalenwert } from './regelwerk'
 import type { AppDaten, Beschwerden, Bewertung, Warnzeichen, WirkstoffId } from './typen'
 
@@ -99,8 +99,8 @@ export function beispieldaten(wirkstoff: WirkstoffId, jetzt = new Date()): { dat
       daten = { ...daten, dosen: [...daten.dosen, { wirkstoff, mg: e.mg, datum: heute(zeit) }] }
       continue
     }
-    const eintrag = neuerEintrag(daten, e.beschwerden, { W1: false, W2: false, ...e.warn }, zeit)
-    daten = { ...daten, eintraege: [...daten.eintraege, eintrag] }
+    const eintrag = { ...neuerEintrag(daten, e.beschwerden, { W1: false, W2: false, ...e.warn }, zeit), ...(e.fall && { fall: e.fall }) }
+    daten = mitEintrag(daten, eintrag)
     if (e.abgeklaert) daten = bestaetigeAbklaerung(daten, eintrag.id, am(e.vorTagen - 1, 12))
     if (e.fall) faelle[e.fall] = eintrag.id
   }

@@ -2,10 +2,12 @@ import { FlaskConical, Trash2 } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { version } from '../../package.json'
 import { Aufklappen, Auswahl, Titel } from '../components/Bausteine'
+import { BeispielRueckfrage } from '../components/BeispielRueckfrage'
 import { ErinnerungFelder } from '../components/Erinnerung'
 import { LogoMitSchriftzug } from '../components/Logo'
 import { Rueckfrage } from '../components/Rueckfrage'
 import { heute } from '../logic/datum'
+import { mitDosen } from '../logic/eintrag'
 import { buchungswahl, pruefeLink, pruefeTelefon, type Buchungsart } from '../logic/kontakt'
 import { beschwerdeName, formatMg, regelQuelle, regelwerk, wirkstoffVon } from '../logic/regelwerk'
 import type { AppDaten, BeschwerdeId, Buchungswahl, Darstellung, WirkstoffId } from '../logic/typen'
@@ -109,11 +111,11 @@ export function Einstellungen({ daten, sichern, loeschen, beispielLaden, beispie
     if (mg === undefined) return fehler('Bitte wähle deine Dosisstufe aus.')
     if (!datum) return fehler('Bitte gib das Datum deiner letzten Dosisänderung an.')
     if (datum > heute()) return fehler('Bitte gib ein Datum an, das nicht in der Zukunft liegt.')
-    if (vorigeDosis && datum <= vorigeDosis.datum) return fehler('Das Datum muss nach der vorherigen Dosisänderung liegen.')
+    if (vorigeDosis && datum < vorigeDosis.datum) return fehler('Das Datum darf nicht vor der vorherigen Dosisänderung liegen.')
     if (praxisTelefon === null) return fehler('Bitte schau noch einmal auf die Telefonnummer.')
     if (terminportal === null) return fehler('Bitte schau noch einmal auf den Link zur Terminbuchung.')
     if (videosprechstunde === null) return fehler('Bitte schau noch einmal auf den Link zur Videosprechstunde.')
-    const gespeichert = sichern({
+    const neu: AppDaten = {
       ...daten,
       einstellungen: {
         ...e,
@@ -127,8 +129,12 @@ export function Einstellungen({ daten, sichern, loeschen, beispielLaden, beispie
         erinnerungTag: tag,
         erinnerungZeit: zeit || '18:00',
       },
-      dosen: [...daten.dosen.slice(0, -1), { wirkstoff, mg, datum }],
-    })
+    }
+    // Nur wenn die Dosis berichtigt wurde, gehen die Einträge seitdem mit
+    const geaendert = wirkstoff !== dosis.wirkstoff || mg !== dosis.mg || datum !== dosis.datum
+    const fruehestes = datum < dosis.datum ? datum : dosis.datum
+    const dosen = [...daten.dosen.slice(0, -1), { wirkstoff, mg, datum }]
+    const gespeichert = sichern(geaendert ? mitDosen(neu, dosen, (x) => x.datum > fruehestes || x.dosis.datum === dosis.datum) : neu)
     if (gespeichert) setMeldung({ fehler: false, text: 'Gespeichert.' })
   }
 
@@ -249,6 +255,9 @@ export function Einstellungen({ daten, sichern, loeschen, beispielLaden, beispie
                 {q.wofuer}: {q.quelle}
               </li>
             ))}
+            <li>
+              {regelwerk.texte.quelleBasch.quelle}: {regelwerk.texte.quelleBasch.text}
+            </li>
           </ul>
         </Aufklappen>
         <Aufklappen titel="Doctolib und TeleClinic">
@@ -277,9 +286,7 @@ export function Einstellungen({ daten, sichern, loeschen, beispielLaden, beispie
         </Rueckfrage>
       )}
       {beispiel && (
-        <Rueckfrage frage={`Beispiel ${wirkstoffVon(beispiel).name} laden?`} ja="Laden" bestaetigt={() => beispielLaden(beispiel)} schliessen={() => setBeispiel(null)}>
-          <p>Die App zeigt dann erfundene Daten statt deiner eigenen. Deine Daten kommen zurück, wenn du die Beispieldaten entfernst.</p>
-        </Rueckfrage>
+        <BeispielRueckfrage wirkstoff={beispiel} laden={beispielLaden} schliessen={() => setBeispiel(null)} />
       )}
       {frage === 'entfernen' && (
         <Rueckfrage frage="Beispieldaten entfernen?" ja="Entfernen" bestaetigt={beispielEntfernen} schliessen={() => setFrage(null)}>

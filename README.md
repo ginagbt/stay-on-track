@@ -26,9 +26,17 @@ npm run preview
 npm test
 ```
 
-Prüft die Fallbeispiele F1 bis F4, die Regeln B1 bis B4, die Berechnung der Tage, die Ausgabe je Stufe, den Vergleich mit dem letzten Eintrag, den Tipp für dich, die bisherigen Dosisstufen, die Warnkarte mit Bestätigung, den PDF-Bericht, die Begleitfigur, das Laden älterer Daten und die Beispieldaten.
+Prüft die Fallbeispiele F1 bis F4, die Regeln B1 bis B4, die Berechnung der Tage, die Ausgabe je Stufe, den Vergleich mit dem letzten Eintrag, den Tipp für dich, die bisherigen Dosisstufen, die Warnkarte mit Bestätigung, das Nachtragen, die Quellenzeilen, den PDF-Bericht, die Begleitfigur, das Laden älterer Daten und die Beispieldaten.
+
+```bash
+npm run test:layout
+```
+
+Prüft das Layout in Google Chrome (muss installiert sein) auf acht Handygrößen von 320 x 568 bis 430 x 932, jeweils hell, dunkel und mit 150 % Schriftgröße: kein waagrechtes Scrollen, nichts abgeschnitten, keine Überlappung, Tippflächen ab 48 px. Bei normaler Schrift müssen außerdem alle Kontaktwege der Stufe 3 und die beiden Hauptknöpfe auf „Start“ ohne Scrollen sichtbar sein. Danach klickt die Prüfung Beispielverlauf, Nachtragen und Dosisänderung einmal durch.
 
 ## Vorführen
+
+Solange es keine Einträge gibt, steht auf „Start“ der Link „Beispielverlauf ansehen“. Er lädt nach einer Rückfrage den Verlauf zum eigenen Wirkstoff. Im Verlauf steht dann klein die Fallbezeichnung, zum Beispiel „Fall F2“.
 
 Unter **Einstellungen → Vorführung** gibt es zwei erfundene Verläufe: „Beispiel Tirzepatid“ über 17 Wochen mit F1 und F4, „Beispiel Semaglutid“ über 20 Wochen mit F2, F3a und F3b. Die Dosis steigt darin nicht in festem Takt, sondern erst, wenn die Beschwerden abgeklungen sind. Nach stärkeren Beschwerden dauert es länger. Der Wirkstoff wechselt nicht. Eine Praxisnummer ist nicht hinterlegt. Die Stufen berechnet dabei das Regelwerk. Die eigenen Daten liegen so lange auf dem Gerät bereit und kommen mit „Beispieldaten entfernen“ zurück.
 
@@ -60,6 +68,10 @@ Alle Eingaben liegen nur im Browserspeicher des Geräts (localStorage). Es gibt 
 - **Logo und Begleitfigur** sind als SVG nach eigenen Vorlagen nachgezeichnet. Die Vorlagen gehören nicht zur App. Bildzeichen ist die Figur mit Kalender in einem weißen Kreis auf Türkis (`public/logo.svg`). Es ist App-Symbol und Logo. Beim Öffnen erscheint es mit weißem Schriftzug auf Türkis (`public/startbild.svg`).
 - **Begleitfigur:** reine Dekoration, nur auf „Start“. Beim Öffnen winkt sie, danach hält sie den Kalender. Nach jedem Eintrag zeigt sie einmal kurz den Kalender mit Häkchen, unabhängig von Stufe und Beschwerden. Bei reduzierter Bewegung steht sie still in neutraler Pose. In den Einstellungen lässt sie sich ausblenden.
 - **Rückfragen** erscheinen als Feld von unten, vor allem vor dem Verwerfen, Löschen und Wechseln des Wirkstoffs.
+- **Systemleisten:** Die Leisten des Handys bleiben unauffällig, nur das Startbild ist türkis.
+  - *Android:* Die Farben kommen aus `theme_color` und `background_color` im Manifest (`vite.config.ts`) und aus `theme-color` in `index.html`, dort getrennt für hell und dunkel. Beide stehen auf dem Hintergrund der App. Das Manifest kennt nur eine Farbe, deshalb ist das kurze Startbild von Android auch im Dunkelmodus hell. Ob die Navigationsleiste unten schwarz, hell oder durchsichtig ist, entscheiden am Ende Android und Chrome. Eine App im Browser kann das nicht fest vorgeben. Installierte Apps übernehmen neue Farben erst nach einiger Zeit, sofort nach Löschen und neuem Installieren.
+  - *iPhone und iPad:* Eine Navigationsleiste wie bei Android gibt es nicht. Unter dem Strich am unteren Rand liegt der Hintergrund der App. Für die Statusleiste der installierten App sieht Apple nur `apple-mobile-web-app-status-bar-style` mit drei festen Werten vor. Die App nutzt den Standard.
+- **Kleine Bildschirme:** Bis 700 px Höhe rücken Kopfkarte, Dosiskarte und Abstände zusammen. Die Knöpfe bleiben gleich groß.
 - **Ein Akzent:** Türkis, dazu Weißraum, Karten mit 16 px Radius, heller und dunkler Modus.
 - **Barrierefreiheit:** Tippflächen ab 48 px, Kontraste nach WCAG AA, Beschriftungen für Vorleseprogramme, Schrift wächst mit der Systemschrift (iPhone sowie Chrome auf Android in neueren Fassungen), reduzierte Bewegung wird beachtet.
 
@@ -67,6 +79,10 @@ Alle Eingaben liegen nur im Browserspeicher des Geräts (localStorage). Es gibt 
 
 - **B2:** greift, wenn die Schwere mindestens eine Stufe höher ist als im direkt vorherigen Eintrag und die Beschwerde in beiden Einträgen vorkommt. Eine neu dazugekommene Beschwerde löst B2 nicht aus. Ein eigener Test hält das fest.
 - **Dosisstufen:** Tirzepatid 2,5 bis 15 mg, Semaglutid 0,25 bis 2,4 mg und 7,2 mg. Sie stehen im Regelwerk.
+- **Quellen von B1 bis B4:** B1 und B2 sind aus dem Symptom-Monitoring in der Krebsmedizin übertragen (Basch et al., 2016). B3 und B4 sind eigene Festlegungen.
+- **Nachtragen:** Ein Eintrag lässt sich bis zu 14 Tage zurückdatieren, aber nicht vor die erste eingetragene Dosis, weil die Tage seit der Erhöhung sonst unbekannt sind. Die Fragen gelten für die sieben Tage bis zum gewählten Tag. Dosis und Tage richten sich nach diesem Tag, B2 vergleicht mit dem Eintrag, der zeitlich davor liegt. Spätere Einträge behalten ihre Stufe. Verlauf und Bericht zeigen „nachgetragen am …“.
+- **Nachgetragenes Warnzeichen:** ergibt Stufe 3 mit Kontaktwegen. Die Warnkarte auf „Start“ erscheint auch dann, wenn es schon Einträge zu späteren Tagen gibt.
+- **Dosis rückwirkend ändern:** geht ab dem Datum der vorherigen Dosisstufe. Die Tage der Einträge danach werden neu berechnet, keine Stufe wird herabgesetzt. Das gilt auch, wenn die aktuelle Dosis in den Einstellungen berichtigt wird. Liegt die Erhöhung dadurch länger zurück und greift B3, steigt die Stufe.
 - **Häufigkeit:** wird erfasst, beeinflusst die Stufe aber nicht. Beispiel: „fast ständiges“ Erbrechen mit Schwere „mäßig“ ergibt in den ersten 28 Tagen Stufe 1, wenn keine andere Regel greift. Fachlich zu klären.
 - **Fälligkeit:** Der Wocheneintrag ist ab dem Wochentag fällig, der in der Erinnerung eingestellt ist. So passen Kalender und App zusammen. Er gilt als erledigt, sobald es seit dem letzten fälligen Tag (dieser eingeschlossen) einen Eintrag gibt. Zusätzliche Einträge verschieben den Rhythmus nicht. Der allererste Eintrag ist sofort fällig.
 - **Nach Stufe 3:** „Start“ zeigt ganz oben die Warnkarte, bis ein neuer Eintrag eine andere Stufe ergibt oder die Person bestätigt, dass sie die Beschwerden ärztlich abklären ließ. Wochenstatus, „Mir geht’s gut“ und „Tipp für dich“ entfallen so lange.

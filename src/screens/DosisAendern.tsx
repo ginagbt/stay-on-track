@@ -2,7 +2,8 @@ import { Info } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Auswahl, DosisHinweis, Titel } from '../components/Bausteine'
 import { Strecke } from '../components/Strecke'
-import { formatDatum, heute, plusTage } from '../logic/datum'
+import { formatDatum, heute } from '../logic/datum'
+import { mitDosen } from '../logic/eintrag'
 import { formatMg, wirkstoffVon } from '../logic/regelwerk'
 import type { AppDaten } from '../logic/typen'
 
@@ -39,8 +40,9 @@ export function DosisAendern({ daten, sichern }: { daten: AppDaten; sichern: (d:
     e.preventDefault()
     if (mg === undefined) return setFehler('Bitte wähle deine neue Dosisstufe aus.')
     if (!datum || datum > heute()) return setFehler('Bitte gib ein Datum an, das nicht in der Zukunft liegt.')
-    if (datum <= aktuell.datum) return setFehler(`Bitte gib ein Datum nach dem ${formatDatum(aktuell.datum)} an.`)
-    if (sichern({ ...daten, dosen: [...daten.dosen, { wirkstoff: aktuell.wirkstoff, mg, datum }] })) setFertig(true)
+    if (datum < aktuell.datum) return setFehler(`Bitte gib ein Datum ab dem ${formatDatum(aktuell.datum)} an. Seitdem gilt deine bisherige Dosis.`)
+    // Liegt das Datum zurück, zählen die Einträge danach ab der neuen Dosis
+    if (sichern(mitDosen(daten, [...daten.dosen, { wirkstoff: aktuell.wirkstoff, mg, datum }], (x) => x.datum > datum))) setFertig(true)
   }
 
   return (
@@ -64,7 +66,7 @@ export function DosisAendern({ daten, sichern }: { daten: AppDaten; sichern: (d:
         />
         <label className="feld">
           Datum der Änderung
-          <input type="date" value={datum} min={plusTage(aktuell.datum, 1)} max={heute()} onChange={(e) => setDatum(e.target.value)} />
+          <input type="date" value={datum} min={aktuell.datum} max={heute()} onChange={(e) => setDatum(e.target.value)} />
         </label>
       </section>
       {fehler && (

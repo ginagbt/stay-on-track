@@ -69,7 +69,7 @@ export function Verlauf({ daten, sichern }: { daten: AppDaten; sichern: (d: AppD
       <ul className="liste">
         {liste.map(({ datum, eintrag, dosis }) =>
           dosis ? (
-            <li key={`dosis-${datum}`} className="dosis-zeile">
+            <li key={`dosis-${datum}-${dosis.mg}`} className="dosis-zeile">
               <strong>
                 {wirkstoffVon(dosis.wirkstoff).name} {formatMg(dosis.mg)}
               </strong>{' '}
@@ -82,6 +82,8 @@ export function Verlauf({ daten, sichern }: { daten: AppDaten; sichern: (d: AppD
                   {formatDatum(datum)}
                   {woche(datum) > 0 && `, Therapiewoche ${woche(datum)}`}
                 </span>
+                {eintrag!.nachgetragenAm && <small className="neben klein-angabe">nachgetragen am {formatDatum(eintrag!.nachgetragenAm)}</small>}
+                {daten.beispiel && eintrag!.fall && <small className="neben klein-angabe">Fall {eintrag!.fall}</small>}
                 <StufenAbzeichen stufe={eintrag!.stufe} />
                 {regelwerk.beschwerden.map((b) => {
                   const w = eintrag!.beschwerden[b.id]

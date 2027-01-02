@@ -30,6 +30,9 @@ export function formatDatum(datum: Datum): string {
   return `${t}.${m}.${j}`
 }
 
+/** Zum Beispiel "30.12." */
+export const formatKurz = (datum: Datum) => formatDatum(datum).slice(0, 6)
+
 /**
  * Der Rhythmus folgt dem Wochentag aus der Erinnerung. Erledigt ist die Woche, sobald es seit dem
  * letzten fälligen Tag (dieser eingeschlossen) einen Eintrag gibt. Der allererste Eintrag ist sofort fällig.

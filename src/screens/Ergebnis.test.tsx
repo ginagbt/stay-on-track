@@ -105,3 +105,22 @@ it('Quellen von Tipps und Hinweisen stehen erst nach dem Antippen da', () => {
   expect(html).not.toMatch(/Gorgojo|Wharton|Mozaffarian|Saha/)
   expect(html).toContain('Fachliche Empfehlung, ersetzt keine ärztliche Beratung')
 })
+
+it.each([
+  ['B1', { uebelkeit: schwer }, undefined, 'Quelle: Basch et al. (2016), aus der Krebsmedizin übertragen'],
+  ['B2', { uebelkeit: { ...leicht, schwere: 2 } }, { uebelkeit: leicht }, 'Quelle: in Anlehnung an Basch et al. (2016), aus der Krebsmedizin übertragen'],
+  ['B3', { uebelkeit: { ...leicht, schwere: 2 } }, undefined, 'Eigene Festlegung, wird von Fachleuten geprüft'],
+  ['B4', { uebelkeit: { ...leicht, beeintraechtigung: 3 } }, undefined, 'Eigene Festlegung, wird von Fachleuten geprüft'],
+] as const)('Quellenzeile zu %s', (id, beschwerden, vorher, zeile) => {
+  const daten: AppDaten = {
+    schema: 1,
+    einstellungen: { praxisTelefon: '', terminportal: '', videosprechstunde: '', erinnerungTag: 0, erinnerungZeit: '18:00' },
+    dosen: [{ wirkstoff: 'tirzepatid', mg: 5, datum: id === 'B3' ? '2026-11-01' : '2026-12-01' }],
+    eintraege: [],
+  }
+  if (vorher) daten.eintraege = [neuerEintrag(daten, vorher, KEINE, new Date(2026, 11, 5))]
+  const eintrag = neuerEintrag(daten, beschwerden, KEINE, new Date(2026, 11, 10))
+  expect(eintrag.regel).toBe(id)
+  const html = renderToStaticMarkup(<Ergebnis eintrag={eintrag} einstellungen={daten.einstellungen} />)
+  expect(html).toContain(`Regel ${id}<br/>${zeile}</p>`)
+})

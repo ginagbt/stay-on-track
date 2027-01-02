@@ -15,7 +15,7 @@ const leer: AppDaten = {
 const eintrag = neuerEintrag(leer, {}, { W1: true, W2: false })
 const offen: AppDaten = { ...leer, eintraege: [eintrag] }
 const bestaetigt = bestaetigeAbklaerung(offen, eintrag.id, new Date(2026, 11, 26))
-const zeige = (daten: AppDaten) => renderToStaticMarkup(<Start daten={daten} sichern={() => true} />)
+const zeige = (daten: AppDaten) => renderToStaticMarkup(<Start daten={daten} sichern={() => true} beispielLaden={() => {}} />)
 const ZEILE = 'Letzter Eintrag: Abklären lassen, ärztlich abgeklärt'
 
 describe('Warnkarte nach Stufe 3', () => {
@@ -52,4 +52,13 @@ it('Letzter Eintrag zeigt Datum und Farbe, das Wort nur für Vorleseprogramme', 
   const html = zeige(daten)
   expect(html).toContain('20.12.2026<span class="stufen-symbol stufe-1" aria-hidden="true"></span><span class="nur-vorlesen">Erwartbar</span>')
   expect(html).not.toContain(' · ')
+})
+
+describe('Hinweis „Beispielverlauf ansehen“', () => {
+  const HINWEIS = 'Beispielverlauf ansehen'
+  it('steht nur, solange es keine Einträge und keine Beispieldaten gibt', () => {
+    expect(zeige(leer)).toContain(HINWEIS)
+    expect(zeige(offen)).not.toContain(HINWEIS)
+    expect(zeige({ ...leer, beispiel: true })).not.toContain(HINWEIS)
+  })
 })

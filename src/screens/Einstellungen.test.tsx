@@ -32,3 +32,9 @@ it('zeigt Logo, Schalter für den Begleiter (an) und den Praxisnamen über der N
   expect(html.indexOf('Name der Praxis')).toBeLessThan(html.indexOf('Telefonnummer der Praxis'))
   expect(html).not.toContain('Praxisnummer')
 })
+
+it('Die Quellenübersicht erklärt, woher B1 und B2 kommen', () => {
+  expect(html).toContain(
+    'Basch et al. (2016): Schwelle für B1 (ab schwer) und Prinzip von B2 (Zunahme) stammen aus dem Symptom-Monitoring in der Krebsmedizin. Dort wurde das Behandlungsteam informiert. Für die GLP-1-Therapie ist das nicht eigens geprüft.',
+  )
+})

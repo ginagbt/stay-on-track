@@ -38,7 +38,7 @@ describe('Semaglutid 7,2 mg', () => {
   it('erscheint in Start, Verlauf und Bericht', () => {
     const daten = { ...nachher, eintraege: [neuerEintrag(nachher, {}, NEIN, new Date(2026, 11, 11))] }
     expect(bisherigeStufen(daten.dosen, 'semaglutid')).toEqual([2.4, 7.2])
-    expect(renderToStaticMarkup(<Start daten={daten} sichern={() => true} />)).toContain('7,2 mg, aktuelle Stufe')
+    expect(renderToStaticMarkup(<Start daten={daten} sichern={() => true} beispielLaden={() => {}} />)).toContain('7,2 mg, aktuelle Stufe')
     expect(renderToStaticMarkup(<Verlauf daten={daten} sichern={() => true} />)).toContain('<strong>7,2 mg</strong>')
     expect(berichtPdf(berichtInhalt(daten)).output()).toContain('Semaglutid 7,2 mg, seit 01.12.2026')
   })
@@ -85,10 +85,10 @@ describe('Dosis senken', () => {
     expect(letzteErhoehung([...dosen, { wirkstoff: 'semaglutid', mg: 0.25, datum: '2026-12-01' }]).datum).toBe('2026-12-01')
   })
   it('zeigt die gesenkte Stufe als aktuelle in Start, Verlauf und Bericht', () => {
-    const start = renderToStaticMarkup(<Start daten={gesenkt} sichern={() => true} />)
+    const start = renderToStaticMarkup(<Start daten={gesenkt} sichern={() => true} beispielLaden={() => {}} />)
     expect(start).toContain('5 mg, aktuelle Stufe')
     expect(start).toContain('7,5 mg, frühere Stufe')
-    expect(start).toContain('Diese Dosis nimmst du seit 01.12.2026')
+    expect(start).toContain('Diese Dosis gilt seit 01.12.2026')
     expect(renderToStaticMarkup(<Verlauf daten={gesenkt} sichern={() => true} />)).toContain('seit 01.12.2026')
     expect(berichtInhalt(gesenkt).dosen.at(-1)).toBe('Tirzepatid 5 mg, seit 01.12.2026')
     expect(pruefeDaten(gesenkt)?.daten).toEqual(gesenkt)

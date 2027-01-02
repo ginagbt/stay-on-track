@@ -16,7 +16,7 @@ const leer: AppDaten = {
   eintraege: [],
 }
 const nach = (beschwerden: Beschwerden, W1 = false): AppDaten => ({ ...leer, eintraege: [neuerEintrag(leer, beschwerden, { W1, W2: false })] })
-const start = (daten: AppDaten) => renderToStaticMarkup(<Start daten={daten} sichern={() => true} />)
+const start = (daten: AppDaten) => renderToStaticMarkup(<Start daten={daten} sichern={() => true} beispielLaden={() => {}} />)
 const figur = (daten: AppDaten) => start(daten).match(/<span class="begleiter.*?<\/svg><\/span>/)?.[0]
 const schwer = { uebelkeit: { haeufigkeit: 4, schwere: 4, beeintraechtigung: 4 } }
 

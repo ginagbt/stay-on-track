@@ -103,6 +103,7 @@ export function Bericht({ daten }: { daten: AppDaten }) {
                   <td>
                     <span className="datum">{e.datum}</span>
                     <small>{e.tag}</small>
+                    {e.nachgetragen && <small>{e.nachgetragen}</small>}
                   </td>
                   <td>
                     <strong>{e.stufe}</strong>

@@ -5,8 +5,9 @@ import { Ablauf, Antworten, useSchritte } from '../components/Ablauf'
 import { Aufklappen, BESCHWERDE_ICONS, Titel } from '../components/Bausteine'
 import { Rueckfrage } from '../components/Rueckfrage'
 import { meldeEintrag } from '../logic/begleiter'
+import { formatDatum, formatKurz, heute } from '../logic/datum'
 import { ladeEntwurf, loescheEntwurf, merkeEntwurf } from '../logic/entwurf'
-import { mitSonstiges, neuerEintrag } from '../logic/eintrag'
+import { dosisAm, fruehesterTag, mitEintrag, mitSonstiges, neuerEintrag, tagErlaubt } from '../logic/eintrag'
 import { beschwerdeName, regelQuelle, regelwerk } from '../logic/regelwerk'
 import type { AppDaten, BeschwerdeId, Beschwerden, Bewertung, Warnzeichen, WarnzeichenId } from '../logic/typen'
 
@@ -29,6 +30,13 @@ export function EintragScreen({ daten, sichern }: { daten: AppDaten; sichern: (d
   const [werte, setWerte] = useState<Partial<Record<BeschwerdeId, Partial<Bewertung>>>>(entwurf?.werte ?? {})
   const [warn, setWarn] = useState<Partial<Warnzeichen>>(entwurf?.warn ?? {})
   const [notiz, setNotiz] = useState(entwurf?.notiz ?? '')
+  const stichtag = heute()
+  const [tag, setTag] = useState(entwurf?.tag && tagErlaubt(daten.dosen, entwurf.tag, stichtag) ? entwurf.tag : stichtag)
+  const [tagFehler, setTagFehler] = useState(false)
+  const fruehester = fruehesterTag(daten.dosen, stichtag)
+  const tagGut = tagErlaubt(daten.dosen, tag, stichtag)
+  const zeitraum = tag === stichtag || !tagGut ? 'in den letzten sieben Tagen' : `in den sieben Tagen bis zum ${formatKurz(tag)}`
+  const Zeitraum = zeitraum.replace('in', 'In')
   const [verwerfen, setVerwerfen] = useState(false)
 
   // Feste Reihenfolge wie im Regelwerk, egal in welcher Reihenfolge angetippt wurde
@@ -44,7 +52,7 @@ export function EintragScreen({ daten, sichern }: { daten: AppDaten; sichern: (d
   const start = entwurf ? Math.min(entwurf.nummer, offen < 0 ? schritte.length - 1 : offen) : 0
   const { nummer, rueckwaerts, weiter, zurueck, antworte } = useSchritte(start)
   const [startNummer] = useState(start)
-  useEffect(() => merkeEntwurf({ nummer, gewaehlt, werte, warn, notiz }), [nummer, gewaehlt, werte, warn, notiz])
+  useEffect(() => merkeEntwurf({ nummer, gewaehlt, werte, warn, notiz, tag }), [nummer, gewaehlt, werte, warn, notiz, tag])
   const schritt = schritte[nummer]
   const letzter = nummer === schritte.length - 1
 
@@ -57,8 +65,8 @@ export function EintragScreen({ daten, sichern }: { daten: AppDaten; sichern: (d
 
   const speichern = () => {
     const beschwerden = Object.fromEntries(ids.map((id) => [id, werte[id]])) as Beschwerden
-    const eintrag = mitSonstiges(neuerEintrag(daten, beschwerden, warn as Warnzeichen), notiz)
-    if (sichern({ ...daten, eintraege: [...daten.eintraege, eintrag] })) {
+    const eintrag = mitSonstiges(neuerEintrag(daten, beschwerden, warn as Warnzeichen, new Date(), tag), notiz)
+    if (sichern(mitEintrag(daten, eintrag))) {
       loescheEntwurf()
       meldeEintrag()
       gehe(`ergebnis/${eintrag.id}`, true)
@@ -76,7 +84,27 @@ export function EintragScreen({ daten, sichern }: { daten: AppDaten; sichern: (d
         )}
         {schritt.art === 'auswahl' && (
           <>
-            <Titel>Welche Beschwerden hattest du in den letzten sieben Tagen?</Titel>
+            <Titel>Welche Beschwerden hattest du {zeitraum}?</Titel>
+            <label className="tagwahl">
+              <span>Für welchen Tag?</span>
+              <input
+                type="date"
+                value={tag}
+                min={fruehester}
+                max={stichtag}
+                aria-invalid={tagFehler && !tagGut}
+                aria-describedby={tagFehler && !tagGut ? 'tag-fehler' : undefined}
+                onChange={(e) => {
+                  setTag(e.target.value)
+                  setTagFehler(true)
+                }}
+              />
+            </label>
+            {tagFehler && !tagGut && (
+              <p className="fehler" id="tag-fehler" role="alert">
+                Bitte wähle einen Tag vom {formatDatum(fruehester)} bis heute.
+              </p>
+            )}
             <p className="neben">Du kannst mehrere Beschwerden antippen.</p>
             <div className="beschwerden">
               {regelwerk.beschwerden.map((b) => {
@@ -104,7 +132,7 @@ export function EintragScreen({ daten, sichern }: { daten: AppDaten; sichern: (d
               })}
             </div>
             <div className="fuss">
-              <button type="button" className="haupt" disabled={ids.length === 0} onClick={weiter}>
+              <button type="button" className="haupt" disabled={ids.length === 0 || !tagGut} onClick={weiter}>
                 Weiter
               </button>
             </div>
@@ -118,7 +146,7 @@ export function EintragScreen({ daten, sichern }: { daten: AppDaten; sichern: (d
               {beschwerdeName(schritt.id)}
             </p>
             <Titel>{schritt.frage.frage(beschwerdeName(schritt.id))}</Titel>
-            <p className="neben">In den letzten sieben Tagen</p>
+            <p className="neben">{Zeitraum}</p>
             <Antworten
               optionen={regelwerk.skalen[schritt.frage.feld].map((text, wert) => ({ text, wert }))}
               wert={werte[schritt.id]?.[schritt.frage.feld]}
@@ -158,12 +186,14 @@ export function EintragScreen({ daten, sichern }: { daten: AppDaten; sichern: (d
         {schritt.art === 'warnzeichen' && (
           <>
             <Titel>{schritt.frage}</Titel>
+            {/* Beim Nachtragen geht es um den gewählten Zeitraum, nicht um heute */}
+            {tag !== stichtag && <p className="neben">{Zeitraum}</p>}
             <div className="ja-nein">
               <Antworten optionen={JA_NEIN} wert={warn[schritt.id]} waehle={(wert) => setWarn({ ...warn, [schritt.id]: wert })} />
             </div>
             <div className="klein">
               <Aufklappen titel="Quelle">
-                <p className="neben">{regelQuelle(schritt.id, daten.dosen.at(-1)!.wirkstoff)}</p>
+                <p className="neben">{regelQuelle(schritt.id, dosisAm(daten.dosen, tag).wirkstoff)}</p>
               </Aufklappen>
             </div>
             {/* Hier bewusst mit Bestätigung, weil die Antwort über Stufe 3 entscheidet */}

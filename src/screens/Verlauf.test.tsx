@@ -21,3 +21,12 @@ describe('Verlauf mit Sodbrennen oder Aufstoßen', () => {
     expect(zeige(laden()!)).not.toContain('Sodbrennen')
   })
 })
+
+describe('Fallbezeichnung', () => {
+  it.each([['tirzepatid', ['F4', 'F1']], ['semaglutid', ['F2', 'F3b', 'F3a']]] as const)('steht bei Beispiel %s klein am Eintrag', (wirkstoff, faelle) => {
+    expect([...zeige(beispieldaten(wirkstoff).daten).matchAll(/>Fall (?:<!-- -->)?(F\w+)</g)].map((m) => m[1])).toEqual(faelle)
+  })
+  it('steht nie bei eigenen Daten', () => {
+    expect(zeige({ ...beispieldaten('tirzepatid').daten, beispiel: undefined })).not.toMatch(/>Fall /)
+  })
+})

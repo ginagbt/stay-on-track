@@ -57,7 +57,7 @@ export function Verlaufsbild({ daten, beschwerde }: { daten: AppDaten; beschwerd
           Therapiewoche
         </text>
         {linien.map((l) => (
-          <g key={l.datum}>
+          <g key={`${l.datum}-${l.text}`}>
             <line className="dosislinie" x1={l.pos} x2={l.pos} y1={OBEN - 9} y2={UNTEN} />
             {l.zeigen && (
               <text className="dosistext" x={Math.min(l.pos, RECHTS - 14)} y={OBEN - 14} textAnchor="middle">

@@ -47,6 +47,9 @@ function pruefeEintrag(x: unknown, vorherige: Beschwerden | undefined): { eintra
   const eintrag = { ...x } as unknown as Eintrag
   if (!istDatum(eintrag.abgeklaertAm)) delete eintrag.abgeklaertAm
   if (typeof eintrag.sonstiges !== 'string') delete eintrag.sonstiges
+  // Zusatzangaben ohne Einfluss auf die Stufe: Unlesbares entfällt, der Eintrag bleibt
+  if (!istDatum(eintrag.nachgetragenAm) || eintrag.nachgetragenAm <= eintrag.datum) delete eintrag.nachgetragenAm
+  if (typeof eintrag.fall !== 'string' || !/^F\d[a-z]?$/.test(eintrag.fall)) delete eintrag.fall
 
   const lesbar = [1, 2, 3].includes(x.stufe as number)
   const gespeichert = regelwerk.regeln.find((r) => r.id === x.regel)
@@ -103,6 +106,9 @@ export function pruefeDaten(x: unknown): { daten: AppDaten; befund: Befund } | n
       if (ergebnis.korrigiert) befund.korrigiert++
     }
   }
+
+  // Die App verlässt sich auf die zeitliche Reihenfolge. Am selben Tag bleibt die Reihenfolge der Eingabe.
+  eintraege.sort((a, b) => a.datum.localeCompare(b.datum))
 
   const roheDosen = Array.isArray(x.dosen) ? x.dosen : []
   let dosen = roheDosen.filter(istDosis)

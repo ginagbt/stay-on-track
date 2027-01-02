@@ -1,3 +1,4 @@
+import { dosisAm } from '../logic/eintrag'
 import { formatMg, regelwerk } from '../logic/regelwerk'
 import type { Dosis, Eintrag, WirkstoffId } from '../logic/typen'
 import { StufenSymbol } from './Bausteine'
@@ -56,6 +57,3 @@ export function StufenListe({ dosen, wirkstoff, eintraege }: { dosen: Dosis[]; w
     </ol>
   )
 }
-
-/** Die Dosis, die am Tag des Eintrags galt. Richtet sich nach dem Datum, damit Berichtigungen mitgehen. */
-export const dosisAm = (dosen: Dosis[], datum: string) => dosen.filter((d) => d.datum <= datum).at(-1) ?? dosen[0]

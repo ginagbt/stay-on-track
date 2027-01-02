@@ -1,5 +1,5 @@
 {
-  "version": "0.9.4",
+  "version": "0.9.5",
   "skalen": {
     "haeufigkeit": [
       "nie",
@@ -120,7 +120,7 @@
         "schwere": "schwer"
       },
       "begruendung": "Mindestens eine Beschwerde ist schwer oder sehr schwer.",
-      "quelle": "Basch et al., 2016"
+      "quelle": "Basch et al. (2016), aus der Krebsmedizin übertragen"
     },
     {
       "id": "B2",
@@ -129,7 +129,7 @@
         "art": "schwereZunahme"
       },
       "begruendung": "Mindestens eine Beschwerde ist stärker als in deinem vorherigen Eintrag.",
-      "quelle": "Basch et al., 2016"
+      "quelle": "in Anlehnung an Basch et al. (2016), aus der Krebsmedizin übertragen"
     },
     {
       "id": "B3",
@@ -140,7 +140,7 @@
         "mehrAlsTage": 28
       },
       "begruendung": "Mindestens eine Beschwerde ist mäßig oder stärker, obwohl die letzte Dosiserhöhung mehr als 28 Tage her ist.",
-      "quelle": "Eigene Festlegung"
+      "quelle": "Eigene Festlegung, wird von Fachleuten geprüft"
     },
     {
       "id": "B4",
@@ -150,7 +150,7 @@
         "beeintraechtigung": "ziemlich"
       },
       "begruendung": "Mindestens eine Beschwerde beeinträchtigt dich ziemlich oder sehr.",
-      "quelle": "Eigene Festlegung"
+      "quelle": "Eigene Festlegung, wird von Fachleuten geprüft"
     }
   ],
   "stufen": {
@@ -392,6 +392,10 @@
     "dosiserhoehung": {
       "text": "In den Wochen nach einer Dosiserhöhung treten Übelkeit, Erbrechen und Durchfall häufiger auf und werden danach meist wieder weniger.",
       "quelle": "Eli Lilly Nederland B.V., 2026; Novo Nordisk A/S, 2026b; Wharton et al., 2022a"
+    },
+    "quelleBasch": {
+      "text": "Schwelle für B1 (ab schwer) und Prinzip von B2 (Zunahme) stammen aus dem Symptom-Monitoring in der Krebsmedizin. Dort wurde das Behandlungsteam informiert. Für die GLP-1-Therapie ist das nicht eigens geprüft.",
+      "quelle": "Basch et al. (2016)"
     },
     "kennzeichnung": "Fachliche Empfehlung, ersetzt keine ärztliche Beratung",
     "keineBeratung": "Diese App ersetzt keine ärztliche Beratung. Sie stellt keine Diagnose und empfiehlt keine Dosis.",

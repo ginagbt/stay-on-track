@@ -67,7 +67,7 @@ export interface Regelwerk {
   texte: Record<
     'dosisSatz' | 'kennzeichnung' | 'keineBeratung' | 'prototyp' | 'tippsEinleitung' | 'allesGut' | 'extern' | 'beispielanbieter' | 'anbieterWahl',
     string
-  > & { dosiserhoehung: TextMitQuelle; sonstiges: { titel: string; hinweis: string; maxZeichen: number } }
+  > & { dosiserhoehung: TextMitQuelle; quelleBasch: TextMitQuelle; sonstiges: { titel: string; hinweis: string; maxZeichen: number } }
 }
 
 export const regelwerk = json as unknown as Regelwerk
@@ -85,6 +85,12 @@ export function regelQuelle(id: string, wirkstoff: WirkstoffId): string {
   const quelle = regel?.quelleJeWirkstoff?.[wirkstoff] ?? regel?.quelle
   if (!quelle) throw new Error(`Für die Regel "${id}" fehlt im Regelwerk eine Quelle`)
   return quelle
+}
+
+/** Quellenzeile unter „Warum diese Einordnung?“. Eine eigene Festlegung ist keine Quelle und heißt auch nicht so. */
+export function quellenzeile(id: string, wirkstoff: WirkstoffId): string {
+  const quelle = regelQuelle(id, wirkstoff)
+  return quelle.startsWith('Eigene Festlegung') ? quelle : `Quelle: ${quelle}`
 }
 
 export const beschwerdeName = (id: BeschwerdeId) => regelwerk.beschwerden.find((b) => b.id === id)!.name

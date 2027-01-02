@@ -84,8 +84,11 @@ export function berichtPdf(inhalt: BerichtInhalt): jsPDF {
     schrift(11)
     const rest = [...(e.abgeklaert ? [e.abgeklaert] : []), ...e.zeilen].flatMap((z) => umbrechen(fuerPdf(z), breite))
     const h = zeilenhoehe()
+    schrift(9)
+    const links = [e.tag, ...(e.nachgetragen ? umbrechen(e.nachgetragen, SPALTE - RAND - 4) : [])]
+    const zeilen = Math.max(kopf.length + rest.length, 1 + links.length)
     // Ein Eintrag wird nicht über zwei Seiten geteilt
-    platz(6 + (kopf.length + rest.length) * h)
+    platz(6 + zeilen * h)
     pdf.setDrawColor('#e3e9ee')
     pdf.setLineWidth(0.3)
     pdf.line(RAND, y, RAND + BREITE, y)
@@ -94,10 +97,10 @@ export function berichtPdf(inhalt: BerichtInhalt): jsPDF {
     pdf.text(e.datum, RAND, y, { baseline: 'top' })
     kopf.forEach((z, i) => pdf.text(z, SPALTE, y + i * h, { baseline: 'top' }))
     schrift(9, false, NEBEN)
-    pdf.text(e.tag, RAND, y + h, { baseline: 'top' })
+    links.forEach((z, i) => pdf.text(z, RAND, y + (1 + i) * h, { baseline: 'top' }))
     schrift(11)
     rest.forEach((z, i) => pdf.text(z, SPALTE, y + (kopf.length + i) * h, { baseline: 'top' }))
-    y += (kopf.length + rest.length) * h + 3
+    y += zeilen * h + 3
   }
 
   y += 5

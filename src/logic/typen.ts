@@ -36,6 +36,10 @@ export interface Eintrag {
   abgeklaertAm?: Datum
   /** Freie Notiz für Verlauf und Bericht. Fließt nie in die Einordnung ein. */
   sonstiges?: string
+  /** Nur bei nachgetragenen Einträgen: Tag der Eingabe. Fehlt sonst und bei älteren Daten. */
+  nachgetragenAm?: Datum
+  /** Nur in den Beispieldaten: Bezeichnung des Fallbeispiels, z. B. "F2" */
+  fall?: string
 }
 
 /** Beispielanbieter, eigener Link oder gar kein Knopf */

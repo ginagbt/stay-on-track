@@ -121,7 +121,7 @@ export function App() {
       case 'ergebnis': {
         const i = daten.eintraege.findIndex((e) => e.id === id)
         const eintrag = daten.eintraege[i]
-        return eintrag ? <Ergebnis eintrag={eintrag} vorheriger={daten.eintraege[i - 1]} einstellungen={daten.einstellungen} /> : <Start daten={daten} sichern={sichern} />
+        return eintrag ? <Ergebnis eintrag={eintrag} vorheriger={daten.eintraege[i - 1]} einstellungen={daten.einstellungen} /> : <Start daten={daten} sichern={sichern} beispielLaden={beispielLaden} />
       }
       case 'dosis':
         return <DosisAendern daten={daten} sichern={sichern} />
@@ -141,7 +141,7 @@ export function App() {
           />
         )
       default:
-        return <Start daten={daten} sichern={sichern} />
+        return <Start daten={daten} sichern={sichern} beispielLaden={beispielLaden} />
     }
   }
   const vollbild = !daten || seite === 'eintrag'
@@ -149,7 +149,7 @@ export function App() {
 
   return (
     <>
-      <main key={daten ? `${seite}/${id ?? ''}` : 'einrichtung'} className={vollbild ? 'vollbild' : undefined}>
+      <main key={daten ? `${seite}/${id ?? ''}/${daten.beispiel ?? ''}` : 'einrichtung'} className={vollbild ? 'vollbild' : undefined}>
         {aktualisieren && (!daten || seite !== 'eintrag') && (
           <button type="button" className="neue-version nicht-drucken" onClick={aktualisieren}>
             <RefreshCw aria-hidden="true" />

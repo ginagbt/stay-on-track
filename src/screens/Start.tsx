@@ -1,8 +1,9 @@
-import { CalendarDays, Check, ChevronRight, ClipboardList, ClipboardPlus, Lightbulb, Smile, Stethoscope, Undo2 } from 'lucide-react'
+import { CalendarDays, Check, ChevronRight, ClipboardList, ClipboardPlus, FlaskConical, Lightbulb, Smile, Stethoscope, Undo2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { AnbieterHinweis } from '../components/Anbieter'
 import { Quelle, StufenAbzeichen, StufenSymbol, Titel } from '../components/Bausteine'
 import { AuswahlFeld } from '../components/AuswahlFeld'
+import { BeispielRueckfrage } from '../components/BeispielRueckfrage'
 import { Begleiter, type Auftritt } from '../components/Begleiter'
 import { KontaktWeg } from '../components/KontaktWeg'
 import { Rueckfrage } from '../components/Rueckfrage'
@@ -10,13 +11,20 @@ import { Strecke } from '../components/Strecke'
 import { auftrittGezeigt, naechsterAuftritt, startbildLaeuft } from '../logic/begleiter'
 import { formatDatum, formatTag, heute, tageZwischen, wocheneintrag, wochennummer } from '../logic/datum'
 import { tippFuerDich } from '../logic/einordnung'
-import { bestaetigeAbklaerung, letzteErhoehung, neuerEintrag } from '../logic/eintrag'
+import { bestaetigeAbklaerung, letzteErhoehung, mitEintrag, neuerEintrag, offeneWarnung } from '../logic/eintrag'
 import { beschwerdeName, formatMg, regelwerk, wirkstoffVon } from '../logic/regelwerk'
-import type { AppDaten } from '../logic/typen'
+import type { AppDaten, WirkstoffId } from '../logic/typen'
 
-export function Start({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDaten) => boolean }) {
+interface Props {
+  daten: AppDaten
+  sichern: (d: AppDaten) => boolean
+  beispielLaden: (wirkstoff: WirkstoffId) => void
+}
+
+export function Start({ daten, sichern, beispielLaden }: Props) {
   const [geradeGespeichert, setGeradeGespeichert] = useState<string | null>(null)
   const [praxisOffen, setPraxisOffen] = useState(false)
+  const [beispielOffen, setBeispielOffen] = useState(false)
   const [rueckfrageOffen, setRueckfrageOffen] = useState(false)
   const [auftritt, setAuftritt] = useState<{ art: Auftritt; nummer: number }>(() => ({ art: naechsterAuftritt(), nummer: 0 }))
   const [nachStartbild] = useState(startbildLaeuft)
@@ -28,21 +36,22 @@ export function Start({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
   const letzter = eintraege.at(-1)
   const { faellig, naechster } = wocheneintrag(letzter?.datum ?? null, einstellungen.erinnerungTag, stichtag)
   // Die Warnkarte bleibt bis zum nächsten Eintrag oder bis zur Bestätigung der Abklärung
-  const warnzeichen = letzter?.stufe === 3 && !letzter.abgeklaertAm
+  const warnung = offeneWarnung(daten)
+  const warnzeichen = warnung !== undefined
   const abgeklaert = letzter?.stufe === 3 && !warnzeichen
   // Nach Stufe 3 geht es um sofortige Abklärung, nicht um einen Termin
   const praxisTitel = warnzeichen ? 'Praxis anrufen' : 'Arzttermin vereinbaren'
-  const tipp = tippFuerDich(letzter, wochennummer(stichtag))
+  const tipp = warnzeichen ? null : tippFuerDich(letzter, wochennummer(stichtag))
 
   const allesGut = () => {
     const eintrag = neuerEintrag(daten, {}, { W1: false, W2: false })
-    if (sichern({ ...daten, eintraege: [...eintraege, eintrag] })) {
+    if (sichern(mitEintrag(daten, eintrag))) {
       setGeradeGespeichert(eintrag.id)
       setAuftritt({ art: 'eintrag', nummer: auftritt.nummer + 1 })
     }
   }
   const bestaetigen = () => {
-    if (sichern(bestaetigeAbklaerung(daten, letzter!.id))) setRueckfrageOffen(false)
+    if (sichern(bestaetigeAbklaerung(daten, warnung!.id))) setRueckfrageOffen(false)
   }
   const rueckgaengig = () => {
     if (sichern({ ...daten, eintraege: eintraege.filter((e) => e.id !== geradeGespeichert) })) {
@@ -69,7 +78,7 @@ export function Start({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
           <strong>{formatMg(dosis.mg)}</strong>
         </p>
         <Strecke dosen={daten.dosen} wirkstoff={dosis.wirkstoff} />
-        {erhoehung !== dosis && <p>Diese Dosis nimmst du seit {formatDatum(dosis.datum)}</p>}
+        {erhoehung !== dosis && <p>Diese Dosis gilt seit {formatDatum(dosis.datum)}</p>}
         <p>Tag {tageZwischen(erhoehung.datum, stichtag)} seit deiner letzten Erhöhung</p>
         <a className="knopf" href="#/dosis">
           Neue Dosis eintragen
@@ -147,6 +156,12 @@ export function Start({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
         <ClipboardPlus aria-hidden="true" />
         Beschwerden eintragen
       </a>
+      {eintraege.length === 0 && !daten.beispiel && (
+        <button type="button" className="textknopf dezent beispiel-link" aria-haspopup="dialog" onClick={() => setBeispielOffen(true)}>
+          <FlaskConical aria-hidden="true" />
+          Beispielverlauf ansehen
+        </button>
+      )}
 
       {tipp && (
         <section className="karte tipp">
@@ -194,6 +209,7 @@ export function Start({ daten, sichern }: { daten: AppDaten; sichern: (d: AppDat
           schliessen={() => setRueckfrageOffen(false)}
         />
       )}
+      {beispielOffen && <BeispielRueckfrage wirkstoff={dosis.wirkstoff} laden={beispielLaden} schliessen={() => setBeispielOffen(false)} />}
       {praxisOffen && (
         <AuswahlFeld titel={praxisTitel} schliessen={() => setPraxisOffen(false)}>
           <KontaktWeg art="praxis" e={einstellungen} stufe={1} />

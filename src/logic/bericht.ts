@@ -15,6 +15,7 @@ export function berichtInhalt(daten: AppDaten, stichtag: Datum = heute()) {
       id: e.id,
       datum: formatDatum(e.datum),
       tag: `Tag ${e.tageSeitErhoehung} nach Erhöhung`,
+      nachgetragen: e.nachgetragenAm ? `nachgetragen am ${formatDatum(e.nachgetragenAm)}` : null,
       stufe: `Stufe ${e.stufe}: ${regelwerk.stufen[e.stufe].name}${e.regel ? ` (Regel ${e.regel})` : ''}`,
       abgeklaert: e.abgeklaertAm ? `ärztlich abgeklärt am ${formatDatum(e.abgeklaertAm)}` : null,
       zeilen: [

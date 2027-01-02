@@ -33,8 +33,9 @@ export default defineConfig({
         start_url: './',
         scope: './',
         display: 'standalone',
-        background_color: '#0B8A8F',
-        theme_color: '#0B8A8F',
+        // Wie der Hintergrund der App, damit die Leisten des Handys unauffällig bleiben. Das türkise Startbild steht in index.html.
+        background_color: '#F5F8FA',
+        theme_color: '#F5F8FA',
         icons: [
           { src: 'logo-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'logo-512.png', sizes: '512x512', type: 'image/png' },
